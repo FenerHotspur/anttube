@@ -284,6 +284,7 @@ html.web,html.web body{background:#000;overscroll-behavior:none;-webkit-user-sel
 #wBar button b{font-size:clamp(18px,2.4vw,26px);font-weight:400;line-height:1}
 #wBar button:active{background:#3a3a3c;transform:scale(.95)}#wBar button.hot{background:#ff2e63}
 #wNav{position:fixed;top:calc(2vh + env(safe-area-inset-top));right:2vw;z-index:99991;display:none;gap:10px}
+html.web #ytf,html.web #vid{pointer-events:none}
 #wNav.on{display:flex}#wNav button{min-width:60px;height:52px;padding:0 16px;border:0;border-radius:12px;background:#ffeb3b;color:#000;font:400 26px VT323,monospace}
 #wNav button.x{background:#ff5a4f}
 html.web .menu.tt #mlist li{padding-top:.12em;padding-bottom:.12em}
@@ -1581,6 +1582,7 @@ if(isTV){document.documentElement.classList.add('tv');setTimeout(sizeScreen,0);s
  const anyOpen=()=>!!(menuOpen()||modal||$$('guide').classList.contains('on'));
  const showBar=()=>{bar.classList.add('on');clearTimeout(hideT);hideT=setTimeout(()=>bar.classList.remove('on'),5000)};
  setInterval(()=>{nav.classList.toggle('on',!!anyOpen());if(anyOpen())bar.classList.remove('on')},300);
+ addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement&&document.activeElement.tagName=='IFRAME'){document.activeElement.blur();window.focus()}},50));
  $$('wStart').addEventListener('click',()=>{$$('wStart').remove();try{if(!st.on)ACT.power()}catch(e){}try{if(window.ac&&ac.state=='suspended')ac.resume()}catch(e){}setTimeout(showBar,800)});
  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const w=b.dataset.w;showBar();
   if(w=='fs'){const d=document.documentElement;try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}return}
