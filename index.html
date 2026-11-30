@@ -1577,6 +1577,7 @@ if(isTV){document.documentElement.classList.add('tv');setTimeout(sizeScreen,0);s
  try{GRPS.splice(GRPS.indexOf('Erotik'),GRPS.indexOf('Erotik')>=0?1:0)}catch(e){}
  try{const _s=settingsList;settingsList=()=>_s().filter(x=>!/Erotik|PIN|Phone remote|Update YouTube|Check live|Skip offline/.test(x.l))}catch(e){}
  try{const _l=tmList;tmList=()=>{const r=_l();if(r&&mMode=='set')return r.filter(x=>!/Lås|Telefon/.test(x.l));if(r&&mMode=='tools')return r.filter(x=>!/Telefon/.test(x.l));return r}}catch(e){}
+ try{fetch('bake-web.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j)ytMerge(j)}).catch(()=>{})}catch(e){}
  const K=a=>{try{window.KE_act(a)}catch(e){}};let hideT=0;
  const bar=$$('wBar'),nav=$$('wNav');
  const anyOpen=()=>!!(menuOpen()||modal||$$('guide').classList.contains('on'));
