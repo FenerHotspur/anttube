@@ -1610,7 +1610,7 @@ const ytTxt=o=>!o?'':typeof o=='string'?o:o.simpleText||o.content||(o.runs?o.run
 const ytLen=b=>b&&/^\d+(:\d+)+$/.test(b.trim())?b.trim().split(':').reverse().reduce((a,x,i)=>a+(+x)*[1,60,3600][i],0):0;
 function ytItems(d,lim){const out=[];const seen=new Set();const walk=o=>{if(!o||typeof o!='object'||out.length>=lim)return;
  if(o.lockupViewModel){const v=o.lockupViewModel;const s=JSON.stringify(v.contentImage||{});const b=(s.match(/"text":"(\d+(?::\d\d)+)"/)||[])[1];const ti=ytTxt(((v.metadata||{}).lockupMetadataViewModel||{}).title);if(v.contentId&&!seen.has(v.contentId)&&!/members only|kun for medlemmer/i.test(ti)){seen.add(v.contentId);out.push([v.contentId,ytLen(b),ti])}return}
- const r=o.videoRenderer||o.gridVideoRenderer||o.compactVideoRenderer||o.videoWithContextRenderer||o.reelItemRenderer;if(r&&r.videoId){if(!seen.has(r.videoId)&&!o.reelItemRenderer){seen.add(r.videoId);let L=ytTxt(r.lengthText);if(!L){const ov=JSON.stringify(r.thumbnailOverlays||[]);L=(ov.match(/"text":\{"(?:simpleText|runs)":(?:"([^"]+)"|\[\{"text":"([^"]+)")/)||[]).slice(1).find(Boolean)||''}out.push([r.videoId,ytLen(L),ytTxt(r.title)||ytTxt(r.headline)])}return}
+ if(o.playlistVideoRenderer){const p=o.playlistVideoRenderer;if(p.videoId&&!seen.has(p.videoId)&&p.isPlayable!==false){seen.add(p.videoId);out.push([p.videoId,+p.lengthSeconds||ytLen(ytTxt(p.lengthText)),ytTxt(p.title)])}return}const r=o.videoRenderer||o.gridVideoRenderer||o.compactVideoRenderer||o.videoWithContextRenderer||o.reelItemRenderer;if(r&&r.videoId){if(!seen.has(r.videoId)&&!o.reelItemRenderer){seen.add(r.videoId);let L=ytTxt(r.lengthText);if(!L){const ov=JSON.stringify(r.thumbnailOverlays||[]);L=(ov.match(/"text":\{"(?:simpleText|runs)":(?:"([^"]+)"|\[\{"text":"([^"]+)")/)||[]).slice(1).find(Boolean)||''}out.push([r.videoId,ytLen(L),ytTxt(r.title)||ytTxt(r.headline)])}return}
  for(const q in o)walk(o[q])};walk(d);return out}
 const YTS={ok:0,fail:0,t:0};
 async function ytUpd(force){if(window.__WEB){if(force)showOsdMsg('YOUTUBE-OPDATERING KUN PÅ TV-APPEN');return}let c=null;try{c=JSON.parse(localStorage.getItem('ytupd2')||'null')}catch(e){}if(!c||!c.ph)c={ph:{}};
@@ -1746,6 +1746,14 @@ function crtOff(){const e=v45el('offFx','layer','<i class="t"></i><i class="b"><
 
 ACT.share=()=>{if(st.on)shareOpen()};ACT.tmach=()=>{if(st.on)tmOpenPicker()};
 if(!IS_WEB)setTimeout(()=>{fetch(PAGES+'bake-web.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j)ytMerge(j)}).catch(()=>{})},60000);
+/* ---------- YouTube-spillelister som kanaler ---------- */
+const YTPL={pl_action:{id:'PLum50h_rWpG5e-46sLWgZAvWrbGzms---',name:'Action Movies',short:'ACTION',color:'#b71c1c',min:2400},pl_free:{id:'PL3WO6hi4xexjHrN__HkmyRMR4n_nk3Mjz',name:'Free Movie Mix',short:'FILM MIX',color:'#4e342e',min:2400}};
+for(const [k,p] of Object.entries(YTPL)){DKYT[k]=[];let c0=null;try{c0=JSON.parse(localStorage.getItem('plc_'+k)||'null')}catch(e){}if(c0&&c0.i)DKYT[k].push(...c0.i);const c=mkDK(p.name,p.short,p.color,DKYT[k],1);c.free=1;prepCh(c);CHANNELS.push(c)}
+async function plUpd(){for(const [k,p] of Object.entries(YTPL)){try{let c0=null;try{c0=JSON.parse(localStorage.getItem('plc_'+k)||'null')}catch(e){}if(c0&&Date.now()-c0.t<12*3600e3)continue;
+ const t=await (await tfetch('https://www.youtube.com/playlist?list='+p.id+'&hl=da',{},20000)).text();const d=ytParse(t);if(!d)continue;
+ const L=ytItems(d,200).filter(x=>x[1]>=(p.min||0)&&x[1]<=14400).map(x=>[x[0],x[1],x[2].replace(/[\u{1F000}-\u{1FFFF}☀-➿️]/gu,'').trim().slice(0,80)]);
+ if(L.length){try{localStorage.setItem('plc_'+k,JSON.stringify({t:Date.now(),i:L}))}catch(e){}ytMerge({[k]:L})}}catch(e){}}}
+if(!IS_WEB){setTimeout(plUpd,70000);setInterval(plUpd,6*3600e3)}
 /* ---------- kanalerne ind i listen ---------- */
 prepCh(TMCH);prepCh(WXCH);CHANNELS.push(TMCH,WXCH);renumber();
 setTimeout(()=>{tmLoad(st.tmYear).then(()=>{prepCh(TMCH);if(st.on&&CHANNELS[st.ch]===TMCH)tune()})},IS_WEB?2500:90000);
