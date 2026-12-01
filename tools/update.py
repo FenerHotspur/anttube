@@ -9,6 +9,7 @@ henter hver YouTube-kanals /videos-side og skriver:
 Kun standardbiblioteket bruges.
 """
 import json, re, time, sys, datetime, urllib.request, urllib.parse
+LOG = {}
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 HDR = {'User-Agent': UA, 'Accept-Language': 'da-DK,da;q=0.9,en;q=0.8', 'Cookie': 'CONSENT=YES+cb; SOCS=CAI'}
@@ -114,13 +115,14 @@ def main():
             if e and now - e['t'] < 21 * 86400: L.extend(e['i'])
         if L: bake[k] = L
     print('kanaler ok', ok, 'fejl', fail)
+    LOG['kanaler'] = {'ok': ok, 'fejl': fail}
 
     # Tidsmaskine: alle år om søndagen (eller hvis de mangler), ellers 6 af de ældste
     try: tm = json.load(open('tidsmaskine.json', encoding='utf-8'))
     except Exception: tm = {}
     meta = cache.get('_tm', {})
     years = list(range(1970, 2011))
-    sunday = datetime.datetime.utcnow().weekday() == 6
+    sunday = datetime.datetime.now(datetime.timezone.utc).weekday() == 6
     todo = [y for y in years if str(y) not in tm or sunday]
     if not todo:
         todo = sorted(years, key=lambda y: meta.get(str(y), 0))[:6]
@@ -128,7 +130,13 @@ def main():
         Q = ['dansk melodi grand prix %d' % y, 'danske reklamer %d' % y, 'dansk tv %d' % y, 'top hits %d music video' % y]
         out, seen = [], set()
         for q in Q:
-            d = parse(get('https://www.youtube.com/results?hl=da&gl=DK&sp=EgIQAQ%3D%3D&search_query=' + urllib.parse.quote(q)))
+            html = get('https://www.youtube.com/results?hl=da&gl=DK&search_query=' + urllib.parse.quote(q))
+            d = parse(html)
+            if 'search' not in LOG:
+                mt = re.search(r'<title>(.*?)</title>', html or '', re.S)
+                LOG['search'] = {'q': q, 'bytes': len(html or ''), 'title': (mt.group(1)[:80] if mt else ''), 'has_data': 'ytInitialData' in (html or ''), 'parsed': bool(d)}
+                if d:
+                    its = items(d, 30); LOG['search']['items'] = len(its); LOG['search']['sample'] = its[:3]
             if not d: continue
             n = 0
             for x in items(d, 30):
@@ -139,12 +147,14 @@ def main():
             tm[str(y)] = out; meta[str(y)] = now
     cache['_tm'] = meta
     print('tidsmaskine år', len(tm))
+    LOG['tidsmaskine_aar'] = len(tm); LOG['tid'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
     if bake:
         json.dump(bake, open('bake-web.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if tm:
         json.dump(tm, open('tidsmaskine.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     json.dump(cache, open('yt-cache.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(LOG, open('update-log.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 if __name__ == '__main__':
     main()
