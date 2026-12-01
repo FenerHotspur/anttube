@@ -18,12 +18,22 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v4.5
+
+- **⏳ Tidsmaskinen** – vælg et år fra 1970 til 2010 (Tekst-TV side 190 eller knappen *År*). Kanal 6 viser Melodi Grand Prix, reklamer, TV og hits fra netop det år – med et billedfilter fra tiden.
+- **🌦 Vejret** – kanal 7: vejrkort over Danmark, i morgen og 5 døgn for København, med rolig vejr-musik som i 90'erne.
+- **🎙 Speaker** – en dansk stemme siger *"Og nu på …"* når et nyt program starter (kan slås fra).
+- **📺 Reklamepause** – rigtige gamle danske reklamer med *REKLAME*-skilt, også på de danske YouTube-kanaler.
+- **👥 Se sammen** – del en kanal med et link eller en QR-kode. Alle der åbner web-udgaven på samme kanal, ser det samme program på samme tid.
+- **Sluk-animation** – billedet klapper sammen til en streg og en prik, som et gammelt fjernsyn.
+- **Opdaterer sig selv** – en GitHub Action henter hver nat de nyeste videoer (`tools/update.py` → `bake-web.json` og `tidsmaskine.json`).
+
 ## Tre udgaver
 
 | Udgave | Til | Hent |
 |---|---|---|
 | **AntTube Web** | iPad, iPhone, computer – i browseren | [fenerhotspur.github.io/anttube](https://fenerhotspur.github.io/anttube/) |
-| **Danish AntTube v4.4** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
+| **Danish AntTube v4.5** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 | **AntTube Remote v1.7** | Android-telefon som fjernbetjening | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 
 ## Brug på iPad
@@ -37,11 +47,11 @@ På en computer virker tastaturet også: piletaster, Enter, `O` (menu), `G` (gui
 
 ## Installér på Android TV
 
-Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v4.4.apk`. Telefon-appen `AntTubeRemote-v1.7.apk` forbindes over samme wifi med en kode, som vises på TV'et.
+Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v4.5.apk`. Telefon-appen `AntTubeRemote-v1.7.apk` forbindes over samme wifi med en kode, som vises på TV'et.
 
 ## Godt at vide
 
-- Web-udgaven kan ikke selv hente nye YouTube-videoer (browserens sikkerhed forhindrer det) – listerne opdateres, når der lægges en ny version op. TV-appen opdaterer selv.
+- Web-udgaven kan ikke selv hente nye YouTube-videoer i browseren – i stedet henter en GitHub Action dem hver nat. TV-appen opdaterer også selv.
 - Nogle live-streams sendes kun over `http` og kan derfor ikke afspilles i browseren.
 - Plex-login og IPTV-lister gemmes kun lokalt på din enhed – intet sendes hertil.
 - GitHub-udgaverne er uden Erotik-sektionen.
@@ -56,6 +66,11 @@ hls.min.js            afspiller til live-streams (hls.js)
 manifest.webmanifest  "Føj til hjemmeskærm"
 fonts/                DSEG7-skrifttype (OFL-licens)
 download/             Android-APK'er som zip
+bake-web.json         videolister (opdateres hver nat)
+tidsmaskine.json      videoer pr. år til Tidsmaskinen
+yt-sources.json       hvilke YouTube-kanaler der hentes fra
+tools/update.py       script der henter videolisterne
+.github/workflows/    den natlige opdatering
 ```
 
 ---
