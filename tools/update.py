@@ -60,8 +60,14 @@ def items(d, lim=40):
         if not isinstance(o, dict): return
         if 'lockupViewModel' in o:
             v = o['lockupViewModel']
-            s = json.dumps(v.get('contentImage', {}))
-            mm = re.search(r'"text": ?"(\d+(?::\d\d)+)"', s)
+            s = json.dumps(v, ensure_ascii=False)
+            if 'lockup' not in LOG: LOG['lockup'] = s[:2500]
+            mm = re.search(r'"(?:text|content)": ?"(\d{1,2}(?::\d\d){1,2})"', s)
+            if not mm:
+                ma = re.search(r'(\d+) (?:hours?|timer?)[, ]+(\d+) (?:minutes?|minutter)|(\d+) (?:minutes?|minutter)', s)
+                if ma:
+                    h = int(ma.group(1)) if ma.group(1) else 0; m = int(ma.group(2) or ma.group(3) or 0)
+                    mm = re.match(r'(.*)', '%d:%02d:00' % (h, m))
             ti = txt(((v.get('metadata') or {}).get('lockupMetadataViewModel') or {}).get('title'))
             cid = v.get('contentId')
             if cid and cid not in seen and not re.search(r'members only|kun for medlemmer', ti, re.I):
