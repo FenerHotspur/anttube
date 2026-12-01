@@ -5,16 +5,16 @@
  },
  "search": {
   "q": "dansk melodi grand prix 1970",
-  "bytes": 1419137,
+  "bytes": 1424053,
   "title": "",
   "has_data": true,
   "parsed": true,
-  "items": 19,
+  "items": 20,
   "sample": [
    [
-    "2aXyOfPb1DU",
+    "bb_Uw5bwtks",
     0,
-    "Dansktop 1970-1980: de smukkeste danske melodier til rolige aftener"
+    "Dansk Melodi Grand Prix 1979"
    ],
    [
     "PL3OA95xFjLRwOXlzUeg9dJjtL6FJCkQsb",
@@ -22,12 +22,12 @@
     "Dansk melodi Grand prix fra 1960-1989"
    ],
    [
-    "bb_Uw5bwtks",
+    "2aXyOfPb1DU",
     0,
-    "Dansk Melodi Grand Prix 1979"
+    "Dansktop 1970-1980: de smukkeste danske melodier til rolige aftener"
    ]
   ]
  },
  "tidsmaskine_aar": 0,
- "tid": "2026-12-01T01:33:31.205658+00:00"
+ "tid": "2026-12-01T02:22:21.419550+00:00"
 }
