@@ -20,7 +20,7 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 
 ## Nyt i v4.7
 
-- **📱 AntTube Mobil** – ny app til Android-telefoner og -tablets. Lodret: billedet øverst og en stor fjernbetjening nedenunder (kanal, lyd, OK-knapper, tal-tastatur). Vandret: fuld skærm. Ligger i zip-filen.
+- **📱 AntTube Mobil v1.1** – app til Android-telefoner og -tablets. Lodret: billedet øverst og en kanalliste nedenunder med grupper og *NU*-program – tryk på en kanal for at se den. Vandret: fuld skærm. Ligger i zip-filen.
 - **🌍 Sprog** – Dansk, English og Español (*Indstillinger → Sprog / Language / Idioma*). Web-udgaven vælger selv sprog efter browseren.
 - **🎨 Temaer på web** – *Original*, *Stue-TV* (træ-fjernsyn med drejeknap) og *Jul-stue* med sne. Skift med knappen *Tema* eller tasten **T**.
 
@@ -41,7 +41,7 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 | **AntTube Web** | iPad, iPhone, computer – i browseren | [fenerhotspur.github.io/anttube](https://fenerhotspur.github.io/anttube/) |
 | **Danish AntTube v4.7** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 | **AntTube Remote v1.7** | Android-telefon som fjernbetjening | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
-| **AntTube Mobil v1.0** | Android-telefon og -tablet | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
+| **AntTube Mobil v1.1** | Android-telefon og -tablet | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 
 ## Brug på iPad
 
