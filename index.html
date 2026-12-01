@@ -368,6 +368,27 @@ html.th-jul #thGarl{display:block}
 #thToast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:100000;padding:10px 18px;border-radius:12px;background:#000c;color:#fff;font:600 16px Rubik,sans-serif;display:none}
 #thToast.on{display:block}
 html.th-stue .tv{z-index:1}
+/* ===== Telefon: stor fjernbetjening under billedet ===== */
+#mPad{display:none}
+html.mpad #wBar,html.mpad #wNav{display:none!important}
+html.mpad,html.mpad body{background:#111!important}
+html.mpad #mPad{display:flex;flex-direction:column;gap:2.2vw;position:fixed;left:0;right:0;bottom:0;padding:3vw 3.5vw calc(3vw + env(safe-area-inset-bottom));background:linear-gradient(#1c1c22,#0e0e12);border-top:2px solid #2c2c36;z-index:50;overflow-y:auto;font-family:Rubik,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#mPad .r{display:grid;gap:2.2vw}
+#mPad .r4{grid-template-columns:repeat(4,1fr)}#mPad .r5{grid-template-columns:repeat(5,1fr)}#mPad .r3{grid-template-columns:repeat(3,1fr)}
+#mPad button{border:0;border-radius:3.2vw;background:linear-gradient(#34343f,#24242c);color:#eee;font:600 3.6vw/1.1 Rubik,system-ui,sans-serif;min-height:12vw;box-shadow:0 .8vw 0 #08080b;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vw;padding:1vw}
+#mPad button b{font-size:5.4vw;line-height:1}
+#mPad button:active{transform:translateY(.6vw);box-shadow:0 .2vw 0 #08080b;background:#3d3d4a}
+#mPad .pw{background:linear-gradient(#e5483a,#b3202a)}
+#mPad .mid{display:grid;grid-template-columns:1fr 1.9fr 1fr;gap:2.6vw;align-items:stretch}
+#mPad .rock{display:grid;grid-template-rows:1fr auto 1fr;gap:1.4vw;text-align:center}
+#mPad .rock span{font:700 3vw/1 Rubik,system-ui,sans-serif;color:#888;letter-spacing:.2em}
+#mPad .rock button{min-height:17vw;font-size:7vw}
+#mPad .dpad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1.4vw;aspect-ratio:1}
+#mPad .dpad button{min-height:0;font-size:6.4vw}
+#mPad .dpad .ok{border-radius:50%;background:linear-gradient(#f2c230,#c99a10);color:#111;font-weight:800}
+#mPad .dig button{min-height:11vw;font:700 5.4vw/1 DSEG7,monospace;color:#ff3b2f}
+@media (pointer:coarse) and (max-height:520px){#wBar button{min-width:64px;min-height:56px;font-size:13px}#wBar button b{font-size:22px}}
+
 @media (max-aspect-ratio:1/1){#thPanel{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:2% 3%}#thPanel .grill,#thPanel .model{display:none}#thDialWrap{width:28%}#thDial{width:100%}#thPanel .row,#thPanel .led,#thPanel .pw{width:30%}}
 
 #wBar button{width:clamp(48px,6.6vw,74px);height:clamp(48px,6.6vw,74px);border:0;border-radius:14px;background:#1c1c1e;color:#fff;font:600 clamp(11px,1.3vw,14px)/1.1 Rubik,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -1167,7 +1188,7 @@ function settingsList(){const left=sleepEnd?Math.max(1,Math.round((sleepEnd-Date
  {l:'Menu-stil',r:st.menuStyle==='classic'?'KLASSISK':'TEKST-TV',a:()=>{st.menuStyle=st.menuStyle==='classic'?'tt':'classic';save();mMode='main';mSel=0;setTimeout(renderMenu,0)}},{l:'Temaaftener (fre 20 · søn 8)',r:st.tema===false?'OFF':'ON',a:()=>{st.tema=st.tema===false}},{l:'Billedfilter (retro-look)',r:FXN[st.fxMode||'auto'],a:()=>{const o=['auto','off','crt','vhs','bw','cable','super8'];st.fxMode=o[(o.indexOf(st.fxMode||'auto')+1)%o.length];fxApply()}},{l:'CRT effect',r:['OFF','LIGHT','STRONG'][st.crtLv],a:()=>{st.crtLv=(st.crtLv+1)%3;applyLook()}},
  {l:'Screen corners',r:st.round?'ROUNDED':'SQUARE',a:()=>{st.round=!st.round;applyLook()}},
  {l:isTV?'Wooden TV cabinet':'Full screen',r:isTV?(document.documentElement.classList.contains('tv')?'OFF':'ON'):'',a:()=>{ACT.full();setTimeout(fitAll,300)}},
- {l:'Commercial breaks',r:st.ads?'ON':'OFF',a:()=>{st.ads=!st.ads;adsOn=st.ads;rebuildAll()}},{l:'Speaker-stemme (dansk)',r:st.spk?'ON':'OFF',a:()=>{st.spk=!st.spk}},
+ {l:'Commercial breaks',r:st.ads?'ON':'OFF',a:()=>{st.ads=!st.ads;adsOn=st.ads;rebuildAll()}},{l:'Speaker-stemme (dansk)',r:st.spk?'ON':'OFF',a:()=>{st.spk=!st.spk}},{l:'Sprog / Language / Idioma',r:(LANGS.find(x=>x[0]==st.lang)||LANGS[0])[1],a:()=>{const i=LANGS.findIndex(x=>x[0]==st.lang);setLang(LANGS[(i+1)%LANGS.length][0])}},
  {l:'Subtitles',r:{off:'OFF',da:'DANSK',en:'ENGLISH',tr:'TÜRKÇE'}[st.subs||'off'],a:()=>{st.subs=cyc(['off','da','en','tr'],st.subs||'off');for(const c of CHANNELS)for(const x of c.items)if(x.px)delete x.sub;if(cur&&(cur.it.px||cur.it.yt))setTimeout(tune,50)}},
  {l:'Erotik section',r:st.eroOn===false?'OFF':'ON (PIN)',a:()=>{if(st.eroOn===false)needPin(()=>{st.eroOn=true;save();renderMenu()});else{st.eroOn=false;eroOK=false}}},
  {l:'Change PIN',r:st.pin?'****':'NOT SET',a:()=>{const go=()=>{st.pin=null;needPin(()=>{})};closeMenu();if(st.pin)pinAsk('NUVÆRENDE PIN',v=>{if(v==st.pin)go();else showOsdMsg('FORKERT PIN')});else go()}},
@@ -1745,7 +1766,7 @@ function wxMusic(on){if(!on){if(WX.mus){clearInterval(WX.mus.iv);try{WX.mus.g.ga
 if(st.spk===undefined)st.spk=true;
 const SPK={last:0};
 function spkVoice(){try{return speechSynthesis.getVoices().find(v=>/^da/i.test(v.lang))||null}catch(e){return null}}
-function spkSay(t){if(!st.spk||st.mute||!t)return;
+function spkSay(t){if(!st.spk||st.mute||!t||st.lang!='da')return;
  if(window.AntTV&&AntTV.speak){try{AntTV.speak(t)}catch(e){}return}
  try{if(!window.speechSynthesis)return;const v=spkVoice();if(!v)return;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;u.volume=Math.min(1,st.vol+.25);speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const spkClean=(t,ch)=>{t=String(t||'').replace(/^[^:]{2,40}:\s*/,'').split(/\s[|·]\s|\s-\s(?=[A-Z])/)[0].replace(/\b(FULL MOVIE|Full Episode|Official|HD|4K)\b/gi,'').replace(/[#\[\](){}]/g,' ').replace(/\s+/g,' ').trim();return t.slice(0,70)};
@@ -1785,6 +1806,173 @@ async function plUpd(){for(const [k,p] of Object.entries(YTPL)){try{let c0=null;
  const L=ytItems(d,200).filter(x=>x[1]>=(p.min||0)&&x[1]<=14400).map(x=>[x[0],x[1],x[2].replace(/[\u{1F000}-\u{1FFFF}☀-➿️]/gu,'').trim().slice(0,80)]);
  if(L.length){try{localStorage.setItem('plc_'+k,JSON.stringify({t:Date.now(),i:L}))}catch(e){}ytMerge({[k]:L})}}catch(e){}}}
 if(!IS_WEB){setTimeout(plUpd,70000);setInterval(plUpd,6*3600e3)}
+/* ---------- sprog: Dansk · English · Español ---------- */
+const LANGS=[['da','Dansk'],['en','English'],['es','Español']];
+if(!st.lang){let n='da';if(IS_WEB){const b=(navigator.language||'da').slice(0,2).toLowerCase();n=b=='es'?'es':b=='da'||b=='nb'||b=='no'||b=='sv'?'da':'en'}st.lang=n}
+/* [dansk/kilde, english, español] – længste først */
+const I18=[
+['Tom – brug "📌 Gem" i menuen mens et program kører','Empty – use "📌 Save" in the menu while a programme is on','Vacío – usa "📌 Guardar" en el menú mientras se emite un programa'],
+['▲▼ choose · OK select · ▶ favourite · ◀ hide · BACK close',null,'▲▼ elegir · OK seleccionar · ▶ favorito · ◀ ocultar · ATRÁS cerrar'],
+['OPRYDNING · mindst sete først · OK = skjul/vis','CLEAN-UP · least watched first · OK = hide/show','LIMPIEZA · menos vistos primero · OK = ocultar/mostrar'],
+['AntTube · Dansk YT · Tema&Norden · Gratis film&TV','AntTube · Danish YT · Themes&Nordic · Free films&TV','AntTube · YT danés · Temas&Nórdico · Cine y TV gratis'],
+['Scan koden eller send linket. Den åbner AntTube i browseren på samme kanal – alle der ser web-udgaven, ser det samme program på samme tid.','Scan the code or send the link. It opens AntTube in the browser on the same channel – everyone watching the web version sees the same programme at the same time.','Escanea el código o envía el enlace. Abre AntTube en el navegador en el mismo canal: todos los que ven la versión web ven el mismo programa a la vez.'],
+['Swipe ◄ ► for at skifte kanal · tryk på skærmen for knapper','Swipe ◄ ► to change channel · tap the screen for buttons','Desliza ◄ ► para cambiar de canal · toca la pantalla para ver los botones'],
+['Tidsmaskinen · tryk OK for at skifte år','Time Machine · press OK to change year','Máquina del tiempo · pulsa OK para cambiar de año'],
+['tryk OK for at vælge et andet år','press OK to choose another year','pulsa OK para elegir otro año'],
+['Alt fra alle kanaler · CH▲ næste · CH▼ forrige','Everything from all channels · CH▲ next · CH▼ previous','Todo de todos los canales · CH▲ siguiente · CH▼ anterior'],
+['Henter billeder fra Det Kgl. Bibliotek …','Loading photos from the Royal Danish Library …','Cargando fotos de la Biblioteca Real Danesa …'],
+['INGEN IPTV – TILFØJ LISTER PÅ TELEFONEN','NO IPTV – ADD LISTS ON THE PHONE','SIN IPTV – AÑADE LISTAS EN EL TELÉFONO'],
+['Data: Open-Meteo · opdateres hvert 20. minut','Data: Open-Meteo · updated every 20 minutes','Datos: Open-Meteo · se actualiza cada 20 minutos'],
+['KUN LIVE-KANALER I LILLE VINDUE','ONLY LIVE CHANNELS IN SMALL WINDOW','SOLO CANALES EN DIRECTO EN VENTANA PEQUEÑA'],
+['🌙 GODNAT · SLUKKER OM 20 MIN','🌙 GOOD NIGHT · OFF IN 20 MIN','🌙 BUENAS NOCHES · SE APAGA EN 20 MIN'],
+['Programmet fortsætter om lidt','The programme continues shortly','El programa continúa en breve'],
+['Og nu tilbage til programmet','And now back to the programme','Y ahora volvemos al programa'],
+['Tryk OK / Tilbage for at lukke','Press OK / Back to close','Pulsa OK / Atrás para cerrar'],
+['Tekst-TV: nyheder, sport, vejr','Teletext: news, sport, weather','Teletexto: noticias, deporte, tiempo'],
+['Se nu · Mix, Min liste, seneste','Watch now · Mix, My list, recent','Ver ahora · Mix, Mi lista, recientes'],
+['Værktøjer · filter, PiP, godnat','Tools · filter, PiP, good night','Herramientas · filtro, PiP, buenas noches'],
+['⏳ Tidsmaskine · vælg et år','⏳ Time Machine · choose a year','⏳ Máquina del tiempo · elige un año'],
+['👥 Se sammen · del kanalen','👥 Watch together · share channel','👥 Ver juntos · compartir canal'],
+['Henter de nyeste videoer …','Loading the latest videos …','Cargando los últimos vídeos …'],
+['Temaaftener (fre 20 · søn 8)','Theme nights (Fri 20 · Sun 8)','Noches temáticas (vie 20 · dom 8)'],
+['Plex – gratis film & live TV','Plex – free films & live TV','Plex – cine gratis y TV en directo'],
+['Phone remote (egne live-links)','Phone remote (own live links)','Mando del móvil (enlaces propios)'],
+['Oprydning (least watched)','Clean-up (least watched)','Limpieza (menos vistos)'],
+['Oprydning (mindst sete)','Clean-up (least watched)','Limpieza (menos vistos)'],
+['Kanaloversigt (mosaik)','Channel overview (mosaic)','Vista de canales (mosaico)'],
+['DR-arkivet (Det Kgl. Bibliotek)','DR archive (Royal Danish Library)','Archivo DR (Biblioteca Real Danesa)'],
+['Billedfilter (retro-look)','Picture filter (retro look)','Filtro de imagen (estilo retro)'],
+['Speaker-stemme (dansk)','Announcer voice (Danish)','Voz del locutor (danés)'],
+['Ingen kanaler set endnu','No channels watched yet','Aún no has visto canales'],
+['Bare kanaler, der kører','Just channels that keep running','Solo canales que no paran'],
+['Gratis. Ingen algoritme.','Free. No algorithm.','Gratis. Sin algoritmo.'],
+['Tidsmaskinen henter','The Time Machine is loading','La máquina del tiempo está cargando'],
+['RANDOM MINUTE (LIKE TV)',null,'MINUTO ALEATORIO (COMO LA TV)'],
+['▣ Lille vindue (PiP)','▣ Small window (PiP)','▣ Ventana pequeña (PiP)'],
+['📌 GEMT I MIN LISTE','📌 SAVED TO MY LIST','📌 GUARDADO EN MI LISTA'],
+['ALLEREDE I MIN LISTE','ALREADY IN MY LIST','YA ESTÁ EN MI LISTA'],
+['📌 Gem i Min liste:','📌 Save to My list:','📌 Guardar en Mi lista:'],
+['KØBENHAVN · 5 DØGN','COPENHAGEN · 5 DAYS','COPENHAGUE · 5 DÍAS'],
+['Bibliotek & apps','Library & apps','Biblioteca y apps'],
+['BIBLIOTEK & APPS','LIBRARY & APPS','BIBLIOTECA Y APPS'],
+['Kanaler & YouTube','Channels & YouTube','Canales y YouTube'],
+['Gratis film & TV','Free films & TV','Cine y TV gratis'],
+['Commercial breaks',null,'Pausas publicitarias'],
+['Commercial Break',null,'Pausa publicitaria'],
+['Resume Plex films',null,'Reanudar películas de Plex'],
+['Update YouTube channels now',null,'Actualizar canales de YouTube ahora'],
+['Check live & radio now',null,'Comprobar directo y radio ahora'],
+['Skip offline channels',null,'Saltar canales sin señal'],
+['Music on photo channels',null,'Música en canales de fotos'],
+['Static noise sound',null,'Sonido de estática'],
+['Ambient mode (idle)',null,'Modo ambiente (en reposo)'],
+['Live TV channels',null,'Canales de TV en directo'],
+['Link Plex server',null,'Vincular servidor Plex'],
+['Unlink Plex',null,'Desvincular Plex'],
+['Clock on screen',null,'Reloj en pantalla'],
+['Channel logo',null,'Logo del canal'],
+['Screen corners',null,'Esquinas de pantalla'],
+['Picture size',null,'Tamaño de imagen'],
+['YouTube quality',null,'Calidad de YouTube'],
+['Weather city',null,'Ciudad del tiempo'],
+['Next episode',null,'Siguiente episodio'],
+['Surf with ▲▼',null,'Navegar con ▲▼'],
+['Sleep timer',null,'Temporizador'],
+['News ticker',null,'Cinta de noticias'],
+['Turn TV off',null,'Apagar TV'],
+['CRT effect',null,'Efecto CRT'],
+['Subtitles',null,'Subtítulos'],
+['Change PIN',null,'Cambiar PIN'],
+['Coming up',null,'A continuación'],
+['Non-stop, 24/7',null,'Sin parar, 24/7'],
+['ALL CHANNELS',null,'TODOS LOS CANALES'],
+['NEVER',null,'NUNCA'],
+['Settings',null,'Ajustes'],
+['Sound',null,'Sonido'],
+['◂ Back',null,'◂ Atrás'],
+['Live TV & IPTV',null,'TV en directo e IPTV'],
+['Nyheder & vejr','News & weather','Noticias y tiempo'],
+['Billede & lyd','Picture & sound','Imagen y sonido'],
+['Lås & PIN','Lock & PIN','Bloqueo y PIN'],
+['Menu-stil','Menu style','Estilo de menú'],
+['Hvad kører nu','What\'s on now','Qué hay ahora'],
+['VEJRET LIGE NU','WEATHER RIGHT NOW','EL TIEMPO AHORA'],
+['ANTTUBE TEKST','ANTTUBE TEXT','ANTTUBE TEXTO'],
+['MINE FAVORITTER','MY FAVOURITES','MIS FAVORITOS'],
+['★ Mine favoritter','★ My favourites','★ Mis favoritos'],
+['INDSTILLINGER','SETTINGS','AJUSTES'],
+['Indstillinger','Settings','Ajustes'],
+['Indstil.','Settings','Ajustes'],
+['SENEST SETE','RECENTLY WATCHED','VISTOS RECIENTEMENTE'],
+['↺ Senest sete','↺ Recently watched','↺ Vistos recientemente'],
+['LILLE VINDUE','SMALL WINDOW','VENTANA PEQUEÑA'],
+['VÆRKTØJER','TOOLS','HERRAMIENTAS'],
+['Værktøjer','Tools','Herramientas'],
+['OPRYDNING','CLEAN-UP','LIMPIEZA'],
+['KANALER','CHANNELS','CANALES'],
+['Kanaler','Channels','Canales'],
+['MIN LISTE','MY LIST','MI LISTA'],
+['📌 Min liste','📌 My list','📌 Mi lista'],
+['Min liste','My list','Mi lista'],
+['ALDRIG SET','NEVER WATCHED','NUNCA VISTO'],
+['I ALT','TOTAL','TOTAL'],
+['SE NU','WATCH NOW','VER AHORA'],
+['✨ AntTube Wrapped',null,null],
+['🌙 Godnat','🌙 Good night','🌙 Buenas noches'],
+['🎙 Speaker-stemme','🎙 Announcer voice','🎙 Voz del locutor'],
+['🎞 Billedfilter:','🎞 Picture filter:','🎞 Filtro de imagen:'],
+['Sluk TV','Turn TV off','Apagar TV'],
+['TV-guide','TV guide','Guía de TV'],
+['Afspil nu','Play now','Reproducir ahora'],
+['⏳ Tidsmaskine','⏳ Time Machine','⏳ Máquina del tiempo'],
+['TIDSMASKINE','TIME MACHINE','MÁQUINA DEL TIEMPO'],
+['Tidsmaskine','Time Machine','Máquina del tiempo'],
+['👥 Se sammen','👥 Watch together','👥 Ver juntos'],
+['SE SAMMEN','WATCH TOGETHER','VER JUNTOS'],
+['Vejret','Weather','El tiempo'],
+['VEJRET','WEATHER','EL TIEMPO'],
+['I MORGEN','TOMORROW','MAÑANA'],
+['I morgen','Tomorrow','Mañana'],
+['I dag','Today','Hoy'],
+['Henter vejret …','Loading the weather …','Cargando el tiempo …'],
+['Henter videoer …','Loading videos …','Cargando vídeos …'],
+['OG NU','AND NOW','Y AHORA'],
+['REKLAME','ADVERTISING','PUBLICIDAD'],
+['PLEASE STAND BY',null,'POR FAVOR, ESPERE'],
+['Tuning in…',null,'Sintonizando…'],
+['TRYK FOR AT TÆNDE','TAP TO TURN ON','TOCA PARA ENCENDER'],
+['‹ TILBAGE','‹ BACK','‹ ATRÁS'],
+['Fjernsynet er slukket','The TV is off','La TV está apagada'],
+['Tema:','Theme:','Tema:'],
+['Stue-TV','Living-room TV','TV del salón'],
+['Jul-stue','Christmas room','Salón navideño'],
+['Sprog','Language','Idioma'],['Tilbage','Back','Atrás'],
+['(tom)','(empty)','(vacío)'],
+['Klart','Clear','Despejado'],['Let skyet','Partly cloudy','Poco nuboso'],['Overskyet','Overcast','Cubierto'],['Tåge','Fog','Niebla'],['Støvregn','Drizzle','Llovizna'],['Regn','Rain','Lluvia'],['Sne','Snow','Nieve'],['Byger','Showers','Chubascos'],['Snebyger','Snow showers','Chubascos de nieve'],['Torden','Thunder','Tormenta'],
+['vind','wind','viento'],
+['Lyd','Sound','Sonido'],['Skærm','Screen','Pantalla'],['Sluk','Off','Apagar'],['Tænd','On','Encender'],['År','Year','Año'],['Del','Share','Compartir'],['Tema','Theme','Tema'],['Guide','Guide','Guía'],['Filter','Filter','Filtro'],
+['KANAL','CHANNEL','CANAL'],['LYD','SOUND','SONIDO'],
+];
+const I18X=[[/\b(\d+) flere\b/g,'$1 more','$1 más'],[/\b(søn|man|tir|ons|tor|fre|lør) (\d\d\.\d\d)/g,null,null],[/'(\d)0'erne/g,"'$10s","años $10"],[/\b00'erne/g,"2000s","años 2000"],
+ [/\bOg nu på /g,'And now on ','Y ahora en '],[/\bSIDE /g,'PAGE ','PÁGINA '],[/\bLILLE VINDUE: /g,'SMALL WINDOW: ','VENTANA PEQUEÑA: '],[/\bFORTSÆTTER ▶ /g,'CONTINUES ▶ ','CONTINÚA ▶ '],[/\bTILBAGE TIL /g,'BACK TO ','VOLVER A '],[/\bHENTER /g,'LOADING ','CARGANDO '],[/\bTJEKKER /g,'CHECKING ','COMPROBANDO ']];
+const I18D={en:{søn:'Sun',man:'Mon',tir:'Tue',ons:'Wed',tor:'Thu',fre:'Fri',lør:'Sat'},es:{søn:'dom',man:'lun',tir:'mar',ons:'mié',tor:'jue',fre:'vie',lør:'sáb'}};
+const I18S=I18.slice().sort((a,b)=>b[0].length-a[0].length);
+const I18EXACT=new Set(['Tilbage','Lyd','Skærm','Sluk','Tænd','År','Del','Tema','Guide','Filter','KANAL','LYD','I dag','vind','Regn','Sne','Klart','Byger','Torden','Tåge','Vejret','VEJRET','Kanaler','KANALER','Tidsmaskine']);
+function i18(t){const L=st.lang;if(L=='da'||!t||!/[A-Za-zÆØÅæøå]/.test(t))return t;const k=L=='en'?1:2;const tt=t.trim();
+ for(const e of I18S){if(I18EXACT.has(e[0])){if(tt===e[0])return t.replace(e[0],e[k]==null?(k==2?e[1]||e[0]:e[0]):e[k])}}
+ let o=t;for(const e of I18S){if(I18EXACT.has(e[0]))continue;if(o.indexOf(e[0])>=0){const v=e[k]==null?(k==2&&e[1]?e[1]:e[0]):e[k];o=o.split(e[0]).join(v)}}
+ for(const x of I18X){if(x[1]===null){o=o.replace(x[0],(m,d,r)=>I18D[L][d]+' '+r)}else o=o.replace(x[0],k==1?x[1]:x[2])}
+ return o}
+const I18O=new WeakMap(),I18V=new WeakMap();let I18busy=false;
+function i18node(n){if(n.nodeType!==3)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||(p.closest&&p.closest('#ticker .tk,.third .t,#mlist li .r[data-raw]')))return;
+ const cur=n.data;if(I18V.get(n)===cur)return;const src=cur;const out=i18(src);if(out!==src){I18O.set(n,src);I18V.set(n,out);n.data=out}}
+function i18walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())i18node(n)}
+function i18restore(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const o=I18O.get(n);if(o!=null&&I18V.get(n)===n.data){n.data=o;I18V.delete(n)}}}
+const I18MO=new MutationObserver(ms=>{if(st.lang=='da'||I18busy)return;I18busy=true;try{for(const m of ms){if(m.type==='characterData')i18node(m.target);else m.addedNodes.forEach(a=>{if(a.nodeType===3)i18node(a);else if(a.nodeType===1)i18walk(a)})}}finally{I18busy=false}});
+I18MO.observe(document.body,{subtree:true,childList:true,characterData:true});
+function setLang(l){i18restore(document.body);st.lang=l;save();document.documentElement.lang=l;if(l!='da')i18walk(document.body);try{if(menuOpen())renderMenu()}catch(e){}}
+setTimeout(()=>{document.documentElement.lang=st.lang;if(st.lang!='da')i18walk(document.body)},300);
+
 /* ---------- kanalerne ind i listen ---------- */
 prepCh(TMCH);prepCh(WXCH);CHANNELS.push(TMCH,WXCH);renumber();
 setTimeout(()=>{tmLoad(st.tmYear).then(()=>{prepCh(TMCH);if(st.on&&CHANNELS[st.ch]===TMCH)tune()})},IS_WEB?2500:90000);
@@ -1835,8 +2023,8 @@ if(isTV){document.documentElement.classList.add('tv');setTimeout(sizeScreen,0);s
  dial.addEventListener('wheel',e=>{e.preventDefault();turn(e.deltaY>0?1:-1)},{passive:false});
  let dx=null;dial.addEventListener('pointerdown',e=>{dx=e.clientX;dial.setPointerCapture(e.pointerId)});dial.addEventListener('pointerup',e=>{if(dx!=null&&Math.abs(e.clientX-dx)>25)turn(e.clientX>dx?1:-1);dx=null});
  setInterval(()=>{try{const c=CHANNELS[st.ch];$$('thLed').textContent=st.on&&c?(String(c.no).padStart(3,'0')):'---'}catch(e){}},400);
- window.__thLayout=()=>{const H=document.documentElement;H.classList.toggle('th-stue',th!='orig');H.classList.toggle('th-jul',th=='jul');const tvEl=document.querySelector('.tv');
-  if(th=='orig'){tvEl.style.position='';tvEl.style.left='';tvEl.style.top='';tvEl.style.height='';Object.assign(screen.style,{position:'',left:'',top:'',right:'',bottom:'',inset:'',borderRadius:'',overflow:''});return}
+ window.__thLayout=()=>{const H=document.documentElement;const mp=!!(window.__mpadOn&&window.__mpadOn());H.classList.toggle('mpad',mp);if(mp){H.classList.remove('th-stue','th-jul');const tvEl0=document.querySelector('.tv'),W0=innerWidth,h0=Math.round(W0*9/16);tvEl0.style.position='fixed';tvEl0.style.left='0px';tvEl0.style.top='0px';tvEl0.style.width=W0+'px';tvEl0.style.height=h0+'px';const VH=innerHeight,VW=Math.round(VH*16/9),sc=W0/VW;Object.assign(screen.style,{position:'absolute',left:'0',top:'0',right:'auto',bottom:'auto',inset:'auto',width:VW+'px',height:VH+'px',borderRadius:'',overflow:'hidden',transform:'scale('+sc+')',transformOrigin:'0 0'});const mp2=document.getElementById('mPad');if(mp2)mp2.style.top=h0+'px';return}H.classList.toggle('th-stue',th!='orig');H.classList.toggle('th-jul',th=='jul');const tvEl=document.querySelector('.tv');
+  screen.style.transform='';screen.style.transformOrigin='';if(th=='orig'){tvEl.style.position='';tvEl.style.left='';tvEl.style.top='';tvEl.style.height='';Object.assign(screen.style,{position:'',left:'',top:'',right:'',bottom:'',inset:'',borderRadius:'',overflow:''});return}
   const W=innerWidth,Hh=innerHeight,port=W<Hh*1.05,pad=Math.round(Math.max(14,Math.min(W,Hh)*.035)),top=th=='jul'?pad+30:pad;
   let pw=port?0:Math.round(Math.min(250,Math.max(150,W*.17))),ph=port?Math.round(Math.min(210,Hh*.26)):0;
   let aw=W-pw-pad*(port?4:5),ah=Hh-top-pad*3-ph,w=aw,h=Math.round(w*9/16);if(h>ah){h=ah;w=Math.round(h*16/9)}
@@ -1854,6 +2042,25 @@ if(isTV){document.documentElement.classList.add('tv');setTimeout(sizeScreen,0);s
  const fl=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,s:.2+Math.random()*.6,w:Math.random()*6.28}));const cx2=snow.getContext('2d');
  (function sn(){if(th=='jul'){const W=snow.width,Hh=snow.height;cx2.clearRect(0,0,W,Hh);cx2.fillStyle='#fff';for(const f of fl){f.y+=f.s/600;f.w+=.02;if(f.y>1){f.y=-.02;f.x=Math.random()}cx2.globalAlpha=.55+f.r/6;cx2.beginPath();cx2.arc((f.x+Math.sin(f.w)*.01)*W,f.y*Hh,f.r,0,6.28);cx2.fill()}}requestAnimationFrame(sn)})();
  setTimeout(()=>{sizeScreen()},50);
+})();
+window.__MPAD="<div id=\"mPad\">\n<div class=\"r r4\"><button class=\"pw\" data-a=\"power\"><b>\u23fb</b>T\u00e6nd</button><button data-a=\"menu\"><b>\u2630</b>Menu</button><button data-a=\"guide\"><b>\u25a6</b>Guide</button><button data-a=\"info\"><b>\u24d8</b>Info</button></div>\n<div class=\"mid\"><div class=\"rock\"><button data-a=\"chUp\">\u25b2</button><span>KANAL</span><button data-a=\"chDown\">\u25bc</button></div>\n<div class=\"dpad\"><i></i><button data-k=\"ArrowUp\">\u25b2</button><i></i><button data-k=\"ArrowLeft\">\u25c0</button><button class=\"ok\" data-k=\"Enter\">OK</button><button data-k=\"ArrowRight\">\u25b6</button><i></i><button data-k=\"ArrowDown\">\u25bc</button><i></i></div>\n<div class=\"rock\"><button data-a=\"volUp\">+</button><span>LYD</span><button data-a=\"volDown\">\u2212</button></div></div>\n<div class=\"r r4\"><button data-a=\"back\"><b>\u2039</b>Tilbage</button><button data-a=\"mute\"><b>\ud83d\udd07</b>Lyd</button><button data-a=\"fx\"><b>\ud83c\udf9e</b>Filter</button><button data-a=\"tmach\"><b>\u23f3</b>\u00c5r</button></div>\n<div class=\"r r5 dig\"><button data-k=\"1\">1</button><button data-k=\"2\">2</button><button data-k=\"3\">3</button><button data-k=\"4\">4</button><button data-k=\"5\">5</button><button data-k=\"6\">6</button><button data-k=\"7\">7</button><button data-k=\"8\">8</button><button data-k=\"9\">9</button><button data-k=\"0\">0</button></div>\n<div class=\"r r3\"><button data-a=\"share\"><b>\ud83d\udc65</b>Del</button><button data-a=\"theme\"><b>\ud83c\udfa8</b>Tema</button><button data-a=\"fs\"><b>\u26f6</b>Sk\u00e6rm</button></div>\n</div>";
+
+/* ===== Telefon-fjernbetjening ===== */
+(()=>{if(!window.__WEB)return;const $$=id=>document.getElementById(id);
+ const pad=document.createElement('div');pad.innerHTML=window.__MPAD;const P=pad.firstElementChild;document.body.appendChild(P);
+ const K=a=>{try{window.KE_act(a)}catch(e){}};
+ const key=k=>{document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}))};
+ P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}
+  if(b.dataset.k){if(b.dataset.k==='Enter'&&$$('shareOv')&&$$('shareOv').classList.contains('on')){$$('shareOv').classList.remove('on');return}key(b.dataset.k);return}
+  const a=b.dataset.a;if(a=='back'){try{const so=$$('shareOv');if(so&&so.classList.contains('on')){so.classList.remove('on');return}window.KE_back()}catch(x){}return}
+  if(a=='theme'){try{window.__thCycle()}catch(x){}return}
+  if(a=='fs'){const d=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(x){}return}
+  if(a=='power'){K('power');setTimeout(()=>{const t=b.lastChild;try{t.textContent=st.on?'Sluk':'Tænd'}catch(x){}},100);return}
+  K(a)});
+ window.__mpadOn=()=>th0()=='orig'&&innerWidth<innerHeight&&(matchMedia('(pointer:coarse)').matches||innerWidth<700);
+ function th0(){try{return localStorage.getItem('webTheme')||'orig'}catch(e){return 'orig'}}
+ if(/[?&]app=1/.test(location.search))setTimeout(()=>{const w=$$('wStart');if(w)w.click()},700);
+ setTimeout(()=>{try{sizeScreen()}catch(e){}},100);
 })();
 }
 </script>
