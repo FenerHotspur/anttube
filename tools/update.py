@@ -69,6 +69,15 @@ def items(d, lim=40):
             return
         if 'reelItemRenderer' in o or 'shortsLockupViewModel' in o:
             return
+        if 'playlistVideoRenderer' in o:
+            p = o['playlistVideoRenderer']
+            vid = p.get('videoId')
+            if vid and vid not in seen and p.get('isPlayable', True) is not False:
+                seen.add(vid)
+                try: L = int(p.get('lengthSeconds') or 0)
+                except Exception: L = 0
+                out.append([vid, L or secs(txt(p.get('lengthText'))), txt(p.get('title'))])
+            return
         r = o.get('videoRenderer') or o.get('gridVideoRenderer') or o.get('compactVideoRenderer') or o.get('videoWithContextRenderer')
         if r and r.get('videoId'):
             vid = r['videoId']
@@ -107,6 +116,14 @@ def main():
             else:
                 fail += 1
             time.sleep(0.8)
+    for k, p in src.get('YTPL', {}).items():
+        d = parse(get('https://www.youtube.com/playlist?hl=da&list=' + p['id']))
+        if not d:
+            fail += 1; continue
+        L = [[x[0], x[1], clean(x[2])[:80]] for x in items(d, 200) if p.get('min', 0) <= x[1] <= 14400]
+        if L:
+            cache['PL:' + p['id']] = {'t': now, 'i': L}; ok += 1
+        time.sleep(0.8)
     bake = {}
     for k, handles in YTH.items():
         L = []
@@ -114,6 +131,9 @@ def main():
             e = cache.get(h)
             if e and now - e['t'] < 21 * 86400: L.extend(e['i'])
         if L: bake[k] = L
+    for k, p in src.get('YTPL', {}).items():
+        e = cache.get('PL:' + p['id'])
+        if e and now - e['t'] < 21 * 86400: bake[k] = e['i']
     print('kanaler ok', ok, 'fejl', fail)
     LOG['kanaler'] = {'ok': ok, 'fejl': fail}
 
