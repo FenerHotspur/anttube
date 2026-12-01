@@ -1747,7 +1747,7 @@ function crtOff(){const e=v45el('offFx','layer','<i class="t"></i><i class="b"><
 ACT.share=()=>{if(st.on)shareOpen()};ACT.tmach=()=>{if(st.on)tmOpenPicker()};
 if(!IS_WEB)setTimeout(()=>{fetch(PAGES+'bake-web.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j)ytMerge(j)}).catch(()=>{})},60000);
 /* ---------- YouTube-spillelister som kanaler ---------- */
-const YTPL={pl_action:{id:'PLum50h_rWpG5e-46sLWgZAvWrbGzms---',name:'Action Movies',short:'ACTION',color:'#b71c1c',min:2400},pl_free:{id:'PL3WO6hi4xexjHrN__HkmyRMR4n_nk3Mjz',name:'Free Movie Mix',short:'FILM MIX',color:'#4e342e',min:2400}};
+const YTPL={pl_action:{id:'PLum50h_rWpG5e-46sLWgZAvWrbGzms---',name:'Action Movies',short:'ACTION',color:'#b71c1c',min:2400},pl_free:{id:'PL3WO6hi4xexjHrN__HkmyRMR4n_nk3Mjz',name:'Free Movie Mix',short:'FILM MIX',color:'#4e342e',min:2400},pl_best:{id:'PL30RAv-0lkxHdTcoGGgx5L6eXIHnnrEHC',name:'Best Free Movies',short:'BEST FILM',color:'#283593',min:2400}};
 for(const [k,p] of Object.entries(YTPL)){DKYT[k]=[];let c0=null;try{c0=JSON.parse(localStorage.getItem('plc_'+k)||'null')}catch(e){}if(c0&&c0.i)DKYT[k].push(...c0.i);const c=mkDK(p.name,p.short,p.color,DKYT[k],1);c.free=1;prepCh(c);CHANNELS.push(c)}
 async function plUpd(){for(const [k,p] of Object.entries(YTPL)){try{let c0=null;try{c0=JSON.parse(localStorage.getItem('plc_'+k)||'null')}catch(e){}if(c0&&Date.now()-c0.t<12*3600e3)continue;
  const t=await (await tfetch('https://www.youtube.com/playlist?list='+p.id+'&hl=da',{},20000)).text();const d=ytParse(t);if(!d)continue;
