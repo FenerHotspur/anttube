@@ -339,6 +339,37 @@ html.web,html.web body{background:#000;overscroll-behavior:none;-webkit-user-sel
 #wBar{position:fixed;left:50%;bottom:calc(2.5vh + env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:99990;display:flex;gap:.6vw;padding:.8vh .8vw;background:rgba(10,10,14,.88);border:1px solid rgba(255,255,255,.12);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .28s cubic-bezier(.2,.9,.2,1)}
 #wBar.on{transform:translate(-50%,0)}
 #wBar{max-width:96vw;overflow-x:auto;scrollbar-width:none}
+/* ===== Web-temaer: Original · Stue · Jul ===== */
+#thCab{display:none;position:fixed;inset:0;z-index:0;pointer-events:none}
+html.th-stue,html.th-stue body{background:radial-gradient(ellipse at 50% 30%,#3a2a1e,#160e09 70%)!important}
+html.th-jul,html.th-jul body{background:linear-gradient(#0b1430,#1b2d5c 60%,#2a3f74)!important}
+html.th-stue #thCab{display:block}
+#thWood{position:absolute;border-radius:28px;background:repeating-linear-gradient(92deg,#6b3f22 0 7px,#7a4a28 7px 15px,#5e361c 15px 19px);box-shadow:0 30px 70px rgba(0,0,0,.65),inset 0 0 0 3px rgba(255,220,170,.12),inset 0 -14px 30px rgba(0,0,0,.35)}
+#thBezel{position:absolute;border-radius:22px;background:#141416;box-shadow:inset 0 0 0 3px #2a2a2e,0 0 0 4px #3b2414}
+#thPanel{position:absolute;pointer-events:auto;border-radius:16px;background:linear-gradient(#e9e0cc,#d4c8ae);box-shadow:inset 0 2px 0 #fff8,inset 0 -3px 8px #0003;display:flex;flex-direction:column;align-items:center;gap:2.2%;padding:4% 6%;font-family:Rubik,system-ui,sans-serif;color:#3a2a1e;overflow:hidden}
+#thPanel *{font-family:Rubik,system-ui,sans-serif}#thPanel .brand{font-family:Bungee,Impact,sans-serif!important}#thPanel .led{font-family:DSEG7,monospace!important}
+#thPanel .brand{font:400 clamp(16px,1.9vw,26px)/1 Bungee,sans-serif;color:#b3202a;letter-spacing:.04em}
+#thPanel .model{font:600 clamp(8px,.7vw,11px)/1.2 Rubik;letter-spacing:.25em;text-align:center;opacity:.75}
+#thPanel .grill{width:88%;height:9%;border-radius:6px;background:repeating-linear-gradient(0deg,#2b2118 0 3px,#cbbd9f 3px 6px)}
+#thPanel .led{width:88%;padding:4% 0;border-radius:6px;background:#1a0606;text-align:center;font:700 clamp(18px,2.2vw,32px)/1 DSEG7,monospace;color:#ff3b2f;text-shadow:0 0 8px #ff3b2f}
+#thDial{position:relative;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6d6d72,#232326 70%);box-shadow:0 6px 14px #0007,inset 0 2px 3px #fff4;cursor:grab;transition:transform .25s cubic-bezier(.3,1.6,.5,1);touch-action:none}
+#thDial:after{content:'';position:absolute;left:50%;top:7%;width:7%;height:30%;margin-left:-3.5%;border-radius:4px;background:#f2c230;box-shadow:0 0 4px #000}
+#thDialWrap{position:relative;width:100%;display:flex;justify-content:center}
+#thDialWrap small{position:absolute;top:50%;transform:translateY(-50%);font:700 clamp(9px,.8vw,12px) Rubik;opacity:.7}
+#thPanel .row{display:flex;gap:6%;width:88%}
+#thPanel button{flex:1;border:0;border-radius:8px;padding:6% 0;font:700 clamp(10px,.9vw,14px)/1 Rubik;color:#3a2a1e;background:linear-gradient(#fbf6ea,#d9cfb8);box-shadow:0 3px 0 #9c8f74,0 4px 6px #0003;cursor:pointer}
+#thPanel button:active{transform:translateY(2px);box-shadow:0 1px 0 #9c8f74}
+#thPanel .pw{width:88%;flex:0 0 auto;background:linear-gradient(#e5483a,#b3202a);color:#fff;box-shadow:0 3px 0 #6e1118,0 4px 6px #0004}
+#thPanel .lbl{font:700 clamp(8px,.7vw,11px)/1 Rubik;letter-spacing:.2em;opacity:.6}
+#thSnow{position:fixed;inset:0;z-index:0;pointer-events:none;display:none}
+html.th-jul #thSnow{display:block}
+#thGarl{position:absolute;left:0;right:0;top:0;height:46px;display:none}
+html.th-jul #thGarl{display:block}
+#thToast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:100000;padding:10px 18px;border-radius:12px;background:#000c;color:#fff;font:600 16px Rubik,sans-serif;display:none}
+#thToast.on{display:block}
+html.th-stue .tv{z-index:1}
+@media (max-aspect-ratio:1/1){#thPanel{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:2% 3%}#thPanel .grill,#thPanel .model{display:none}#thDialWrap{width:28%}#thDial{width:100%}#thPanel .row,#thPanel .led,#thPanel .pw{width:30%}}
+
 #wBar button{width:clamp(48px,6.6vw,74px);height:clamp(48px,6.6vw,74px);border:0;border-radius:14px;background:#1c1c1e;color:#fff;font:600 clamp(11px,1.3vw,14px)/1.1 Rubik,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #wBar button b{font-size:clamp(18px,2.4vw,26px);font-weight:400;line-height:1}
 #wBar button:active{background:#3a3a3c;transform:scale(.95)}#wBar button.hot{background:#ff2e63}
@@ -352,7 +383,7 @@ html.web .menu.tt .mbox{padding-top:calc(3.2vh + 64px)}
 </head>
 <body>
 <div id="wStart"><b>AntTube</b><div>Retro-TV · YouTube · Live · IPTV</div><div class="btn">▶ TRYK FOR AT TÆNDE</div><i>Swipe ◄ ► for at skifte kanal · tryk på skærmen for knapper</i></div>
-<div id="wBar"><button data-w="menu"><b>☰</b>Menu</button><button data-w="chDown"><b>◀</b>CH −</button><button data-w="chUp"><b>▶</b>CH +</button><button data-w="guide"><b>▤</b>Guide</button><button data-w="info"><b>ⓘ</b>Info</button><button data-w="fx"><b>🎞</b>Filter</button><button data-w="mute"><b>🔇</b>Lyd</button><button data-w="tmach"><b>⏳</b>År</button><button data-w="share"><b>👥</b>Del</button><button data-w="fs"><b>⛶</b>Skærm</button><button data-w="power" class="hot"><b>⏻</b>Sluk</button></div>
+<div id="wBar"><button data-w="menu"><b>☰</b>Menu</button><button data-w="chDown"><b>◀</b>CH −</button><button data-w="chUp"><b>▶</b>CH +</button><button data-w="guide"><b>▤</b>Guide</button><button data-w="info"><b>ⓘ</b>Info</button><button data-w="fx"><b>🎞</b>Filter</button><button data-w="mute"><b>🔇</b>Lyd</button><button data-w="tmach"><b>⏳</b>År</button><button data-w="share"><b>👥</b>Del</button><button data-w="theme"><b>🎨</b>Tema</button><button data-w="fs"><b>⛶</b>Skærm</button><button data-w="power" class="hot"><b>⏻</b>Sluk</button></div>
 <div id="wNav"><button data-n="back">‹ TILBAGE</button><button data-n="close" class="x">✕</button></div>
 
 <div id="gn"><b>🌙 GODNAT · tryk en tast for at stoppe</b></div><div id="wr"></div>
@@ -1016,7 +1047,7 @@ function sizeScreen(){const tv=document.documentElement.classList.contains('tv')
  document.documentElement.classList.toggle('cab',isTV&&!tv);const tvEl=document.querySelector('.tv');
  if(tv){screen.style.width=W+'px';screen.style.height=H+'px';tvEl.style.width=''}
  else{screen.style.width='';tvEl.style.width=isTV?Math.round(Math.min(W*.94,H*.94*1.3))+'px':'';screen.style.height='';screen.style.height=Math.round(screen.clientWidth*.75)+'px'}
- fitAll()}
+ if(window.__thLayout)window.__thLayout();fitAll()}
 window.addEventListener('resize',()=>setTimeout(sizeScreen,60));
 /* Plex bağlama ekranı (plex.tv/link) */
 let pxPoll=null;
@@ -1766,7 +1797,7 @@ if(isTV){document.documentElement.classList.add('tv');setTimeout(sizeScreen,0);s
  try{const _s=settingsList;settingsList=()=>_s().filter(x=>!/Erotik|PIN|Phone remote|Update YouTube|Check live|Skip offline/.test(x.l))}catch(e){}
  try{const _l=tmList;tmList=()=>{const r=_l();if(r&&mMode=='set')return r.filter(x=>!/Lås|Telefon/.test(x.l));if(r&&mMode=='tools')return r.filter(x=>!/Telefon/.test(x.l));return r}}catch(e){}
  try{fetch('bake-web.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j)ytMerge(j)}).catch(()=>{})}catch(e){}
- const K=a=>{try{window.KE_act(a)}catch(e){}};let hideT=0;
+ const K=a=>{if(a=='theme'){try{window.__thCycle()}catch(e){}return}try{window.KE_act(a)}catch(e){}};let hideT=0;
  const bar=$$('wBar'),nav=$$('wNav');
  const anyOpen=()=>!!(menuOpen()||modal||($$('shareOv')&&$$('shareOv').classList.contains('on'))||$$('guide').classList.contains('on'));
  const showBar=()=>{bar.classList.add('on');clearTimeout(hideT);hideT=setTimeout(()=>bar.classList.remove('on'),5000)};
@@ -1784,6 +1815,45 @@ if(isTV){document.documentElement.classList.add('tv');setTimeout(sizeScreen,0);s
   if(dy>90&&Math.abs(dy)>Math.abs(dx)*1.5&&Date.now()-st0<700){K('menu');return}},{passive:true});
  document.addEventListener('click',e=>{if(e.target.closest('#wBar,#wNav,#wStart,#mlist,.mbox,.modalbox,#ttx,button,a,input,select'))return;if(anyOpen())return;bar.classList.contains('on')?bar.classList.remove('on'):showBar()});
  document.addEventListener('gesturestart',e=>e.preventDefault());
+})();
+
+/* ===== Web-temaer ===== */
+(()=>{if(!window.__WEB)return;const $$=id=>document.getElementById(id);
+ const THEMES=[['orig','Original'],['stue','Stue-TV'],['jul','Jul-stue']];
+ let th=(()=>{try{return localStorage.getItem('webTheme')||'orig'}catch(e){return 'orig'}})();if(!THEMES.some(t=>t[0]==th))th='orig';
+ const cab=document.createElement('div');cab.id='thCab';cab.innerHTML='<div id="thWood"></div><div id="thBezel"></div><div id="thPanel"><div class="brand">ANTTUBE</div><div class="model">COLOR TELEVISION<br>MODEL AT-45</div><div class="grill"></div><div class="led" id="thLed">--</div><div id="thDialWrap"><small style="left:4%">CH−</small><div id="thDial"></div><small style="right:4%">CH+</small></div><div class="pw" role="button" tabindex="0" id="thPw" style="text-align:center;border-radius:8px;padding:6% 0;font:700 clamp(10px,.9vw,14px)/1 Rubik;cursor:pointer">⏻ POWER</div><div class="lbl">KANAL</div><div class="row"><button data-k="chDown">▼</button><button data-k="chUp">▲</button></div><div class="lbl">LYD</div><div class="row"><button data-k="volDown">−</button><button data-k="volUp">+</button></div><div class="row"><button data-k="menu">MENU</button><button data-k="guide">GUIDE</button></div></div>';
+ document.body.insertBefore(cab,document.body.firstChild);
+ const snow=document.createElement('canvas');snow.id='thSnow';document.body.insertBefore(snow,document.body.firstChild);
+ const garl=document.createElement('div');garl.id='thGarl';garl.innerHTML='<svg width="100%" height="46" preserveAspectRatio="none" viewBox="0 0 1000 46"><path d="M0 8 Q 62 40 125 8 T 250 8 T 375 8 T 500 8 T 625 8 T 750 8 T 875 8 T 1000 8" fill="none" stroke="#1f5e2e" stroke-width="12" stroke-linecap="round"/>'+Array.from({length:16},(_,i)=>{const x=31+i*62.5,y=i%2?12:30;return '<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+['#e53935','#fdd835','#1e88e5','#fff'][i%4]+'"/>'}).join('')+'</svg>';cab.appendChild(garl);
+ const toast=document.createElement('div');toast.id='thToast';document.body.appendChild(toast);
+ const K=a=>{try{window.KE_act(a)}catch(e){}};
+ cab.querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();K(b.dataset.k)}));
+ $$('thPw').addEventListener('click',e=>{e.stopPropagation();K('power')});
+ let rot=0;const dial=$$('thDial');
+ const turn=d=>{rot+=d*30;dial.style.transform='rotate('+rot+'deg)';K(d>0?'chUp':'chDown')};
+ dial.addEventListener('click',e=>{e.stopPropagation();const r=dial.getBoundingClientRect();turn(e.clientX>r.left+r.width/2?1:-1)});
+ dial.addEventListener('wheel',e=>{e.preventDefault();turn(e.deltaY>0?1:-1)},{passive:false});
+ let dx=null;dial.addEventListener('pointerdown',e=>{dx=e.clientX;dial.setPointerCapture(e.pointerId)});dial.addEventListener('pointerup',e=>{if(dx!=null&&Math.abs(e.clientX-dx)>25)turn(e.clientX>dx?1:-1);dx=null});
+ setInterval(()=>{try{const c=CHANNELS[st.ch];$$('thLed').textContent=st.on&&c?(String(c.no).padStart(3,'0')):'---'}catch(e){}},400);
+ window.__thLayout=()=>{const H=document.documentElement;H.classList.toggle('th-stue',th!='orig');H.classList.toggle('th-jul',th=='jul');const tvEl=document.querySelector('.tv');
+  if(th=='orig'){tvEl.style.position='';tvEl.style.left='';tvEl.style.top='';tvEl.style.height='';Object.assign(screen.style,{position:'',left:'',top:'',right:'',bottom:'',inset:'',borderRadius:'',overflow:''});return}
+  const W=innerWidth,Hh=innerHeight,port=W<Hh*1.05,pad=Math.round(Math.max(14,Math.min(W,Hh)*.035)),top=th=='jul'?pad+30:pad;
+  let pw=port?0:Math.round(Math.min(250,Math.max(150,W*.17))),ph=port?Math.round(Math.min(210,Hh*.26)):0;
+  let aw=W-pw-pad*(port?4:5),ah=Hh-top-pad*3-ph,w=aw,h=Math.round(w*9/16);if(h>ah){h=ah;w=Math.round(h*16/9)}
+  const cw=w+pad*2+(port?0:pw+pad),ch=h+pad*2+(port?ph+pad:0),cx=Math.round((W-cw)/2),cy=Math.round(top+(Hh-top-ch)/2);
+  const sx=cx+pad,sy=cy+pad;Object.assign($$('thWood').style,{left:cx+'px',top:cy+'px',width:cw+'px',height:ch+'px'});
+  Object.assign($$('thBezel').style,{left:sx-8+'px',top:sy-8+'px',width:w+16+'px',height:h+16+'px'});
+  Object.assign($$('thPanel').style,port?{left:sx+'px',top:sy+h+pad+'px',width:w+'px',height:ph+'px'}:{left:sx+w+pad+'px',top:sy+'px',width:pw+'px',height:h+'px'});
+  tvEl.style.position='fixed';tvEl.style.left=sx+'px';tvEl.style.top=sy+'px';tvEl.style.width=w+'px';tvEl.style.height=h+'px';Object.assign(screen.style,{position:'absolute',left:'0',top:'0',right:'auto',bottom:'auto',inset:'auto',width:w+'px',height:h+'px'});screen.style.borderRadius='14px';screen.style.overflow='hidden';
+  requestAnimationFrame(()=>{const r=screen.getBoundingClientRect(),ox=sx-r.left,oy=sy-r.top;if(Math.abs(ox)>1||Math.abs(oy)>1){tvEl.style.left=(parseFloat(tvEl.style.left)+ox)+'px';tvEl.style.top=(parseFloat(tvEl.style.top)+oy)+'px'}});
+  snow.width=W;snow.height=Hh};
+ const setTh=k=>{th=k;try{localStorage.setItem('webTheme',k)}catch(e){}screen.style.borderRadius='';sizeScreen();setTimeout(sizeScreen,60);toast.textContent='Tema: '+THEMES.find(t=>t[0]==k)[1];toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),1600)};
+ window.__thCycle=()=>{const i=THEMES.findIndex(t=>t[0]==th);setTh(THEMES[(i+1)%THEMES.length][0])};
+ addEventListener('keydown',e=>{if(e.key=='t'||e.key=='T'){if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;window.__thCycle()}});
+ /* sne */
+ const fl=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,s:.2+Math.random()*.6,w:Math.random()*6.28}));const cx2=snow.getContext('2d');
+ (function sn(){if(th=='jul'){const W=snow.width,Hh=snow.height;cx2.clearRect(0,0,W,Hh);cx2.fillStyle='#fff';for(const f of fl){f.y+=f.s/600;f.w+=.02;if(f.y>1){f.y=-.02;f.x=Math.random()}cx2.globalAlpha=.55+f.r/6;cx2.beginPath();cx2.arc((f.x+Math.sin(f.w)*.01)*W,f.y*Hh,f.r,0,6.28);cx2.fill()}}requestAnimationFrame(sn)})();
+ setTimeout(()=>{sizeScreen()},50);
 })();
 }
 </script>
