@@ -18,6 +18,16 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v5.0
+- 🎁 **Julekalender** – en ny låge hver dag fra 1. til 24. december med gamle julefilm, tegnefilm og julereklamer.
+- 🎮 **Spil på Tekst-TV** (side 300) – *Danmark-quiz* med 10 spørgsmål (svar med 1-2-3-4) og *Slangen*, som du styrer med pilene. Rekorderne gemmes.
+- 📰 **Ugens TV** – Tekst-TV side 210–216 viser programmet kl. 20.00 for hele ugen. På web kan TV-bladet printes.
+- 🔀 **Kanal-surf** – AntTube zapper selv rundt; tryk på en knap, når du vil blive.
+- 🎂 **Dit fødselsår** – Tidsmaskinen sender fra det år, du blev født.
+- ✨ **Dit AntTube-år** – din seertype, dit yndlingsår og en QR-kode, så du kan dele dit år.
+- 🎙 **Stemme fra telefonen** (AntTube Remote v1.9) – sig "kanal 5", "1987", "Godmorgen Danmark", "næste" eller "quiz".
+- 🎨 **Tema** ligger nu direkte i menuen.
+
 ## Nyt i v4.9
 - 🎬 **Film-temaer** – fire nye temaer, der klæder både TV-kabinettet, menuerne, Tekst-TV, guiden og lydene på: 🚀 **Rumstation** (metal og grøn terminal-skrift), 🎄 **Familiejul** (valnød, sne og klokkelyd), 🌙 **Midnat** (VHS-gys med lyn og knirk) og 🕹️ **Arkade 84** (krom og neon). Skift med **Tema**-knappen eller tasten **T**. Original-temaet er der stadig.
 - 📺 I TV-appen: *Indstillinger → Tema (menuer & lyd)*.
@@ -53,8 +63,8 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 | Udgave | Til | Hent |
 |---|---|---|
 | **AntTube Web** | iPad, iPhone, computer – i browseren | [fenerhotspur.github.io/anttube](https://fenerhotspur.github.io/anttube/) |
-| **Danish AntTube v4.9** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
-| **AntTube Remote v1.8** | Android-telefon som fjernbetjening | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
+| **Danish AntTube v5.0** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
+| **AntTube Remote v1.9** | Android-telefon som fjernbetjening | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 | **AntTube Mobil v1.1** | Android-telefon og -tablet | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 
 ## Brug på iPad
@@ -68,7 +78,7 @@ På en computer virker tastaturet også: piletaster, Enter, `O` (menu), `G` (gui
 
 ## Installér på Android TV
 
-Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v4.9.apk`. Telefon-appen `AntTubeRemote-v1.8.apk` forbindes over samme wifi med en kode, som vises på TV'et.
+Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v5.0.apk`. Telefon-appen `AntTubeRemote-v1.9.apk` forbindes over samme wifi med en kode, som vises på TV'et.
 
 ## Godt at vide
 
