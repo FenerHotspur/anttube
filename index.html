@@ -3086,6 +3086,29 @@ const _ml58=menuList;menuList=function(){const L=_ml58.apply(this,arguments);try
 try{I18.unshift(['⚡ Afspilning','⚡ Playback','⚡ Reproducción'],['FULD EFFEKT','FULL EFFECTS','EFECTOS COMPLETOS'],['GLAT AFSPILNING','SMOOTH PLAYBACK','REPRODUCCIÓN FLUIDA'],['SVAGT SIGNAL · NÆSTE PROGRAM','WEAK SIGNAL · NEXT PROGRAMME','SEÑAL DÉBIL · SIGUIENTE PROGRAMA']);I18EXACT.add('GLAT');I18.unshift(['GLAT','SMOOTH','FLUIDA']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
 }catch(e){try{logErr('v5.8: '+e.message)}catch(_){}}
 
+/* ---------- v5.9: Øjenskåner (dæmpning + varmt lys, auto og manuel) ---------- */
+try{
+const EYE=[['fra','FRA',0,0],['auto','AUTO',-1,-1],['lav','LAV',.25,.08],['mellem','MELLEM',.45,.12],['hoej','HØJ',.62,.15],['maks','MAKS',.78,.18]];
+if(!st.eye)st.eye='fra';
+const eyeEl=document.createElement('div');eyeEl.id='eyeCare';
+eyeEl.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:2147483000;opacity:1;transition:background-color 2.5s ease;background:rgba(0,0,0,0)';
+const eyeWarm=document.createElement('div');eyeWarm.style.cssText='position:absolute;inset:0;transition:background-color 2.5s ease;background:rgba(255,120,0,0)';eyeEl.appendChild(eyeWarm);
+document.body.appendChild(eyeEl);
+const eyeHost=()=>{const f=document.fullscreenElement||document.webkitFullscreenElement;const p=f||document.body;if(eyeEl.parentNode!==p)p.appendChild(eyeEl)};
+document.addEventListener('fullscreenchange',eyeHost);document.addEventListener('webkitfullscreenchange',eyeHost);
+function eyeAuto(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;
+ if(h>=7&&h<17)return[0,0];if(h>=17&&h<20)return[.25,.08];if(h>=20&&h<22)return[.45,.12];return[.62,.15]}
+function eyeLevel(){const e=EYE.find(x=>x[0]==st.eye)||EYE[0];return e[2]<0?eyeAuto():[e[2],e[3]]}
+function eyeApply(){const[d,w]=eyeLevel();eyeEl.style.backgroundColor='rgba(0,0,0,'+d+')';eyeWarm.style.backgroundColor='rgba(255,120,0,'+w+')';eyeHost()}
+function eyeName(){const e=EYE.find(x=>x[0]==st.eye)||EYE[0];if(st.eye=='auto'){const[d]=eyeAuto();return'AUTO · '+Math.round(d*100)+'%'}return e[1]}
+function eyeNext(dir){const i=EYE.findIndex(x=>x[0]==st.eye);st.eye=EYE[(i+(dir||1)+EYE.length)%EYE.length][0];save();eyeApply();showOsdMsg('👁 ØJENSKÅNER: '+eyeName())}
+eyeApply();setInterval(()=>{if(st.eye=='auto')eyeApply()},60000);
+KEYS.e='eye';KEYS.E='eye';ACT.eye=()=>eyeNext(1);try{RC_KEYS.push('eye')}catch(e){}
+const _ml59=menuList;menuList=function(){const L=_ml59.apply(this,arguments);try{if(mMode=='tools'){const i=Math.max(0,L.findIndex(x=>x&&/^🎞 /.test(x.l)));L.splice(i,0,{l:'👁 Øjenskåner',r:eyeName(),a:()=>{eyeNext(1);renderMenu()}})}}catch(e){}return L};
+{const _sd=sayDo;sayDo=function(q){const x=String(q||'').toLowerCase();if(/øjen|ojen|dæmp|daemp|mørk|mork|lys/.test(x)){if(/fra|sluk|af/.test(x)){st.eye='fra'}else if(/auto/.test(x)){st.eye='auto'}else if(/maks|max|mest/.test(x)){st.eye='maks'}else{const i=EYE.findIndex(e=>e[0]==st.eye);st.eye=i<2?'mellem':EYE[Math.min(EYE.length-1,i+1)][0]}save();eyeApply();showOsdMsg('👁 ØJENSKÅNER: '+eyeName());return}return _sd.apply(this,arguments)}}
+try{I18.unshift(['👁 Øjenskåner','👁 Eye comfort','👁 Descanso visual'],['ØJENSKÅNER','EYE COMFORT','DESCANSO VISUAL'],['MELLEM','MEDIUM','MEDIO'],['MAKS','MAX','MÁX']);I18EXACT.add('LAV');I18EXACT.add('HØJ');I18.unshift(['LAV','LOW','BAJO'],['HØJ','HIGH','ALTO']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+}catch(e){try{logErr('v5.9: '+e.message)}catch(_){}}
+
 }
 </script>
 </body>
