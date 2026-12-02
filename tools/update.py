@@ -101,6 +101,70 @@ def items(d, lim=40):
 
 def clean(t): return EMOJI.sub('', t).strip()
 
+LOKPL = ['Valby', 'Holte', 'Lyngby', 'Hvidovre', 'Rødovre', 'Frederiksberg', 'København']
+LOKQ = {'live': ['København live webcam', 'Copenhagen live cam', 'Nyhavn live', 'Denmark live webcam', 'Øresund live cam'],
+        'trafik': ['Øresundsbron live', 'Storebæltsbroen live', 'Danmark motorvej live kamera', 'Denmark traffic live cam']}
+LOKLIVE = re.compile(r'københavn|kobenhavn|copenhagen|nyhavn|denmark|danmark|dansk|danish|øresund|oresund|helsingør|amager|tivoli|odense|aarhus|skagen|bornholm|\bdk\b', re.I)
+LOKTR = re.compile(r'bro\b|bridge|motorvej|motorway|highway|trafik|traffic|road|vej\b|e20|e45|e47|øresund|oresund|storebælt|great belt', re.I)
+
+def lok_parse(d):
+    out, seen = [], set()
+    def walk(o):
+        if len(out) >= 40: return
+        if isinstance(o, list):
+            for x in o: walk(x)
+            return
+        if not isinstance(o, dict): return
+        v = o.get('videoRenderer') or o.get('lockupViewModel')
+        if v:
+            vid = v.get('videoId') or v.get('contentId')
+            if vid and re.fullmatch(r'[\w-]{11}', vid) and vid not in seen:
+                seen.add(vid)
+                if 'videoRenderer' in o:
+                    ti = txt(v.get('title')); ln = secs(txt(v.get('lengthText')))
+                else:
+                    ti = txt(((v.get('metadata') or {}).get('lockupMetadataViewModel') or {}).get('title'))
+                    mm = re.search(r'"text": ?"(\d+(?::\d\d)+)"', json.dumps(v.get('contentImage') or {}))
+                    ln = secs(mm.group(1) if mm else '')
+                s = json.dumps(v)
+                live = (not ln) and bool(re.search(r'LIVE|live|direkte', s))
+                if ti and not re.search(r'members only|kun for medlemmer', ti, re.I):
+                    out.append([vid, ln, clean(ti)[:80], live])
+            return
+        for x in o.values(): walk(x)
+    walk(d)
+    return out
+
+def lokal(old):
+    def srch(q):
+        return parse(get('https://www.youtube.com/results?hl=da&gl=DK&search_query=' + urllib.parse.quote(q)))
+    N = {'live': [], 'trafik': [], 'dg': []}
+    for k in ('live', 'trafik'):
+        seen = set()
+        for q in LOKQ[k]:
+            d = srch(q)
+            if d:
+                for x in lok_parse(d):
+                    if x[3] and x[0] not in seen and LOKLIVE.search(x[2]) and (k == 'live' or LOKTR.search(x[2])):
+                        seen.add(x[0]); N[k].append([x[0], x[2]])
+            time.sleep(0.8)
+    seen = set()
+    for p in LOKPL:
+        rx = re.compile(p.replace('Kø', 'K(ø|o|oe)').replace('ø', '(ø|o|oe)'), re.I)
+        for q in (p + ' gamle dage', p + ' 1970 film', p + ' historie gamle billeder'):
+            d = srch(q); n = 0
+            if d:
+                for x in lok_parse(d):
+                    if n < 5 and x[0] not in seen and 90 <= x[1] <= 5400 and rx.search(x[2]):
+                        seen.add(x[0]); N['dg'].append([x[0], x[1], x[2], p]); n += 1
+            time.sleep(0.8)
+    res = dict(old or {})
+    for k in N:
+        if N[k]: res[k] = N[k]
+    res['t'] = int(time.time())
+    LOG['lokal'] = {k: len(N[k]) for k in N}
+    return res
+
 def main():
     src = json.load(open('yt-sources.json', encoding='utf-8'))
     try: cache = json.load(open('yt-cache.json', encoding='utf-8'))
@@ -175,6 +239,9 @@ def main():
     print('tidsmaskine år', len(tm))
     LOG['tidsmaskine_aar'] = len(tm); LOG['tid'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
+    try: bake['_lokal'] = lokal(cache.get('_lokal'))
+    except Exception as e: LOG['lokal_fejl'] = str(e)[:200]; bake['_lokal'] = cache.get('_lokal') or {}
+    if bake['_lokal']: cache['_lokal'] = bake['_lokal']
     if bake:
         json.dump(bake, open('bake-web.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if tm:
