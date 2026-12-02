@@ -2280,7 +2280,7 @@ const I18X=[[/\b(\d+) flere\b/g,'$1 more','$1 más'],[/\b(søn|man|tir|ons|tor|f
 const I18D={en:{søn:'Sun',man:'Mon',tir:'Tue',ons:'Wed',tor:'Thu',fre:'Fri',lør:'Sat'},es:{søn:'dom',man:'lun',tir:'mar',ons:'mié',tor:'jue',fre:'vie',lør:'sáb'}};
 const I18S=I18.slice().sort((a,b)=>b[0].length-a[0].length);
 const I18EXACT=new Set(['Tilbage','Lyd','Skærm','Sluk','Tænd','År','Del','Tema','Guide','Filter','KANAL','LYD','I dag','vind','Regn','Sne','Klart','Byger','Torden','Tåge','Vejret','VEJRET','Kanaler','KANALER','Tidsmaskine']);
-function i18(t){const L=st.lang;if(L=='da'||!t||!/[A-Za-zÆØÅæøå]/.test(t))return t;const k=L=='en'?1:2;const tt=t.trim();
+function i18(t){const L=st.lang;if(!t||!/[A-Za-zÆØÅæøå]/.test(t))return t;if(L=='da')return window.__daTr?__daTr(t):t;const k=L=='en'?1:2;const tt=t.trim();
  for(const e of I18S){if(I18EXACT.has(e[0])){if(tt===e[0])return t.replace(e[0],e[k]==null?(k==2?e[1]||e[0]:e[0]):e[k])}}
  let o=t;for(const e of I18S){if(I18EXACT.has(e[0]))continue;if(o.indexOf(e[0])>=0){const v=e[k]==null?(k==2&&e[1]?e[1]:e[0]):e[k];o=o.split(e[0]).join(v)}}
  for(const x of I18X){if(x[1]===null){o=o.replace(x[0],(m,d,r)=>I18D[L][d]+' '+r)}else o=o.replace(x[0],k==1?x[1]:x[2])}
@@ -2290,10 +2290,10 @@ function i18node(n){if(n.nodeType!==3)return;const p=n.parentNode;if(!p||/^(SCRI
  const cur=n.data;if(I18V.get(n)===cur)return;const src=cur;const out=i18(src);if(out!==src){I18O.set(n,src);I18V.set(n,out);n.data=out}}
 function i18walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())i18node(n)}
 function i18restore(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const o=I18O.get(n);if(o!=null&&I18V.get(n)===n.data){n.data=o;I18V.delete(n)}}}
-const I18MO=new MutationObserver(ms=>{if(st.lang=='da'||I18busy)return;I18busy=true;try{for(const m of ms){if(m.type==='characterData')i18node(m.target);else m.addedNodes.forEach(a=>{if(a.nodeType===3)i18node(a);else if(a.nodeType===1)i18walk(a)})}}finally{I18busy=false}});
+const I18MO=new MutationObserver(ms=>{if(I18busy)return;I18busy=true;try{for(const m of ms){if(m.type==='characterData')i18node(m.target);else m.addedNodes.forEach(a=>{if(a.nodeType===3)i18node(a);else if(a.nodeType===1)i18walk(a)})}}finally{I18busy=false}});
 I18MO.observe(document.body,{subtree:true,childList:true,characterData:true});
-function setLang(l){i18restore(document.body);st.lang=l;save();document.documentElement.lang=l;if(l!='da')i18walk(document.body);try{if(menuOpen())renderMenu()}catch(e){}}
-setTimeout(()=>{document.documentElement.lang=st.lang;if(st.lang!='da')i18walk(document.body)},300);
+function setLang(l){i18restore(document.body);st.lang=l;save();document.documentElement.lang=l;i18walk(document.body);try{if(menuOpen())renderMenu()}catch(e){}}
+setTimeout(()=>{document.documentElement.lang=st.lang;i18walk(document.body)},300);
 
 /* ---------- kanalerne ind i listen ---------- */
 /* ---------- v4.8: lokale kanaler (KBH Live, Trafikradio, Dengang, Godmorgen) ---------- */
@@ -3018,6 +3018,41 @@ const memSave=()=>{try{localStorage.setItem('menuMem',JSON.stringify(MEM))}catch
 {const _td=ttxDraw;ttxDraw=function(){const r=_td.apply(this,arguments);try{if(modal&&modal.t=='ttx'&&!modal.buf&&modal.page){MEM.p=modal.page;MEM.pt=Date.now();memSave()}}catch(e){}return r}}
 ACT.text=()=>{if(!st.on)return;const p=(MEM.p&&Date.now()-MEM.pt<FRESH)?MEM.p:100;ttxOpen(p)};
 }catch(e){try{logErr('v5.7.1: '+e.message)}catch(_){}}
+
+/* ---------- v5.7.2: sprogene blandes ikke længere ---------- */
+try{
+const DAM=[['▲▼ choose · OK select · ▶ favourite · ◀ hide · BACK close','▲▼ vælg · OK åbn · ▶ favorit · ◀ skjul · TILBAGE luk'],['Update YouTube channels now','Opdater YouTube-kanaler nu'],['Check live & radio now','Tjek live & radio nu'],['RANDOM MINUTE (LIKE TV)','TILFÆLDIGT MINUT (SOM TV)'],['Skip offline channels','Spring offline-kanaler over'],['Music on photo channels','Musik på billedkanaler'],['Ambient mode (idle)','Stemningstilstand (inaktiv)'],['Resume Plex films','Fortsæt Plex-film'],['Static noise sound','Sne-lyd'],['Live TV channels','Live-TV-kanaler'],['Link Plex server','Forbind Plex-server'],['Non-stop, 24/7','Nonstop, døgnet rundt'],['Commercial breaks','Reklamepauser'],['Clock on screen','Ur på skærmen'],['YouTube quality','YouTube-kvalitet'],['Erotik section','Erotik-sektion'],['PLEASE STAND BY','VENT VENLIGST'],['Screen corners','Skærmhjørner'],['Weather city','Vejrby'],['Next episode','Næste afsnit'],['Picture size','Billedstørrelse'],['Channel logo','Kanallogo'],['Surf with ▲▼','Zap med ▲▼'],['ALL CHANNELS','ALLE KANALER'],['News ticker','Nyhedsbånd'],['Sleep timer','Sove-timer'],['Unlink Plex','Fjern Plex'],['Turn TV off','Sluk TV'],['CRT effect','CRT-effekt'],['Change PIN','Skift PIN'],['Subtitles','Undertekster'],['Tuning in…','Indstiller …'],['Coming up','Om lidt'],['TV guide','TV-guide'],['◂ Back','◂ Tilbage']];
+const DAX={Settings:'Indstillinger',Sound:'Lyd',NEVER:'ALDRIG',ON:'TIL',OFF:'FRA',LIGHT:'LET',HEAVY:'KRAFTIG',SQUARE:'FIRKANTET',ROUND:'RUND',NEW:'NY'};
+window.__daTr=t=>{const tt=t.trim();if(DAX[tt]!=null)return t.replace(tt,DAX[tt]);let o=t;for(const [a,b] of DAM)if(o.indexOf(a)>=0)o=o.split(a).join(b);return o};
+const ADD=[['Fredag kl. 20.00 · film for hele familien','Friday at 8 pm · films for the whole family','Viernes a las 20.00 · cine para toda la familia'],
+['Henter gamle film fra Valby, Holte, Lyngby, Hvidovre …','Loading old films from Valby, Holte, Lyngby, Hvidovre …','Cargando películas antiguas de Valby, Holte, Lyngby, Hvidovre …'],
+['Billeder: Det Kgl. Bibliotek · kb.dk','Photos: Royal Danish Library · kb.dk','Fotos: Biblioteca Real Danesa · kb.dk'],
+['Danmark og Norden – i ro og mag','Denmark and the Nordics – at a slow pace','Dinamarca y el Norte – con calma'],
+['PÅMINDELSER · OK = sæt/fjern ⏰','REMINDERS · OK = set/remove ⏰','RECORDATORIOS · OK = poner/quitar ⏰'],
+['Finder offentlige live-kameraer …','Finding public live cameras …','Buscando cámaras públicas en directo …'],
+['Tryk ▶ eller OK for at fortsætte','Press ▶ or OK to continue','Pulsa ▶ u OK para continuar'],
+['Lågerne åbner 1. december','The doors open on 1 December','Las puertas se abren el 1 de diciembre'],
+['Finder trafikkameraer …','Finding traffic cameras …','Buscando cámaras de tráfico …'],
+['Henter dagens historie …','Loading today\'s history …','Cargando la historia de hoy …'],
+['Telefon-fjernbetjening','Phone remote','Mando del móvil'],['◄ på en linje = slet','◄ on a line = delete','◄ en una línea = borrar'],
+['Godmorgen (wake-up)','Good morning (wake-up)','Buenos días (despertador)'],['Godmorgen, Danmark','Good morning, Denmark','Buenos días, Dinamarca'],
+['Udsendelserne begynder','Broadcasting begins','Comienzan las emisiones'],['GODMORGEN DANMARK','GOOD MORNING DENMARK','BUENOS DÍAS DINAMARCA'],
+['✕ Luk lille vindue','✕ Close small window','✕ Cerrar ventana pequeña'],['Forbind Plex-server','Connect Plex server','Conectar servidor Plex'],
+['Fredag kl. 20.00','Friday at 8 pm','Viernes a las 20.00'],['● BYEN LIGE NU','● THE CITY RIGHT NOW','● LA CIUDAD AHORA'],['Nulstil seertid','Reset watch time','Restablecer tiempo visto'],
+['SKIFT MELLEM DEM','ROTATE BETWEEN THEM','ALTERNAR ENTRE ELLOS'],['Imens: reklamer','Meanwhile: commercials','Mientras tanto: anuncios'],['KØBENHAVN LIVE','COPENHAGEN LIVE','COPENHAGUE EN DIRECTO'],
+['🍿 FREDAGSBIO','🍿 FRIDAY MOVIE','🍿 CINE DEL VIERNES'],['Aftenens film','Tonight\'s film','La película de esta noche'],['JULEKALENDER','ADVENT CALENDAR','CALENDARIO DE ADVIENTO'],
+['FREDAGSFILM','FRIDAY FILM','PELÍCULA DEL VIERNES'],['TRAFIKRADIO','TRAFFIC RADIO','RADIO DE TRÁFICO'],['MINE MÆRKER','MY BADGES','MIS INSIGNIAS'],['Glædelig jul','Merry Christmas','Feliz Navidad'],
+['★ Min kanaler','★ My channels','★ Mis canales'],['Et øjeblik …','One moment …','Un momento …'],['Fjern Plex','Remove Plex','Quitar Plex'],['🔒 Erotik','🔒 Erotic','🔒 Erótico'],
+['BILLEDE & LYD','PICTURE & SOUND','IMAGEN Y SONIDO'],['KANALER & YOUTUBE','CHANNELS & YOUTUBE','CANALES Y YOUTUBE'],['LÅS & PIN','LOCK & PIN','BLOQUEO Y PIN'],
+['Dansk YouTube','Danish YouTube','YouTube danés'],['Tema & Norden','Themes & Nordic','Temas y Nórdico'],['Retro Arkiv','Retro Archive','Archivo retro'],['Arkiv & Foto','Archive & Photos','Archivo y fotos'],
+['200 Kanaler','200 Channels','200 Canales'],['Live TV','Live TV','TV en directo'],['Tekst-TV','Teletext','Teletexto'],['⇄ Byt: ','⇄ Swap: ','⇄ Cambiar: '],['DENGANG I ','BACK THEN IN ','ANTAÑO EN '],['DENGANG','BACK THEN','ANTAÑO'],['FRE 20.00','FRI 20.00','VIE 20.00'],['LÅGE ','DOOR ','PUERTA ']];
+for(const r of ADD)if(!I18.some(x=>x[0]===r[0]))I18.unshift(r);
+const EXA=[['ON','ON','SÍ'],['OFF','OFF','NO'],['LIGHT','LIGHT','SUAVE'],['SQUARE','SQUARE','CUADRADO'],['ROUND','ROUND','REDONDO'],['TIL','ON','SÍ'],['FRA','OFF','NO'],['START','START','INICIAR'],['SKIFT','CHANGE','CAMBIAR'],['AKTIV','ACTIVE','ACTIVO'],['Telefon','Phone','Teléfono'],['System','System','Sistema']];
+for(const r of EXA){I18.unshift(r);I18EXACT.add(r[0])}
+I18X.push([/: FRA\b/g,': OFF',': NO'],[/: TIL\b/g,': ON',': SÍ'],[/\bNU: /g,'NOW: ','AHORA: '],[/\b(\d+) BÅND\b/g,'$1 TAPES','$1 CINTAS'],[/\b(\d+) AKTIVE\b/g,'$1 ACTIVE','$1 ACTIVOS']);
+I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length));
+setTimeout(()=>{try{i18restore(document.body);i18walk(document.body)}catch(e){}},400);
+}catch(e){try{logErr('v5.7.2: '+e.message)}catch(_){}}
 
 }
 </script>
