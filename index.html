@@ -3008,6 +3008,17 @@ GRPS.push('Hygge & Historie');{const _g=grpOf;grpOf=function(c){if(c&&c.g57)retu
 renumber();
 }catch(e){try{logErr('v5.7: '+e.message)}catch(_){}}
 
+/* ---------- v5.7.1: menuen og Tekst-TV husker hvor du var (15 min) ---------- */
+try{
+const MEM={m:null,mt:0,p:0,pt:0},FRESH=15*60e3;
+try{Object.assign(MEM,JSON.parse(localStorage.getItem('menuMem')||'{}'))}catch(e){}
+const memSave=()=>{try{localStorage.setItem('menuMem',JSON.stringify(MEM))}catch(e){}};
+{const _rm=renderMenu;renderMenu=function(){const r=_rm.apply(this,arguments);try{if(mItems&&mItems[mSel]){MEM.m={mode:mMode,sel:mSel,l:mItems[mSel].l};MEM.mt=Date.now();memSave()}}catch(e){}return r}}
+{const _om=openMenu;openMenu=function(){const M=MEM.m,MT=MEM.mt;const r=_om.apply(this,arguments);try{if(M&&Date.now()-MT<FRESH&&menuOpen()){const prev=mMode;mMode=M.mode;let L=[];try{L=menuList()}catch(e){L=[]}if(L.length){const i=L.findIndex(x=>x&&x.l==M.l);mSel=i>=0?i:Math.min(M.sel,L.length-1);renderMenu()}else{mMode=prev;renderMenu()}}}catch(e){}return r}}
+{const _td=ttxDraw;ttxDraw=function(){const r=_td.apply(this,arguments);try{if(modal&&modal.t=='ttx'&&!modal.buf&&modal.page){MEM.p=modal.page;MEM.pt=Date.now();memSave()}}catch(e){}return r}}
+ACT.text=()=>{if(!st.on)return;const p=(MEM.p&&Date.now()-MEM.pt<FRESH)?MEM.p:100;ttxOpen(p)};
+}catch(e){try{logErr('v5.7.1: '+e.message)}catch(_){}}
+
 }
 </script>
 </body>
