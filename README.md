@@ -18,6 +18,16 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v5.7
+- ⏺ **VHS-optagelse (REC)** – tryk R / REC, og programmet lægges på VHS-hylden. Båndet fortsætter, hvor du optog, med VHS-støj.
+- ⏸ **Pause med gamle reklamer** – tryk ▶❚❚ eller mellemrum: imens kører danske reklamer fra samme tid. Tryk igen for at fortsætte.
+- 🔥 **Hygge** – pejs, akvarium, regn og snefald nonstop. Efter kl. 21 skifter pauseskærmen til Hygge.
+- 🚂 **Nat-TV & Slow TV** – testbillede kl. 02.00 og 05.55, åbning kl. 06.00 og togture gennem Danmark og Norge.
+- 🔔 **Familiequiz** (Tekst-TV 304) – hele familien buzzer med AntTube Remote 2.0 på telefonen.
+- 📅 **Det skete i dag** (Tekst-TV 130 + kanal) – dagens historie med klip fra de år.
+- 📺 **Dansk TV-historie** (Tekst-TV 150–157) – fra 1951 til i dag; OK skifter TV-kabinet og tidsmaskine.
+- 🌦 **Vejret kl. 19.55** – et lille vejrprogram med speaker hver aften.
+
 ## Nyt i v5.6
 - 📼 **Ægte VHS-hylde** – SefBloods egen kælder: dine gemte programmer står med håndskrevne etiketter på båndene, og det valgte bånd vises i videomaskinen og på dens display.
 - 🏚️ **To nye kabinetter** – *Kælderen · VHS-hylde* og *Kælderværelset*, også lavet af SefBlood.
@@ -110,7 +120,7 @@ På en computer virker tastaturet også: piletaster, Enter, `O` (menu), `G` (gui
 
 ## Installér på Android TV
 
-Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v5.6.apk`. Telefon-appen `AntTubeRemote-v1.9.apk` forbindes over samme wifi med en kode, som vises på TV'et.
+Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v5.7.apk`. Telefon-appen `AntTubeRemote-v2.0.apk` forbindes over samme wifi med en kode, som vises på TV'et.
 
 ## Godt at vide
 

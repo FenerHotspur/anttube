@@ -1695,7 +1695,7 @@ function pairShow(){$('pairCode').textContent=st.rcKey;const b=$('pairbox');b.cl
 function pairHide(){clearInterval(RCS.pt);$('pairbox').classList.remove('on')}
 const RC_KEYS=['godnat','fx','power','mute','last','chUp','chDown','up','down','left','right','ok','back','menu','info','guide','text','full'];
 window.RC=function(q){try{RCS.rx=(RCS.rx||0)+1;const P=new URLSearchParams(q);if(P.get('k')!==st.rcKey){RCS.bad=P.get('k')||'x';pairShow();rcPush();return}if($('pairbox').classList.contains('on')){pairHide();showOsdMsg('📱 TELEFON FORBUNDET')}RCS.bad=0;const c=P.get('c');
- if(c=='key'){const a=P.get('a');if(RC_KEYS.includes(a)){if(a=='back'&&window.KE_back){if(window.KE_back()=='exit'&&st.on&&menuOpen())closeMenu()}else if(window.KE_act)window.KE_act(a)}}
+ if(c=='buzz'){window.__fq&&__fq.buzz(P.get('n'))}else if(c=='qa'){window.__fq&&__fq.ans(P.get('n'),+P.get('a'))}else if(c=='key'){const a=P.get('a');if(RC_KEYS.includes(a)){if(a=='back'&&window.KE_back){if(window.KE_back()=='exit'&&st.on&&menuOpen())closeMenu()}else if(window.KE_act)window.KE_act(a)}}
  else if(c=='num'){const n=parseInt(P.get('n'),10);const j=CHANNELS.findIndex(x=>x.no===n);if(j>=0){if(!st.on)ACT.power();closeModal();closeMenu();setCh(j)}else showOsdMsg('P'+n+' FINDES IKKE')}
  else if(c=='add'){rcAdd(P.get('n'),P.get('u')).then(ch=>{if(!ch)return;if(!st.on)ACT.power();if(modal&&modal.t!='rc')closeModal();closeMenu();setTimeout(()=>{setCh(CHANNELS.indexOf(ch));showOsdMsg('📱 '+(RCS.msg||'NY KANAL'))},st.on?50:1500)})}
  else if(c=='play'){const ch=CHANNELS.find(x=>x.mine&&x.mid==P.get('id'));if(ch){if(!st.on)ACT.power();closeModal();closeMenu();setCh(CHANNELS.indexOf(ch))}}
@@ -1886,7 +1886,7 @@ function tmRender(){mItems=menuList();if(!mItems.length)mItems=[{l:'(tom)',a:()=
  $('mlist').innerHTML=h}
 setInterval(()=>{if(menuOpen()&&tmOn())try{const hd=document.querySelector('.tth i');if(hd){const d=new Date();hd.textContent=hd.textContent.slice(0,-8)+d.toTimeString().slice(0,8)}}catch(e){}},1000);
 /* ===== v3.0: faste kanalnumre ===== */
-function renumber(){try{RCS.gT=0}catch(e){}const BLK={'AntTube':1,'Retro Arkiv':10,'Dansk YouTube':30,'Tema & Norden':50,'Gratis film & TV':60,'Arkiv & Foto':70,'Live TV':100,'Radio':180,'Retro TV (Plex)':200,'Plex':210,'Erotik':300,'IPTV':400};
+function renumber(){try{RCS.gT=0}catch(e){}const BLK={'AntTube':1,'Retro Arkiv':10,'Dansk YouTube':30,'Tema & Norden':50,'Gratis film & TV':60,'Arkiv & Foto':70,'Hygge & Historie':90,'Live TV':100,'Radio':180,'Retro TV (Plex)':200,'Plex':210,'Erotik':300,'IPTV':400};
  const curC=CHANNELS[st.ch],ord=new Map(CHANNELS.map((c,i)=>[c,i]));const pri=c=>c===MIXCH?0.5:ord.get(c);
  const by={};for(const c of CHANNELS){if(c.list){c.no='★';continue}if(c.tmp){c.no='▶';continue}const g=grpOf(c);(by[g]=by[g]||[]).push(c)}
  let last=0;for(const g of GRPS.slice().sort((x,y)=>(BLK[x]||999)-(BLK[y]||999))){const L=(by[g]||[]).sort((a,b)=>g=='AntTube'?pri(a)-pri(b):ord.get(a)-ord.get(b));let n=Math.max(BLK[g]||last+1,last+1);for(const c of L){if(c.mine&&n<150)n=150;c.no=n++}if(L.length)last=n-1}
@@ -2870,6 +2870,144 @@ window.__MPAD="";
  if(/[?&]app=1/.test(location.search))setTimeout(()=>{const w=$$('wStart');if(w)w.click()},700);
  setTimeout(()=>{try{sizeScreen();render()}catch(e){}},300);
 })();
+/* ---------- v5.7: REC, pause-reklamer, Hygge, Nat-TV, familiequiz, I dag i historien, TV-historie, 19:55-vejret ---------- */
+try{
+const s57=document.createElement('style');s57.textContent=`
+#recDot{position:absolute;top:5%;right:6%;z-index:60;font:700 clamp(14px,3vw,34px)/1 VT323,monospace;color:#ff1744;text-shadow:0 0 8px #ff1744;opacity:0;pointer-events:none;letter-spacing:.08em}
+#recDot.on{animation:recBl 1s steps(2) 4}
+@keyframes recBl{0%{opacity:1}100%{opacity:0}}
+#screen.vhsplay::after{content:'';position:absolute;inset:0;z-index:55;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px),linear-gradient(180deg,transparent 0 78%,rgba(255,255,255,.35) 80%,transparent 84%);background-size:100% 100%,100% 300%;animation:vhsTr 1.2s linear 2;mix-blend-mode:screen}
+#screen.vhsplay #vid,#screen.vhsplay iframe{filter:saturate(1.4) contrast(1.1) blur(.4px)}
+@keyframes vhsTr{0%{background-position:0 0,0 0}100%{background-position:0 0,0 100%}}
+#tcard{position:absolute;inset:0;z-index:58;display:none;background:#111}
+#tcard.on{display:block}#tcard svg{width:100%;height:100%}
+`;document.head.appendChild(s57);
+const recDot=document.createElement('div');recDot.id='recDot';recDot.textContent='● REC';screen.appendChild(recDot);
+
+/* --- 1. VHS-optagelse (REC) --- */
+function recNow(){if(!canSave()){showOsdMsg('KAN IKKE OPTAGE DETTE PROGRAM');return}
+ const it=Object.assign({},cur.it);delete it.s;const pos=Math.max(0,Math.floor((cur.off||0)+(now()-cur.t0)));const from=cur.it.from||CHANNELS[st.ch].name;
+ st.mylist=st.mylist.filter(x=>!(x.it.t==it.t&&x.from==from));st.mylist.unshift({it,from,at:Date.now(),pos,rec:1});if(st.mylist.length>100)st.mylist.length=100;save();
+ recDot.classList.remove('on');void recDot.offsetWidth;recDot.classList.add('on');try{crtSnd&&crtSnd('click')}catch(e){}
+ const mm=Math.floor(pos/60),ss=pos%60;showOsdMsg('● REC · '+two(mm)+':'+two(ss)+' · LAGT PÅ VHS-HYLDEN')}
+const _lp57=listPlay;listPlay=function(k){_lp57.apply(this,arguments);const e=st.mylist[listIdx];if(!e)return;
+ screen.classList.remove('vhsplay');void screen.offsetWidth;screen.classList.add('vhsplay');setTimeout(()=>screen.classList.remove('vhsplay'),2600);
+ if(e.rec&&e.pos>5){setTimeout(()=>{if(CHANNELS[st.ch]&&CHANNELS[st.ch].list)play(0,e.pos,true)},400);showOsdMsg('▶ FORTSÆTTER FRA '+two(Math.floor(e.pos/60))+':'+two(e.pos%60))}};
+
+/* --- 7. Pause med gamle reklamer --- */
+const PAUSECH={name:'Pause',short:'PAUSE',color:'#455a64',tmp:1,seed:9,items:[{k:'c',d:60,big:'⏸ PAUSE',s:0}],len:60,build(){return this.items}};CHANNELS.push(PAUSECH);
+let PZ=null;
+function pauseOn(){const ch=CHANNELS[st.ch];if(!st.on||!cur||!cur.it||cur.it.k!='v'||ch===PAUSECH||cur.it.live||ch.radio){showOsdMsg('KAN IKKE PAUSES');return}
+ PZ={ch,i:cur.i,off:(cur.off||0)+(now()-cur.t0)};const y=cur.it.y||null;
+ let pool=DKADS.filter(a=>y&&a[3]&&Math.abs(a[3]-y)<=4);if(pool.length<2)pool=DKADS.slice();const r=rng(Date.now()|0);const ads=shuffle(pool,r).slice(0,3);
+ const it=[{k:'c',d:4,big:'⏸ PAUSE',sub:'Imens: reklamer'+(y?' fra omkring '+y:' fra dengang')},...ads.map(a=>Y(a,1)),{k:'c',d:36000,big:'⏸ PAUSE',sub:'Tryk ▶ eller OK for at fortsætte'}];
+ let t=0;it.forEach(x=>{x.s=t;t+=x.d});PAUSECH.items=it;PAUSECH.len=t;
+ resSave&&resSave();st.ch=CHANNELS.indexOf(PAUSECH);clear();play(0,0,true);showOsdMsg('⏸ PAUSE')}
+function pauseOff(){if(!PZ)return;const P=PZ;PZ=null;const j=CHANNELS.indexOf(P.ch);if(j<0)return;st.ch=j;clear();play(P.i,P.off,true);showOsdMsg('▶ FORTSÆTTER')}
+KEYS.MediaPlayPause='pause';KEYS.MediaPause='pause';KEYS.MediaPlay='pause';KEYS[' ']='pause';KEYS.r='rec';KEYS.R='rec';KEYS.MediaRecord='rec';
+ACT.pause=()=>{if(PZ)pauseOff();else pauseOn()};ACT.rec=recNow;
+try{RC_KEYS.push('pause','rec')}catch(e){}
+{const _ok=ACT.ok;ACT.ok=function(){if(PZ&&!modal&&!(menuOpen&&menuOpen())){pauseOff();return}return _ok.apply(this,arguments)}}
+{const _sc=setCh;setCh=function(n){if(PZ&&CHANNELS[n]!==PAUSECH)PZ=null;return _sc.apply(this,arguments)}}
+
+/* --- 2. Hygge-kanal --- */
+const HYG=[["cdKop6aixVE",36000,"Pejs · 10 timer"],["mSX3OyW9Rao",36000,"Pejseaften med knitrende brænde"],["L_LUpnjgPso",36000,"Hyggelig pejs"],["w3j6dMm1-fU",36000,"Brændeovn i 4K"],["y181Szx6p78",12602,"Pejs med regn og blæst"],["ldkFLXs6nOk",36000,"Pejs i 4K · 12 timer"],["_kvEuReNgsw",36000,"Akvarium · koralrev i 4K"],["XVkADAwOXnU",7390,"Akvarium til afslapning"],["HHi8qOtHnhE",7203,"Drømmeakvarium · 8 akvarier"],["6Zx5wcVFwa0",28814,"Regn på ruden · 8 timer"],["nBD-4ZDWJr8",28856,"Stille regn om natten"],["c1XOgrBz6sU",36000,"Regn på ruden · 10 timer"],["dOrXXCm6U8M",28800,"Snefald udenfor vinduet"],["XNe_WGx0oA4",10758,"Vinternat med pejs og sne"],["F3vSEKruRJc",36000,"Snefald ved hytten"],["yQL8J2EQmTI",36000,"Vinterhytte med snefald og pejs"],["cVepiX_pQIM",28801,"Snestorm og pejs"]];
+const HYCH={name:'Hygge',short:'HYGGE',color:'#a0522d',g57:1,calm:1,seed:2112,build(r){const o=[];shuffle(HYG,r).forEach(p=>{o.push({k:'c',d:4,big:'🔥 Hygge',sub:p[2]});o.push(Y(p))});return o}};
+prepCh(HYCH);CHANNELS.push(HYCH);
+{const _ss=ssStart;ssStart=function(){try{const h=new Date().getHours();if(st.on&&CHANNELS[st.ch]===HYCH)return;if(st.on&&st.hyg21!==false&&(h>=21||h<5)&&!modal){const j=CHANNELS.indexOf(HYCH);if(j>=0){setCh(j);showOsdMsg('🔥 HYGGETID');return}}}catch(e){}return _ss.apply(this,arguments)}}
+
+/* --- 5. Nat-TV & Slow TV: testbillede kl. 02 og 05.55, åbning kl. 06 --- */
+const SLOW=[["aJ_ZXwGCuu4",10281,"Førerkabine: København – Padborg"],["MW8vuqEHyk4",4049,"Førerkabine: Frederikshavn – Aalborg"],["oCd3Zf0vFck",3943,"Førerkabine: Padborg – Neumünster"],["FFqRlGzbzss",2203,"Nattog: Skagen – Frederikshavn"],["FL2WDQWTlGU",10013,"DSB IC3 · førerrum Padborg – København"],["xsbRHIxdVwk",9686,"DSB EB + IC1 · Padborg – København"],["O6Zy1WrZ1MI",3869,"Gennem Danmark i sol og regn"],["JlqHoYPywyc",3464,"Togtur: fra fjeld til fjord"],["XbuQKw2-HYQ",9900,"Hurtigruten minut for minut (12)"],["TDb3v_6OiWs",16140,"Hurtigruten minut for minut (10b)"],["fuBRHRQT1DQ",14353,"Hurtigruten minut for minut (09a)"],["fFAGtVTZ8xo",14463,"Hurtigruten minut for minut (06)"],["d_S_13TWn1c",26084,"Bergensbanen minut for minut"],["FBudxorCBCY",14380,"Bergensbanen i efterårsfarver"],["hFd_jOr5X9E",36000,"Hurtigruten · del 1"],["kkNcKT0Z9UA",36000,"Hurtigruten · del 2"]];
+const INTRO=[["Y-V7jkufggU",42,"DR – ur og nyhedsintro (1984)"],["3wdB0uBqyjI",26,"DR fra sidst i 80'erne"],["WtLzNkNC2Cg",33,"Danmarks Radio 1988"],["xPVwVIz0OVw",14,"DR 16 mm leader"],["VmZpd9j3LCg",27,"TV 2 premiere 1/10 1988"],["G6pMiSt3pt4",117,"Danmarks Radio i 00'erne"]];
+function natPlan(base){const r=rng((Math.floor(base/86400)*31+7)|0),o=[];let t=0;const add=x=>{x.s=t;t+=x.d;o.push(x)};
+ const fill=end=>{let g=0;const L=shuffle(SLOW,r);let k=0;while(end-t>60&&g++<60){const p=L[k++%L.length];add({k:'c',d:5,big:'Slow TV',sub:p[2]});const it=Y(p);it.d=Math.min(it.d,end-t);if(it.d>30)add(it)}if(end>t)add({k:'c',d:end-t,big:'Slow TV',sub:'Et øjeblik …'})};
+ fill(7200);add({k:'tc',d:600});fill(5*3600+55*60);add({k:'tc',d:300});
+ add({k:'c',d:8,big:'Godmorgen, Danmark',sub:'Udsendelserne begynder'});INTRO.forEach(p=>add(Y(p)));add({k:'c',d:6,big:'Slow TV',sub:'Danmark og Norden – i ro og mag'});fill(86400);return o}
+const NATCH={name:'Nat-TV & Slow TV',short:'SLOW TV',color:'#37474f',g57:1,calm:1,dyn:1,plan:natPlan,items:[{k:'c',d:86400,big:'Slow TV',s:0}],len:86400,dayKey:null,base:0,seed:3,build(){return this.items}};
+{const _ed=ensureDay;ensureDay=function(ch,t){if(ch.plan){const d=new Date(t*1000);d.setHours(0,0,0,0);const b=Math.floor(d.getTime()/1000);if(ch.dayKey!==b){ch.dayKey=b;ch.base=b;ch.items=ch.plan(b);ch.len=86400}return}return _ed.apply(this,arguments)}}
+CHANNELS.push(NATCH);
+
+/* --- 4. I dag i historien (Tekst-TV 130 + kanal) --- */
+const DAG={ev:[],t:0,key:'',busy:0,yrs:[]};
+async function dagLoad(){const d=new Date(),mm=two(d.getMonth()+1),dd=two(d.getDate()),key=mm+dd;if(DAG.key==key&&DAG.ev.length)return DAG.ev;if(DAG.busy)return DAG.ev;DAG.busy=1;
+ try{let L=[];for(const lg of ['da','en']){try{const j=await (await tfetch('https://api.wikimedia.org/feed/v1/wikipedia/'+lg+'/onthisday/events/'+mm+'/'+dd,{},12000)).json();L=(j.events||[]).map(e=>({y:e.year,t:e.text,da:lg=='da'}));if(L.length)break}catch(e){}}
+  const dk=/denmark|danish|danmark|dansk|copenhagen|københavn|aarhus|odense|greenland|faroe/i;L.sort((a,b)=>(dk.test(b.t)-dk.test(a.t))||(b.y-a.y));DAG.ev=L.slice(0,40);DAG.key=key;
+  DAG.yrs=[...new Set(L.map(e=>e.y).filter(y=>y>=1970&&y<=2010))].slice(0,5);
+  const o=[];for(const y of DAG.yrs){let V2=[];try{V2=await tmLoad(y)}catch(e){}const e=L.find(x=>x.y==y);o.push({k:'c',d:8,big:'Det skete i dag · '+y,sub:e?e.t.slice(0,110):''});shuffle(V2,rng(y)).slice(0,3).forEach(p=>o.push(Y(p)))}
+  if(o.length){DGDCH.it2=o;prepCh(DGDCH);if(st.on&&CHANNELS[st.ch]===DGDCH)tune()}}finally{DAG.busy=0}return DAG.ev}
+const DGDCH={name:'Det skete i dag',short:'I DAG',color:'#6a1b9a',g57:1,seed:1302,it2:null,build(){return this.it2||[{k:'c',d:30,big:'Det skete i dag',sub:'Henter dagens historie …'}]}};
+prepCh(DGDCH);CHANNELS.push(DGDCH);setTimeout(dagLoad,IS_WEB?4000:60000);setInterval(()=>{const d=new Date();if(DAG.key!=two(d.getMonth()+1)+two(d.getDate()))dagLoad()},3600e3);
+
+/* --- 8. Dansk TV-historie (Tekst-TV 150-157) --- */
+const TVH=[[151,"1950'erne",'50',null,['1951: Statsradiofonien sender de første','prøveudsendelser med fjernsyn.','Én kanal, sort-hvidt billede og kun få','timers sendetid om aftenen.','1959: Statsradiofonien skifter navn til','Danmarks Radio.']],
+ [152,"1960'erne",'60',null,['Fjernsynet bliver allemandseje – antennen','kommer op på tagene i hele landet.','1965: Nyhederne får navnet TV-Avisen.','Testbilledet bliver et kendt syn','mellem udsendelserne.']],
+ [153,"1970'erne",'70',1975,['Farvefjernsynet vinder frem i de danske','stuer.','Julekalenderen er blevet en fast','tradition i december.','Stadig kun én dansk kanal: DR.']],
+ [154,"1980'erne",'80',1985,['Videobåndoptageren (VHS) kommer ind i','stuerne – nu kan man optage selv.','31. dec. 1987: TV3 begynder at sende.','1. okt. 1988: TV 2 går i luften med','nyheder fra Odense.']],
+ [155,"1990'erne",'90',1995,['Kabel-TV og parabol giver mange nye','kanaler.','1996: DR2 starter.','Tekst-TV er hverdag: nyheder, sport,','vejr og tipstal på side 100-899.']],
+ [156,"2000'erne",'00',2005,['2000: TV 2 Zulu starter.','Fladskærmen afløser billedrøret.','2009: Ramasjang starter.','1. nov. 2009: Det analoge antennesignal','slukkes – nu er det digitalt.']],
+ [157,"2010'erne",'00',2010,['2013: DR3 starter.','Streaming tager over – man ser, når man','vil, på TV, computer og telefon.','Men det gamle fjernsyn med kanaler, der','bare kører, lever videre her i AntTube.']]];
+/* --- 3. Familiequiz med telefon-buzzere (Tekst-TV 304) --- */
+const FQ={P:[],i:0,pl:{},buzz:null,lock:new Set(),ans:-1,bt:null,ok:null};
+function fqNew(){FQ.P=shuffle(QZ,rng(Date.now()|0)).slice(0,10);FQ.i=0;for(const k in FQ.pl)FQ.pl[k]=0;FQ.buzz=null;FQ.lock=new Set();FQ.ans=-1;FQ.ok=null}
+function fqDraw(){if(modal&&modal.t=='ttx'&&modal.page==304)ttxDraw()}
+function fqNext(){FQ.i++;FQ.buzz=null;FQ.lock=new Set();FQ.ans=-1;FQ.ok=null;fqDraw()}
+function fqOpen(){if(!st.on)power();setTimeout(()=>{if(!(modal&&modal.page==304))ttxOpen(304)},st.on?0:1500)}
+function fqBuzz(n){n=String(n||'Spiller').slice(0,12);if(!(n in FQ.pl))FQ.pl[n]=0;if(!(modal&&modal.page==304)){if(!FQ.P.length)fqNew();fqOpen();return}
+ if(!FQ.P.length||FQ.i>=FQ.P.length){fqNew();fqDraw();return}if(FQ.buzz||FQ.ans>=0||FQ.lock.has(n)){fqDraw();return}FQ.buzz=n;try{beep(.25)}catch(e){}clearTimeout(FQ.bt);FQ.bt=setTimeout(()=>{if(FQ.buzz==n){FQ.lock.add(n);FQ.buzz=null;fqDraw()}},12000);fqDraw()}
+function fqAns(n,a){const q=FQ.P[FQ.i];if(!q||FQ.ans>=0)return;if(FQ.buzz&&FQ.buzz!==n)return;if(!FQ.buzz&&n!=='TV')return;clearTimeout(FQ.bt);
+ if(a==q[2]){FQ.ans=a;FQ.ok=n;FQ.pl[n]=(FQ.pl[n]||0)+1;fqDraw();setTimeout(fqNext,2500)}
+ else{FQ.lock.add(n);FQ.buzz=null;const ps=Object.keys(FQ.pl);if(ps.length&&ps.every(p=>FQ.lock.has(p))){FQ.ans=q[2];FQ.ok=null;fqDraw();setTimeout(fqNext,2500)}else fqDraw()}}
+
+const PG57=P=>P==130||P==304||(P>=150&&P<=157);
+{const _td57=ttxDraw;ttxDraw=function(){if(modal&&modal.t=='ttx'&&PG57(modal.page)){const P=modal.page,d=new Date(),W=40;const L=[];const ln=(t,c)=>L.push('<div class="l '+(c||'w')+'">'+esc(pad(t,W))+'</div>');const raw=h=>L.push('<div class="l">'+h+'</div>');
+  raw('<span class="w">P'+(modal.buf?pad(modal.buf+'-',3):P)+' </span><span class="y">ANTTUBE TEKST-TV </span><span class="w">'+two(d.getHours())+':'+two(d.getMinutes())+':'+two(d.getSeconds())+'</span>');ttxExtra(P,ln,raw,pad,W);
+  while(L.length<22)ln('');raw('<span class="br">'+esc(pad(' 304 Quiz',10))+'</span><span class="bg">'+esc(pad(' 130 I dag',10))+'</span><span class="by">'+esc(pad(' 150 TV',10))+'</span><span class="bc">'+esc(pad(' 100 Start',10))+'</span>');$('ttx').innerHTML=L.join('');return}
+ return _td57.apply(this,arguments)}}
+const _tx57=ttxExtra;ttxExtra=function(P,ln,raw,pad,W){
+ if(P==130){const d=new Date();ln(' DET SKETE I DAG · '+two(d.getDate())+'.'+two(d.getMonth()+1),'g');ln('');if(!DAG.ev.length){ln(' Henter dagens historie …','c');dagLoad().then(()=>{if(modal&&modal.page==130)ttxDraw()});return 1}
+  let n=0;for(const e of DAG.ev){const L=wrap(e.t,33);ln(' '+e.y,'y');L.slice(0,2).forEach(x=>ln('   '+x,'w'));if(++n>=6)break}ln('');ln(' Se klip fra dagen: kanalen "Det skete i dag"','c');return 1}
+ if(P==150){ln(' DANSK TV-HISTORIE','g');ln('');TVH.forEach(h=>raw('<span class="c">'+esc(pad(' '+h[1]+' '+'.'.repeat(Math.max(2,30-h[1].length)),34))+'</span><span class="y">'+h[0]+'</span>'));ln('');ln(' Tast siden · OK på en side skifter','c');ln(' TV-kabinet og tidsmaskine til årtiet','c');return 1}
+ const h=TVH.find(x=>x[0]==P);if(h){ln(' DANSK TV-HISTORIE · '+h[1].toUpperCase(),'g');ln('');h[4].forEach(x=>ln(' '+x,'w'));ln('');ln(' OK = skru tiden tilbage til '+h[1],'y');ln(' ◀ ▶ forrige / næste årti','c');return 1}
+ if(P==304){ln(' FAMILIEQUIZ · BUZZ PÅ TELEFONEN','g');const ps=Object.entries(FQ.pl);ln(ps.length?' '+ps.map(([n,p])=>n+' '+p).join('  ').slice(0,37):' Åbn AntTube Remote · tryk 🔔 BUZZ','y');ln('');
+  const q=FQ.P[FQ.i];if(!FQ.P.length||!q){ln(FQ.P.length?' SLUT! Vinder: '+((ps.sort((a,b)=>b[1]-a[1])[0]||['-'])[0]):' Tryk OK for at starte','w');ln('');ln(' Uden telefon: tast 1-4 på fjernbetj.','c');return 1}
+  ln(' Spørgsmål '+(FQ.i+1)+' af '+FQ.P.length,'c');wrap(q[0],37).forEach(x=>ln(' '+x,'w'));ln('');
+  q[1].forEach((o,k)=>{const c=FQ.ans>=0?(k==q[2]?'g':'c'):'w';ln(' '+'ABCD'[k]+' / '+(k+1)+'  '+o,c)});ln('');
+  ln(FQ.ans>=0?(FQ.ok?' ✔ '+FQ.ok+' fik point!':' Ingen fik den – svaret står i grønt'):FQ.buzz?' 🔔 '+FQ.buzz+' svarer …':' Hvem buzzer først?','y');return 1}
+ return _tx57.apply(this,arguments)};
+const _tk57=ttxKey;ttxKey=function(a){const P=modal&&modal.page;
+ if(P==304&&!modal.buf){if(a=='ok'&&(!FQ.P.length||FQ.i>=FQ.P.length)){fqNew();if(!Object.keys(FQ.pl).length)FQ.pl.TV=0;ttxDraw();return}if(/^d[1-4]$/.test(a)&&FQ.P[FQ.i]){const n=FQ.buzz||'TV';if(!FQ.buzz){FQ.pl.TV=FQ.pl.TV||0;FQ.buzz='TV'}fqAns(n,+a[1]-1);return}}
+ const h=TVH.find(x=>x[0]==P);if(h&&!modal.buf){if(a=='ok'){closeModal();if(!st.on)power();setTimeout(()=>{st.cab=h[2];save();try{cabApply(true)}catch(e){}if(h[3])tmSet(h[3]);else{const j=CHANNELS.findIndex(c=>c.name=='Classic TV');if(j>=0)setCh(j)}showOsdMsg('📺 '+h[1].toUpperCase())},st.on?50:1600);return}
+  if(a=='right'){modal.page=Math.min(157,P+1);ttxDraw();return}if(a=='left'){modal.page=Math.max(151,P-1);ttxDraw();return}}
+ return _tk57.apply(this,arguments)};
+
+/* --- 6. Vejrudsigten kl. 19.55 --- */
+const WXP={day:'',back:-1,t:null};
+async function wxProgram(){const j=CHANNELS.indexOf(WXCH);if(j<0||!st.on)return;WXP.back=st.ch;setCh(j);showOsdMsg('🌦 VEJRUDSIGTEN');
+ try{const D=await wxFetch();if(D&&D[0]){const c=D[0].current||{},dl=D[0].daily||{};const ord=(i)=>{const x=D[i];return x&&x.current?WXC[i][0]+' '+Math.round(x.current.temperature_2m)+' grader':''};
+  const txt='Godaften, og velkommen til vejret. I København er der lige nu '+Math.round(c.temperature_2m)+' grader og '+String(WXT(c.weather_code)).toLowerCase()+'. '+
+   (dl.temperature_2m_max?'I morgen bliver det mellem '+Math.round(dl.temperature_2m_min[1])+' og '+Math.round(dl.temperature_2m_max[1])+' grader, '+String(WXT(dl.weather_code[1])).toLowerCase()+'. ':'')+
+   'Rundt i landet: '+[1,2,3].map(ord).filter(Boolean).join(', ')+'. Det var vejret. Godnat og sov godt, når den tid kommer.';
+  setTimeout(()=>spkSay(txt),2500)}}catch(e){}
+ clearTimeout(WXP.t);WXP.t=setTimeout(()=>{if(st.on&&CHANNELS[st.ch]===WXCH&&WXP.back>=0)setCh(WXP.back);WXP.back=-1},5*60000)}
+setInterval(()=>{try{const d=new Date(),k=d.toDateString();if(st.on&&st.wx1955!==false&&d.getHours()==19&&d.getMinutes()==55&&WXP.day!=k&&!modal&&!PZ){WXP.day=k;wxProgram()}}catch(e){}},20000);
+
+/* --- menu, fjernbetjening og stemme --- */
+const _ml57=menuList;menuList=function(){const L=_ml57.apply(this,arguments);try{const i=L.findIndex(x=>x&&x.l=='📼 VHS-hylden');if(i>=0&&mMode!='set'){
+ L.splice(i+1,0,{l:'⏺ Optag (REC)',r:'R',a:()=>{closeMenu();recNow()}},{l:'⏸ Pause med reklamer',r:'▶❚❚',a:()=>{closeMenu();ACT.pause()}},
+  {l:'🔥 Hygge',r:st.hyg21===false?'▸':'AUTO 21',a:()=>{closeMenu();if(!st.on)power();const j=CHANNELS.indexOf(HYCH);setTimeout(()=>setCh(j),st.on?0:1500)}},
+  {l:'🚂 Nat-TV & Slow TV',r:'▸',a:()=>{closeMenu();if(!st.on)power();const j=CHANNELS.indexOf(NATCH);setTimeout(()=>setCh(j),st.on?0:1500)}},
+  {l:'🔔 Familiequiz',r:'304 ▸',a:()=>{closeMenu();if(!FQ.P.length)fqNew();ttxOpen(304)}},{l:'📅 Det skete i dag',r:'130 ▸',a:()=>{closeMenu();ttxOpen(130)}},
+  {l:'📺 Dansk TV-historie',r:'150 ▸',a:()=>{closeMenu();ttxOpen(150)}},
+  {l:'🌦 Vejret kl. 19.55',r:st.wx1955===false?'FRA':'TIL',a:()=>{st.wx1955=st.wx1955===false;save();renderMenu()}},
+  {l:'🔥 Hygge efter kl. 21',r:st.hyg21===false?'FRA':'TIL',a:()=>{st.hyg21=st.hyg21===false;save();renderMenu()}})}}catch(e){}return L};
+{const _sd=sayDo;sayDo=function(q){const x=String(q||'').toLowerCase();if(/hygge|pejs/.test(x)){if(!st.on)power();setTimeout(()=>setCh(CHANNELS.indexOf(HYCH)),st.on?0:1500);return}if(/slow|tog|nat-tv/.test(x)){if(!st.on)power();setTimeout(()=>setCh(CHANNELS.indexOf(NATCH)),st.on?0:1500);return}
+ if(/pause/.test(x)){ACT.pause();return}if(/optag|rec/.test(x)){recNow();return}if(/familiequiz|buzz/.test(x)){fqNew();fqOpen();return}if(/i dag|historie/.test(x)){ttxOpen(/historie/.test(x)&&!/i dag/.test(x)?150:130);return}return _sd.apply(this,arguments)}}
+window.__fq={buzz:fqBuzz,ans:fqAns};
+try{I18.unshift(['⏺ Optag (REC)','⏺ Record (REC)','⏺ Grabar (REC)'],['⏸ Pause med reklamer','⏸ Pause with old ads','⏸ Pausa con anuncios'],['🚂 Nat-TV & Slow TV','🚂 Night TV & Slow TV','🚂 TV nocturna y Slow TV'],['🔔 Familiequiz','🔔 Family quiz','🔔 Quiz familiar'],['📅 Det skete i dag','📅 On this day','📅 Tal día como hoy'],['📺 Dansk TV-historie','📺 Danish TV history','📺 Historia de la TV danesa'],['🌦 Vejret kl. 19.55','🌦 Weather at 19:55','🌦 El tiempo a las 19:55'],['🔥 Hygge efter kl. 21','🔥 Hygge after 9 pm','🔥 Hygge después de las 21'],['Det skete i dag','On this day','Tal día como hoy'],['Hygge & Historie','Hygge & History','Hygge e historia']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+GRPS.push('Hygge & Historie');{const _g=grpOf;grpOf=function(c){if(c&&c.g57)return'Hygge & Historie';return _g.apply(this,arguments)}}
+renumber();
+}catch(e){try{logErr('v5.7: '+e.message)}catch(_){}}
+
 }
 </script>
 </body>
