@@ -1366,7 +1366,7 @@ function pxStopTx(){if(PX.curTx&&PX.base){const s=PX.curTx;PX.curTx=null;fetch(P
 let hlsP=null;const nativeHls=!!document.createElement('video').canPlayType('application/vnd.apple.mpegurl');
 function loadHls(){if(window.Hls)return Promise.resolve(window.Hls);if(!hlsP)hlsP=new Promise((res,rej)=>{const add=(u,next)=>{const s=document.createElement('script');s.src=u;s.onload=()=>res(window.Hls);s.onerror=next;document.head.append(s)};add('hls.min.js',()=>add('https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js',rej))});return hlsP}
 function setSrc(v,src,live){if(v._hls){try{v._hls.destroy()}catch(e){}v._hls=null}
- if(/\.m3u8/.test(src)&&(window.MediaSource||!nativeHls)){v.removeAttribute('src');loadHls().then(H=>{if(!H||!H.isSupported()){if(nativeHls)v.src=src;return}const h=new H({maxBufferLength:90,maxMaxBufferLength:240,maxBufferSize:120*1000*1000,backBufferLength:20,startFragPrefetch:true,manifestLoadingMaxRetry:live?1:8,manifestLoadingRetryDelay:1500,fragLoadingMaxRetry:8,fragLoadingRetryDelay:1000,nudgeMaxRetry:10});v._hls=h;h.on(H.Events.ERROR,(e,d)=>{if(d&&d.fatal&&v===vid){try{h.destroy()}catch(x){}v._hls=null;if(cur&&cur.it.live)liveFail();else skip()}});h.loadSource(src);h.attachMedia(v);h.on(H.Events.MANIFEST_PARSED,()=>{if(v===vid)v.play().catch(()=>{})})}).catch(()=>{if(nativeHls)v.src=src});return}
+ if(/\.m3u8/.test(src)&&(window.MediaSource||!nativeHls)){v.removeAttribute('src');loadHls().then(H=>{if(!H||!H.isSupported()){if(nativeHls)v.src=src;return}const h=new H(Object.assign({maxBufferLength:90,maxMaxBufferLength:240,maxBufferSize:120*1000*1000,backBufferLength:20,startFragPrefetch:true,manifestLoadingMaxRetry:live?1:8,manifestLoadingRetryDelay:1500,fragLoadingMaxRetry:8,fragLoadingRetryDelay:1000,nudgeMaxRetry:10},window.__hlsCfg?__hlsCfg(live):{}));v._hls=h;h.on(H.Events.ERROR,(e,d)=>{if(d&&d.fatal&&v===vid&&!h._r1&&d.type===H.ErrorTypes.MEDIA_ERROR){h._r1=1;try{h.recoverMediaError();return}catch(x){}}if(d&&d.fatal&&v===vid&&!h._r2&&!live&&d.type===H.ErrorTypes.NETWORK_ERROR){h._r2=1;try{h.startLoad();return}catch(x){}}if(d&&d.fatal&&v===vid){try{h.destroy()}catch(x){}v._hls=null;if(cur&&cur.it.live)liveFail();else skip()}});h.loadSource(src);h.attachMedia(v);h.on(H.Events.MANIFEST_PARSED,()=>{if(v===vid)v.play().catch(()=>{})})}).catch(()=>{if(nativeHls)v.src=src});return}
  v.src=src}
 /* altyazı: Plex'te seçili dili bulup yakarak oynat (yoksa İngilizce) */
 async function pxSubs(it){try{const m=(await pxq('/library/metadata/'+it.rk)).MediaContainer.Metadata[0];const part=m.Media[0].Part[0];const ss=(part.Stream||[]).filter(x=>x.streamType==3);
@@ -3053,6 +3053,38 @@ I18X.push([/: FRA\b/g,': OFF',': NO'],[/: TIL\b/g,': ON',': SÍ'],[/\bNU: /g,'NO
 I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length));
 setTimeout(()=>{try{i18restore(document.body);i18walk(document.body)}catch(e){}},400);
 }catch(e){try{logErr('v5.7.2: '+e.message)}catch(_){}}
+
+/* ---------- v5.8: glat afspilning (ydelse) ---------- */
+try{
+if(!st.perf)st.perf=(isTV||/Android/i.test(navigator.userAgent))?'glat':'fuld';
+const s58=document.createElement('style');s58.textContent=`
+html.perf #vid,html.perf #ytf,html.perf #photo,html.perf video.bg{filter:none!important}
+html.perf #fxo canvas,html.perf #fxo .gloss{mix-blend-mode:normal!important}
+html.perf #fxo .trk{filter:none!important}
+html.perf #screen.vhsplay::after{mix-blend-mode:normal!important}
+html.perf .crt2::after{animation:none!important}`;document.head.appendChild(s58);
+const perfApply=()=>document.documentElement.classList.toggle('perf',st.perf!=='fuld');perfApply();
+/* hls.js: mindre hukommelse, hurtigere start, auto-kvalitet efter skærm og net */
+window.__hlsCfg=live=>st.perf==='fuld'?{}:Object.assign({maxBufferLength:30,maxMaxBufferLength:60,maxBufferSize:60*1000*1000,backBufferLength:15,capLevelToPlayerSize:true,enableWorker:true,startLevel:-1,abrEwmaDefaultEstimate:3e6,abrBandWidthFactor:.8,abrBandWidthUpFactor:.6,maxBufferHole:.5},live?{liveSyncDurationCount:3,liveMaxLatencyDurationCount:10,maxBufferLength:20}:{});
+/* forvarmning: kun næste program, og først når det aktuelle har buffer nok */
+{const _wa=warmAll;warmAll=function(){if(st.perf==='fuld')return _wa.apply(this,arguments);if(!st.on||!cur)return;if(cur.it.yt||cur.it.live){bgStop();return}
+ let ahead=0;try{const b=vid.buffered,t=vid.currentTime;for(let i=0;i<b.length;i++)if(b.start(i)<=t+.5&&b.end(i)>=t)ahead=b.end(i)-t}catch(e){}
+ const left=cur.it.d-((cur.off||0)+(now()-cur.t0));if(ahead<25&&left>90)return;
+ const nx=nextVideo(CHANNELS[st.ch],cur.i);const u=nx&&urlOf(nx);wanted=u?[u]:[];for(const v of POOL)if(v!==vid&&v.dataset.u&&v.dataset.u!==u){try{if(v._hls){v._hls.destroy();v._hls=null}v.removeAttribute('src');v.dataset.u='';v.load()}catch(e){}}if(u)warmEl(u,0)}}
+/* vagthund: hænger billedet, prøver vi først at redde det, ellers næste program */
+const WD={t:-1,since:0,step:0};
+setInterval(()=>{try{if(!st.on||!cur||!cur.it||cur.it.k!='v'||cur.it.yt||modal||(typeof PZ!=='undefined'&&PZ)){WD.since=0;WD.step=0;return}
+ const v=vid;if(v.paused&&!$('buf').classList.contains('on')){WD.since=0;return}
+ const stuck=v.readyState<3&&Math.abs(v.currentTime-WD.t)<.05;WD.t=v.currentTime;if(!stuck){WD.since=0;WD.step=0;return}
+ if(!WD.since)WD.since=Date.now();const s=(Date.now()-WD.since)/1000;
+ if(s>8&&WD.step==0){WD.step=1;try{if(v._hls){v._hls.startLoad()}else{v.currentTime=v.currentTime+.3}v.play().catch(()=>{})}catch(e){}}
+ else if(s>16&&WD.step==1){WD.step=2;try{if(v._hls){v._hls.recoverMediaError()}else{const t=v.currentTime,src=v.currentSrc||v.src;if(src){v.src=src;v.addEventListener('loadedmetadata',()=>{try{v.currentTime=t;v.play().catch(()=>{})}catch(e){}},{once:true});v.load()}}}catch(e){}}
+ else if(s>28&&WD.step==2){WD.step=3;showOsdMsg('SVAGT SIGNAL · NÆSTE PROGRAM');if(cur.it.live){try{liveFail()}catch(e){}}else skip()}}catch(e){}},1000);
+/* effekt-støj tegnes sjældnere i glat tilstand */
+{const _fl=fxLoop;fxLoop=function(ts){if(st.perf!=='fuld'&&FX.last&&ts-FX.last<240){if(FX.k=='off'){FX.raf=0;return}FX.raf=requestAnimationFrame(fxLoop);return}return _fl.apply(this,arguments)}}
+const _ml58=menuList;menuList=function(){const L=_ml58.apply(this,arguments);try{const i=L.findIndex(x=>x&&/^🎞 /.test(x.l));if(i>=0&&mMode!='set')L.splice(i+1,0,{l:'⚡ Afspilning',r:st.perf==='fuld'?'FULD EFFEKT':'GLAT',a:()=>{st.perf=st.perf==='fuld'?'glat':'fuld';save();perfApply();showOsdMsg(st.perf==='fuld'?'⚡ FULD EFFEKT':'⚡ GLAT AFSPILNING');renderMenu()}})}catch(e){}return L};
+try{I18.unshift(['⚡ Afspilning','⚡ Playback','⚡ Reproducción'],['FULD EFFEKT','FULL EFFECTS','EFECTOS COMPLETOS'],['GLAT AFSPILNING','SMOOTH PLAYBACK','REPRODUCCIÓN FLUIDA'],['SVAGT SIGNAL · NÆSTE PROGRAM','WEAK SIGNAL · NEXT PROGRAMME','SEÑAL DÉBIL · SIGUIENTE PROGRAMA']);I18EXACT.add('GLAT');I18.unshift(['GLAT','SMOOTH','FLUIDA']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+}catch(e){try{logErr('v5.8: '+e.message)}catch(_){}}
 
 }
 </script>

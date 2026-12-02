@@ -18,6 +18,9 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v5.8
+- ⚡ **Glat afspilning**: færre hak og hurtigere start på Android TV – lettere effekter, smartere forvarmning, bedre HLS-buffer og en vagthund, der redder hængende videoer. Kan slås fra under Værktøjer → ⚡ Afspilning.
+
 ## Nyt i v5.7.2
 - 🌐 Sprogene blandes ikke længere: dansk, engelsk og spansk er rettet i alle menuer.
 
@@ -126,7 +129,7 @@ På en computer virker tastaturet også: piletaster, Enter, `O` (menu), `G` (gui
 
 ## Installér på Android TV
 
-Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v5.7.2.apk`. Telefon-appen `AntTubeRemote-v2.0.apk` forbindes over samme wifi med en kode, som vises på TV'et.
+Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v5.8.apk`. Telefon-appen `AntTubeRemote-v2.0.apk` forbindes over samme wifi med en kode, som vises på TV'et.
 
 ## Godt at vide
 
