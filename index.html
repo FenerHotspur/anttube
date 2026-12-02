@@ -3109,6 +3109,38 @@ const _ml59=menuList;menuList=function(){const L=_ml59.apply(this,arguments);try
 try{I18.unshift(['👁 Øjenskåner','👁 Eye comfort','👁 Descanso visual'],['ØJENSKÅNER','EYE COMFORT','DESCANSO VISUAL'],['MELLEM','MEDIUM','MEDIO'],['MAKS','MAX','MÁX']);I18EXACT.add('LAV');I18EXACT.add('HØJ');I18.unshift(['LAV','LOW','BAJO'],['HØJ','HIGH','ALTO']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
 }catch(e){try{logErr('v5.9: '+e.message)}catch(_){}}
 
+/* ---------- v6.0: hurtigere start, adaptiv kvalitet, signalinfo ---------- */
+try{
+/* 1. forbind tidligt til videoserverne (spar DNS/TLS ved første afspilning) */
+['https://www.youtube.com','https://i.ytimg.com','https://s.ytimg.com','https://archive.org'].forEach(u=>{try{const l=document.createElement('link');l.rel='preconnect';l.href=u;l.crossOrigin='';document.head.appendChild(l)}catch(e){}});
+/* 2. tunge animationer af i glat tilstand */
+const s60=document.createElement('style');s60.textContent=`html.perf #fxo .trk,html.perf #fxo .flk{animation:none!important;display:none!important}
+#sigInfo{position:absolute;left:3%;top:4%;z-index:61;display:none;background:rgba(0,0,0,.78);color:#7CFF7C;font:400 clamp(11px,1.7vw,20px)/1.25 VT323,monospace;padding:.6em .9em;border:1px solid #2e7d32;white-space:pre;pointer-events:none}#sigInfo.on{display:block}`;document.head.appendChild(s60);
+/* 3. adaptiv YouTube-kvalitet: hakker det, går vi ned til 480p; stabilt i 20 min = op igen */
+const AQ={yt:[],down:0,hls:[],hak:[]};
+addEventListener('message',e=>{const m=e.data;if(!m||!m.yt||!YT.on)return;if(m.ev=='buffering'&&YT.playing){const t=Date.now();AQ.yt.push(t);AQ.hak.push(t);AQ.yt=AQ.yt.filter(x=>t-x<180000);
+ if(AQ.yt.length>=2&&st.perf!=='fuld'&&(st.ytq||'720')!=='480'&&!AQ.down){AQ.down=t;AQ.prev=st.ytq||'720';st.ytq='480';try{fitYt()}catch(x){}showOsdMsg('📶 LAVERE KVALITET FOR AT UNDGÅ HAK')}}});
+setInterval(()=>{if(AQ.down&&Date.now()-AQ.down>20*60000&&!AQ.yt.some(x=>Date.now()-x<20*60000)){st.ytq=AQ.prev||'720';AQ.down=0;try{fitYt()}catch(x){}}},60000);
+/* 4. live-TV (HLS): ved gentagne hak låses kvaliteten et trin ned */
+vid.addEventListener('waiting',()=>{try{if(!vid._hls||vid.currentTime<1)return;const t=Date.now();AQ.hls.push(t);AQ.hak.push(t);AQ.hls=AQ.hls.filter(x=>t-x<120000);const h=vid._hls;
+ if(AQ.hls.length>=2&&h.levels&&h.levels.length>1){const lv=h.currentLevel>=0?h.currentLevel:h.levels.length-1;if(lv>0){h.autoLevelCapping=lv-1;AQ.hls=[];showOsdMsg('📶 LAVERE KVALITET FOR AT UNDGÅ HAK')}}}catch(e){}});
+/* 5. hurtig zapping: nabokanaler hentes kun som metadata (let), næste program helt */
+{const _wa=warmAll;warmAll=function(){const r=_wa.apply(this,arguments);try{if(st.perf==='fuld'||!st.on||!cur||cur.it.yt||cur.it.live)return r;const t=now();for(const d of [1,-1]){const c=CHANNELS[(st.ch+d+CHANNELS.length)%CHANNELS.length];if(!c||c.live||c.radio)continue;let[i,off]=locate(c,t);let it=c.items[i];if(!it||it.k!='v'||it.yt||it.d-off<30)continue;const u=urlOf(it);if(!u||POOL.some(v=>v.dataset.u===u))continue;const v=POOL.find(x=>x!==vid&&!x.dataset.u);if(!v)continue;v.muted=true;v.preload='metadata';v.dataset.u=u;try{setSrc(v,u+(off>1?'#t='+Math.floor(off+5):''))}catch(e){v.src=u}}}catch(e){}return r}}
+/* 6. signalinfo (Værktøjer → 📶 Signalinfo, eller tast S) */
+const sig=document.createElement('div');sig.id='sigInfo';screen.appendChild(sig);let sigT=null;
+function sigDraw(){try{const v=vid,it=cur&&cur.it;const L=[];const src=!it?'-':it.yt?'YouTube':it.live?(v._hls?'Live (HLS)':'Live'):it.px?'Plex':it.k=='v'?'Arkiv (archive.org)':it.k;
+ L.push('📶 SIGNALINFO');L.push('Kilde     : '+src);
+ if(it&&it.yt){L.push('Kvalitet  : '+(st.ytq||'720')+(AQ.down?' (sænket automatisk)':''))}else{L.push('Opløsning : '+(v.videoWidth?v.videoWidth+'×'+v.videoHeight:'-'));let a=0;try{const b=v.buffered;for(let i=0;i<b.length;i++)if(b.start(i)<=v.currentTime+.5&&b.end(i)>=v.currentTime)a=b.end(i)-v.currentTime}catch(e){}L.push('Buffer    : '+a.toFixed(0)+' sek');
+  try{const q=v.getVideoPlaybackQuality();if(q&&q.totalVideoFrames)L.push('Tabte bill: '+(100*q.droppedVideoFrames/q.totalVideoFrames).toFixed(1)+' %')}catch(e){}
+  if(v._hls&&v._hls.levels&&v._hls.levels[v._hls.currentLevel]){const lv=v._hls.levels[v._hls.currentLevel];L.push('HLS-niveau: '+(lv.height||'?')+'p · '+Math.round((lv.bitrate||0)/1000)+' kbit/s')}}
+ const n=Date.now();L.push('Hak 10 min: '+AQ.hak.filter(x=>n-x<600000).length);try{const c=navigator.connection;if(c&&c.downlink)L.push('Net       : ~'+c.downlink+' Mbit/s'+(c.effectiveType?' ('+c.effectiveType+')':''))}catch(e){}
+ L.push('Afspilning: '+(st.perf==='fuld'?'FULD EFFEKT':'GLAT'));sig.textContent=L.join('\n')}catch(e){}}
+function sigToggle(){const on=!sig.classList.contains('on');sig.classList.toggle('on',on);clearInterval(sigT);if(on){sigDraw();sigT=setInterval(sigDraw,1000)}}
+KEYS.s='sig';KEYS.S='sig';ACT.sig=sigToggle;try{RC_KEYS.push('sig')}catch(e){}
+const _ml60=menuList;menuList=function(){const L=_ml60.apply(this,arguments);try{if(mMode=='tools'){const i=L.findIndex(x=>x&&x.l=='⚡ Afspilning');L.splice(i>=0?i+1:0,0,{l:'📶 Signalinfo',r:sig.classList.contains('on')?'TIL':'FRA',a:()=>{sigToggle();renderMenu()}})}}catch(e){}return L};
+try{I18.unshift(['📶 Signalinfo','📶 Signal info','📶 Info de señal'],['📶 LAVERE KVALITET FOR AT UNDGÅ HAK','📶 LOWER QUALITY TO AVOID STUTTER','📶 MENOS CALIDAD PARA EVITAR CORTES']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+}catch(e){try{logErr('v6.0: '+e.message)}catch(_){}}
+
 }
 </script>
 </body>
