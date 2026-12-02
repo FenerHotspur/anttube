@@ -18,6 +18,15 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v5.1
+- ⏰ **Påmindelser** – vælg et program i de næste 3 timer. AntTube siger til 5 minutter før og skifter selv kanal, når det starter.
+- 📺 **4-skærm** – fire kanaler på én gang. Pilene vælger, hvor lyden kommer fra, CH+/CH− skifter kanal i ruden, og OK giver fuld skærm.
+- 🍿 **Fredagsbio** – ny filmkanal med biografintro. Fredag kl. 19.55 og 20.00 får du en invitation på skærmen.
+- 🏅 **Mærker** – 10 mærker at samle (Natteugle, Quiz-mester, Alle 24 låger …). Se dem i menuen og i *Dit AntTube-år*.
+- 📀 **Pauseskærm** – det hoppende AntTube-logo skifter farve ved hvert stød. Rammer det et hjørne, fejrer vi det!
+- 📻 **Radio-grafik** – VU-metre og equalizer på radiokanalerne.
+- 🔤 **Tekst-TV**: *Dagens danske ord* på side 120 og *Galgeleg* på side 303.
+
 ## Nyt i v5.0
 - 🎁 **Julekalender** – en ny låge hver dag fra 1. til 24. december med gamle julefilm, tegnefilm og julereklamer.
 - 🎮 **Spil på Tekst-TV** (side 300) – *Danmark-quiz* med 10 spørgsmål (svar med 1-2-3-4) og *Slangen*, som du styrer med pilene. Rekorderne gemmes.
@@ -29,7 +38,7 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - 🎨 **Tema** ligger nu direkte i menuen.
 
 ## Nyt i v4.9
-- 🎬 **Film-temaer** – fire nye temaer, der klæder både TV-kabinettet, menuerne, Tekst-TV, guiden og lydene på: 🚀 **Rumstation** (metal og grøn terminal-skrift), 🎄 **Familiejul** (valnød, sne og klokkelyd), 🌙 **Midnat** (VHS-gys med lyn og knirk) og 🕹️ **Arkade 84** (krom og neon). Skift med **Tema**-knappen eller tasten **T**. Original-temaet er der stadig.
+- 🎬 **Film-temaer** – fire nye temaer, der klæder både TV-kabinettet, menuerne, Tekst-TV, guiden og lydene på: 🚀 **Rumstation** (metal og grøn terminal-skrift), 🎄 **Familiejul** (valnød, sne og klokkelyd), 🌙 **Midnat** (VHS-gys med lyn og knirk) og 🕹️ **Arkade 84** (krom og neon). Skift med **Tema**-knappen. Original-temaet er der stadig.
 - 📺 I TV-appen: *Indstillinger → Tema (menuer & lyd)*.
 
 ## Nyt i v4.8
@@ -46,7 +55,7 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 
 - **📱 AntTube Mobil v1.1** – app til Android-telefoner og -tablets. Lodret: billedet øverst og en kanalliste nedenunder med grupper og *NU*-program – tryk på en kanal for at se den. Vandret: fuld skærm. Ligger i zip-filen.
 - **🌍 Sprog** – Dansk, English og Español (*Indstillinger → Sprog / Language / Idioma*). Web-udgaven vælger selv sprog efter browseren.
-- **🎨 Temaer på web** – *Original*, *Stue-TV* (træ-fjernsyn med drejeknap) og *Jul-stue* med sne. Skift med knappen *Tema* eller tasten **T**.
+- **🎨 Temaer på web** – *Original*, *Stue-TV* (træ-fjernsyn med drejeknap) og *Jul-stue* med sne. Skift med knappen *Tema*.
 
 ## Nyt i v4.5
 
@@ -63,7 +72,7 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 | Udgave | Til | Hent |
 |---|---|---|
 | **AntTube Web** | iPad, iPhone, computer – i browseren | [fenerhotspur.github.io/anttube](https://fenerhotspur.github.io/anttube/) |
-| **Danish AntTube v5.0** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
+| **Danish AntTube v5.1** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 | **AntTube Remote v1.9** | Android-telefon som fjernbetjening | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 | **AntTube Mobil v1.1** | Android-telefon og -tablet | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 
@@ -78,7 +87,7 @@ På en computer virker tastaturet også: piletaster, Enter, `O` (menu), `G` (gui
 
 ## Installér på Android TV
 
-Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v5.0.apk`. Telefon-appen `AntTubeRemote-v1.9.apk` forbindes over samme wifi med en kode, som vises på TV'et.
+Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v5.1.apk`. Telefon-appen `AntTubeRemote-v1.9.apk` forbindes over samme wifi med en kode, som vises på TV'et.
 
 ## Godt at vide
 
