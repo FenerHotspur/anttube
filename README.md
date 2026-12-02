@@ -18,6 +18,9 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v5.4
+- 📟 **Terminal-pauseskærme** lavet af SefBlood: *Radar* og *Data* med levende ur, kanalnavne der ruller og blinkende markør. *Menu → 📀 Pauseskærm-stil* vælger mellem hoppende logo, radar, data eller skift mellem dem.
+
 ## Nyt i v5.3
 - 📸 **8 fotorealistiske kabinetter** lavet af SefBlood: 50'ernes valnød-TV, 60'ernes teak på ben, 70'ernes udskårne konsol og palisander med skydeknapper, 80'ernes egetræskonsol – og tre retro-futuristiske **terminaler** med grøn skærm.
 - 🟩 **Terminal-menuer** – to nye temaer, *Terminal (grøn)* og *Terminal (rav)*: fosfor-skrift, indrammet titel, sidetal til venstre, sensorpanel og blinkende kommandolinje. Grøn slår automatisk til, når du vælger en terminal.
@@ -79,7 +82,7 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 | Udgave | Til | Hent |
 |---|---|---|
 | **AntTube Web** | iPad, iPhone, computer – i browseren | [fenerhotspur.github.io/anttube](https://fenerhotspur.github.io/anttube/) |
-| **Danish AntTube v5.3** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
+| **Danish AntTube v5.4** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 | **AntTube Remote v1.9** | Android-telefon som fjernbetjening | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 | **AntTube Mobil v1.1** | Android-telefon og -tablet | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 
@@ -94,7 +97,7 @@ På en computer virker tastaturet også: piletaster, Enter, `O` (menu), `G` (gui
 
 ## Installér på Android TV
 
-Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v5.3.apk`. Telefon-appen `AntTubeRemote-v1.9.apk` forbindes over samme wifi med en kode, som vises på TV'et.
+Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v5.4.apk`. Telefon-appen `AntTubeRemote-v1.9.apk` forbindes over samme wifi med en kode, som vises på TV'et.
 
 ## Godt at vide
 
