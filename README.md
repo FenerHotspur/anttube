@@ -18,6 +18,16 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v4.8
+- 🔴 **København Live** – offentlige live-kameraer fra København og Danmark, med LIVE-mærke og ur. Kameraet skifter hvert 10. minut.
+- 🚗 **Trafikradio** – broer og motorveje lige nu, blandet med vejrkortet.
+- 📼 **Dengang** – gamle film og billeder fra Valby, Holte, Lyngby, Hvidovre, Rødovre, Frederiksberg og København.
+- ☀️ **Godmorgen Danmark** – vejret, byen lige nu og dansk musik. Vækkeuret starter nu denne kanal.
+- 🎥 **Global Journeys** henter nu selv de nyeste videoer fra kanalen.
+- 🔒 **Erotik kun om natten (22–05)** – ny indstilling i TV-appen.
+- 💡 **Foreslå en kanal** – i menuen: scan QR-koden og skriv dit forslag på GitHub.
+- 📱 Kumandaen finder TV'et igen (TV v4.7.1+ og AntTube Remote v1.8).
+
 ## Nyt i v4.7
 
 - **📱 AntTube Mobil v1.1** – app til Android-telefoner og -tablets. Lodret: billedet øverst og en kanalliste nedenunder med grupper og *NU*-program – tryk på en kanal for at se den. Vandret: fuld skærm. Ligger i zip-filen.
@@ -39,8 +49,8 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 | Udgave | Til | Hent |
 |---|---|---|
 | **AntTube Web** | iPad, iPhone, computer – i browseren | [fenerhotspur.github.io/anttube](https://fenerhotspur.github.io/anttube/) |
-| **Danish AntTube v4.7** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
-| **AntTube Remote v1.7** | Android-telefon som fjernbetjening | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
+| **Danish AntTube v4.8** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
+| **AntTube Remote v1.8** | Android-telefon som fjernbetjening | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 | **AntTube Mobil v1.1** | Android-telefon og -tablet | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 
 ## Brug på iPad
@@ -54,7 +64,7 @@ På en computer virker tastaturet også: piletaster, Enter, `O` (menu), `G` (gui
 
 ## Installér på Android TV
 
-Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v4.7.apk`. Telefon-appen `AntTubeRemote-v1.7.apk` forbindes over samme wifi med en kode, som vises på TV'et.
+Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v4.8.apk`. Telefon-appen `AntTubeRemote-v1.8.apk` forbindes over samme wifi med en kode, som vises på TV'et.
 
 ## Godt at vide
 
