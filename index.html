@@ -2475,7 +2475,7 @@ function cabName(k){return k&&k!='off'&&CABS[k]?CABS[k].name:'Original'}
 let CABkey=null;
 function cabApply(force){const k=st.cab||'off',H=document.documentElement;let bg=$('cabBg'),cs=$('cabCss');
  if(!bg){bg=document.createElement('div');bg.id='cabBg';document.body.insertBefore(bg,document.body.firstChild);cs=document.createElement('style');cs.id='cabCss';document.head.appendChild(cs)}
- const C=CABS[k];let mo=false;try{mo=menuOpen()}catch(e){}const full=!C||(IS_WEB&&!window.__cabWeb)||mo||!!modal||($('guide')&&$('guide').classList.contains('on'))||(typeof QD!='undefined'&&QD.on)||(typeof SS!='undefined'&&SS.on);
+ const C=CABS[k];let mo=false;try{mo=menuOpen()}catch(e){}const full=!C||(IS_WEB&&(!window.__cabWeb||innerHeight>innerWidth))||mo||!!modal||($('guide')&&$('guide').classList.contains('on'))||(typeof QD!='undefined'&&QD.on)||(typeof SS!='undefined'&&SS.on);
  const key=k+'|'+full;if(key===CABkey&&!force)return;CABkey=key;
  if(full){H.classList.remove('xcab');cs.textContent='';bg.style.display='none';return}
  if(bg._k!==k){bg._k=k;bg.innerHTML=C.svg}bg.style.display='block';H.classList.add('xcab');const[x,y,w,h]=C.rect;
@@ -2563,9 +2563,14 @@ if(isTV){document.documentElement.classList.add('tv');setTimeout(sizeScreen,0);s
  const L=()=>{try{return ['da','en','es'].includes(st.lang)?st.lang:'da'}catch(e){return 'da'}};
  const pk=document.createElement('div');pk.id='thPick';pk.setAttribute('translate','no');document.body.appendChild(pk);
  const pb=document.createElement('button');pb.id='thBtn';pb.setAttribute('aria-label','Tema');pb.innerHTML='🎨<span>Tema</span>';document.body.appendChild(pb);
- const pickOpen=()=>{const l=L();pk.innerHTML='<div class="pbox"><div class="phd">'+PT[l]+'</div><div class="pgrid">'+THEMES.map(t=>'<button data-t="'+t[0]+'" class="'+(t[0]==th?'on':'')+'"><i style="background:'+PV[t[0]]+'">'+PI[t[0]]+'</i><b>'+t[1]+'</b><small>'+PD[t[0]][l]+'</small></button>').join('')+'</div><button class="pcl">'+PC[l]+'</button></div>';pk.classList.add('on')};
+ const CABW=[['50',"50'erne",'📻','linear-gradient(#d8cfae 60%,#5b3418 60%)',{da:'Valnøddekonsol',en:'Walnut console',es:'Consola de nogal'}],['60',"60'erne",'🛸','radial-gradient(circle,#fff 45%,#f0a23a 46%)',{da:'Rumalder-kugle',en:'Space-age pod',es:'Esfera espacial'}],['70',"70'erne",'🎛️','repeating-linear-gradient(90deg,#b5651d 0 8px,#e0a040 8px 16px,#6b3410 16px 24px)',{da:'Teak og krom',en:'Teak and chrome',es:'Teca y cromo'}],['80',"80'erne",'📼','linear-gradient(135deg,#f3e7f0 50%,#1c1c22 50%)',{da:'Sort og sølv',en:'Black and silver',es:'Negro y plata'}],['90',"90'erne",'🖥️','linear-gradient(#2c4a7a 55%,#c6c6c4 55%)',{da:'Grå billedrør',en:'Grey CRT',es:'CRT gris'}],['00',"00'erne",'💿','linear-gradient(#e8e2d6 50%,#b4b4ba 50%)',{da:'Sølv widescreen',en:'Silver widescreen',es:'Panorámica plateada'}]];
+ const CT={da:'TV-KABINETTER FRA HVERT ÅRTI',en:'TV CABINETS FROM EVERY DECADE',es:'MUEBLES DE TV DE CADA DÉCADA'};
+ const cabOn=k=>!!window.__cabWeb&&((typeof st!='undefined'&&st.cab)==k);
+ const setCab=k=>{if(th!='orig')setTh('orig');window.__cabWeb=k?1:0;try{st.cab=k||'off';save()}catch(e){}try{localStorage.setItem('webCab',k||'')}catch(e){}toast.textContent=k?'Tema: '+CABW.find(c=>c[0]==k)[1]:'';if(k){toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),1600)}};
+ try{const wc=localStorage.getItem('webCab');if(wc&&th=='orig'){window.__cabWeb=1;setTimeout(()=>{try{st.cab=wc}catch(e){}},0)}}catch(e){}
+ const pickOpen=()=>{const l=L();pk.innerHTML='<div class="pbox"><div class="phd">'+PT[l]+'</div><div class="pgrid">'+THEMES.map(t=>'<button data-t="'+t[0]+'" class="'+(t[0]==th&&!window.__cabWeb?'on':'')+'"><i style="background:'+PV[t[0]]+'">'+PI[t[0]]+'</i><b>'+t[1]+'</b><small>'+PD[t[0]][l]+'</small></button>').join('')+'</div><div class="phd" style="margin-top:18px;font-size:17px">'+CT[l]+'</div><div class="pgrid">'+CABW.map(c=>'<button data-c="'+c[0]+'" class="'+(cabOn(c[0])?'on':'')+'"><i style="background:'+c[3]+'">'+c[2]+'</i><b>'+c[1]+'</b><small>'+c[4][l]+'</small></button>').join('')+'</div><button class="pcl">'+PC[l]+'</button></div>';pk.classList.add('on')};
  const pickClose=()=>pk.classList.remove('on');
- pk.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b){if(e.target===pk)pickClose();return}if(b.dataset.t){setTh(b.dataset.t);pickClose();return}pickClose()});
+ pk.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b){if(e.target===pk)pickClose();return}if(b.dataset.t){setCab('');setTh(b.dataset.t);pickClose();return}if(b.dataset.c){setCab(b.dataset.c);pickClose();return}pickClose()});
  pb.addEventListener('click',e=>{e.stopPropagation();pk.classList.contains('on')?pickClose():pickOpen()});
  addEventListener('keydown',e=>{if(pk.classList.contains('on')&&(e.key=='Escape'||e.key=='Backspace')){e.preventDefault();e.stopPropagation();pickClose()}},true);
  window.__thCycle=pickOpen;window.__thPick=pickOpen;

@@ -19,7 +19,7 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
 ## Nyt i v5.2
-- 📺 **TV-kabinetter fra hvert årti** (Android TV): 50'ernes valnøddekonsol, 60'ernes hvide rumalder-kugle, 70'ernes teakkasse med sølvknapper, 80'ernes sort/sølv med antenne og video, 90'ernes grå CRT og 00'ernes sølv widescreen. *Menu → 📺 TV-kabinet* skifter mellem dem. Når menuen er åben, går billedet automatisk til fuld skærm.
+- 📺 **TV-kabinetter fra hvert årti** (Android TV): 50'ernes valnøddekonsol, 60'ernes hvide rumalder-kugle, 70'ernes teakkasse med sølvknapper, 80'ernes sort/sølv med antenne og video, 90'ernes grå CRT og 00'ernes sølv widescreen. *Menu → 📺 TV-kabinet* skifter mellem dem. På web finder du dem under 🎨 **Tema → TV-kabinetter fra hvert årti** (i liggende format). Når menuen er åben, går billedet automatisk til fuld skærm.
 
 ## Nyt i v5.1
 - ⏰ **Påmindelser** – vælg et program i de næste 3 timer. AntTube siger til 5 minutter før og skifter selv kanal, når det starter.
