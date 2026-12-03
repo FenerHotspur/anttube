@@ -3348,7 +3348,8 @@ renumber();
 
 /* ===== v6.4: Konsol-menu (to ruder, grøn/rav dataterminal) ===== */
 try{
-const konOn=()=>st.menuStyle==='kon'||st.menuStyle==='kon2';
+const konOn=()=>/^kon[23]?$/.test(st.menuStyle||'');
+const konHtml=()=>{try{const H=document.documentElement;const k=konOn()?({kon:'k1',kon2:'k2',kon3:'k3'})[st.menuStyle]:'';for(const x of ['k1','k2','k3'])H.classList.toggle('kon-'+x,x==k)}catch(e){}};window.__konHtml=konHtml;konHtml();
 window.__konOn=konOn;
 {const s=document.createElement('style');s.textContent=`
 #kon{display:none}
@@ -3393,8 +3394,9 @@ window.__konOn=konOn;
 #kon.k2 .kf{border-top:calc(var(--u)*.3) solid var(--b);color:var(--b);align-items:center}
 #kon .klog{flex:1;min-width:0;margin:0;font:inherit;font-size:.84em;line-height:1.08;white-space:pre;overflow:hidden;text-transform:none;align-self:stretch}
 #kon .klog s{text-decoration:none;font-size:.55em;opacity:.6;display:block;line-height:1.1;letter-spacing:.12em}
-#kon .ksc{flex:0 0 24%;height:100%;border:calc(var(--u)*.25) solid currentColor;box-sizing:border-box;overflow:hidden;position:relative}
-#kon.k1 .ksc{flex:0 0 13%;aspect-ratio:1/1;height:auto;align-self:flex-end;margin-bottom:calc(var(--u)*.5)}
+#kon .kfr{flex:0 0 24%;height:100%;display:flex;flex-direction:column;min-width:0}#kon .ksl,#kon .kga,#kon .ky,#kon .kb3,#kon .ks3,#kon .ko3,#kon .kst,#kon .kL li em{display:none}#kon .ksb{flex:1;min-height:0;display:flex;gap:6%}#kon .klog u{text-decoration:none}
+#kon .ksc{flex:1;height:100%;border:calc(var(--u)*.25) solid currentColor;box-sizing:border-box;overflow:hidden;position:relative}
+#kon.k1 .kfr{flex:0 0 13%;justify-content:flex-end}#kon.k1 .ksb{flex:none}#kon.k1 .ksc{aspect-ratio:1/1;height:auto}
 #kon .ksc svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:konW 2.4s linear infinite}
 #kon .ksc .g{position:absolute;inset:0;opacity:.35;background:linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat,repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 12.5%),repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 25%)}
 #kon.k1 .ksc .g{background:radial-gradient(circle,transparent 0 22%,currentColor 22% 23.5%,transparent 23.5% 40%,currentColor 40% 41.5%,transparent 41.5% 58%,currentColor 58% 59.5%,transparent 59.5%),linear-gradient(currentColor,currentColor) 50% 0/1px 100% no-repeat,linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat}
@@ -3405,10 +3407,43 @@ window.__konOn=konOn;
 #kon.k2 .kx{border-top:calc(var(--u)*.3) solid var(--b);color:var(--b);padding-top:calc(var(--u)*1)}
 #kon .kx b{font-weight:400;animation:konB 1s steps(1) infinite}
 @keyframes konB{50%{opacity:0}}
-@media(max-aspect-ratio:1/1){.menu.kon #kon{font-size:clamp(11px,calc(var(--u)*6.05),22px);border-radius:calc(var(--u)*5.34)}#kon .kL{flex-basis:38%}#kon.k2 .ko,#kon.k2 .kc{display:none}#kon.k2 .kb{transform:none;font-size:1.7em}}
+
+.menu.kon #kon.k3{--a:#7dff7a;--b:#7dff7a;--bg1:#0d3317;--bg0:#03140a;--y:#ffd23f;padding-top:calc(var(--u)*3)}
+#kon.k3 .kh{display:grid;grid-template-columns:auto 1fr;column-gap:3%;text-align:left;padding:0 0 calc(var(--u)*1) 8%;align-items:center}
+#kon.k3 .ky{display:block;grid-row:1/span 2;width:calc(var(--u)*15);height:calc(var(--u)*15)}
+#kon.k3 .ky svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 .3em currentColor)}
+#kon.k3 .kb,#kon.k3 .ks{display:none}
+#kon.k3 .kb3{display:block;font-size:1.5em;line-height:1.05;-webkit-text-stroke:.03em currentColor;white-space:nowrap;align-self:end}
+#kon.k3 .ks3{display:block;font-size:1.22em;line-height:1.15;white-space:nowrap;align-self:start}
+#kon.k3 .ko3{display:block;position:absolute;right:0;bottom:calc(var(--u)*1.4);font-size:.72em}
+#kon.k3 .kst{display:flex;justify-content:space-between;gap:2%;flex:none;font-size:.72em;line-height:1.15;white-space:pre;padding:calc(var(--u)*.8) 0;overflow:hidden}
+#kon.k3 .kst span:nth-child(2){flex:1;border-left:calc(var(--u)*.3) solid currentColor;padding-left:2%;overflow:hidden}
+#kon.k3 .kst span:nth-child(3){border-left:calc(var(--u)*.3) solid currentColor;padding-left:1%}
+#kon.k3 .km{padding-top:0;gap:2.5%}
+#kon.k3 .kL,#kon.k3 .kR{border:calc(var(--u)*.3) solid currentColor;padding:calc(var(--u)*1) 1.5%;box-sizing:border-box}
+#kon.k3 .kL{flex:0 0 44%}
+#kon.k3 .kL h3{font-size:1.3em;margin-left:1.6em}
+#kon.k3 .kL li{font-size:1.18em;line-height:1.14;padding-left:1.7em;display:flex;justify-content:space-between}
+#kon.k3 .kL li em{display:block;font-style:normal;flex:none;margin-left:.5em}
+#kon.k3 .kL li.sel{background:linear-gradient(90deg,var(--y),#b6ff6a 45%,var(--a))}
+#kon.k3 .kL li.sel::before,#kon.k3 .kL li.par::before{left:.5em}
+#kon.k3 .kR h3{font-size:1.3em;-webkit-text-stroke:.03em currentColor}
+#kon.k3 .kR li{font-size:1em;line-height:1.5}
+#kon.k3 .kR li.sel,#kon.k3 .kR li.on{background:linear-gradient(90deg,var(--y),#b6ff6a 45%,var(--a))}
+#kon.k3 .kf{height:calc(var(--u)*19);align-items:flex-end}
+#kon.k3 .klog u{color:var(--y)}#kon.k3 .klog s{display:none}#kon.k3 .klog{padding-bottom:calc(var(--u)*4.8);box-sizing:border-box}
+#kon.k3 .kfr{flex:0 0 31%}
+#kon.k3 .ksl{display:block;font-size:.9em;white-space:nowrap}
+#kon.k3 .kga{display:block;flex:0 0 38%;border:calc(var(--u)*.25) solid currentColor;position:relative;box-sizing:border-box}
+#kon.k3 .kga svg{position:absolute;left:4%;top:10%;width:92%;height:88%}
+#kon.k3 .kga i{position:absolute;right:6%;top:2%;font-style:normal;font-size:.7em;color:#ff8a3d}
+#kon.k3 .ksc .g{background:linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat;opacity:.6}
+#kon.k3 .kx{justify-content:center;margin-top:calc(var(--u)*-3.2);pointer-events:none}
+#kon.k3 .kx span:last-child{display:none}
+#kon.nar .kL{flex-basis:42%!important}#kon.nar .ko,#kon.nar .kc,#kon.nar .kfr,#kon.nar .kst,#kon.nar .ky,#kon.nar .ko3{display:none!important}#kon.nar .kb{transform:none!important;font-size:1.6em!important}#kon.nar .ks,#kon.nar .kb3,#kon.nar .ks3{font-size:.9em!important;white-space:normal!important}#kon.nar.k3 .kh{padding-left:0}
 `;document.head.appendChild(s)}
 
-const KT0=Date.now();
+const KT0=Date.now();const KICO={'Program/Kanaler':'◇','IPTV':'▦','Se nu':'▶','Systemdata':'✛','Arkiv / Bånd':'▤','Værktøjer':'⚒','Kommunikation':'☎','Reservestrøm':'⚡','Indstillinger':'⚙'};
 const kGo=m=>()=>{mMode=m;mSel=0;renderMenu()};
 function konMain(){const R=[
  {l:'Program/Kanaler',a:()=>tmGo(200)},
@@ -3430,38 +3465,38 @@ function konSub(m){
   const vv=CHANNELS.filter(c=>vis(c));const c=CHANNELS[st.ch];
   return[{l:'Kanaler på båndet',r:String(vv.length),a:nop},{l:'Kanalgrupper',r:String(tmGroups().length),a:nop},{l:'Aktiv kanal',r:c?'P'+c.no+' '+c.name:'–',a:nop},{l:'Bånd i arkivet',r:String((st.mylist||[]).length),a:nop},{l:'Favoritter',r:String((st.fav||[]).length),a:nop},{l:'Link',r:navigator.onLine===false?'AFBRUDT':'AKTIV'+(net?' · '+net:''),a:nop},{l:'Skærm',r:innerWidth+'×'+innerHeight,a:nop},{l:'Oppetid',r:Math.floor(up/60)+' t '+two(up%60)+' m',a:nop},{l:'Fejl i loggen',r:String(ERRL.length),a:nop},{l:'📊 Ugerapport',r:'180 ▸',a:()=>{closeMenu();ttxOpen(180)}}]}
  if(m=='karc')return[{l:'📌 Min liste ('+st.mylist.length+')',a:()=>tmGo(111)},{l:'↺ Senest sete',a:()=>tmGo(112)},{l:'★ Mine favoritter',a:()=>tmGo(209)},{l:'📼 VHS-hylden',r:(st.mylist||[]).length+' BÅND',a:()=>vhsOpen()},{l:'⏳ Tidsmaskine · vælg et år',a:()=>tmGo(190)},{l:'⭐ Mine stjerner',r:'185 ▸',a:()=>{closeMenu();ttxOpen(185)}},{l:'🎬 Auteur-arkivet',r:'190 ▸',a:()=>{closeMenu();ttxOpen(190)}},{l:'📺 Dansk TV-historie',r:'150 ▸',a:()=>{closeMenu();ttxOpen(150)}},{l:'📅 Det skete i dag',r:'130 ▸',a:()=>{closeMenu();ttxOpen(130)}}];
- if(m=='kcom')return[{l:'📱 Telefon-fjernbetjening',a:()=>rcOpen()},{l:'Nyheder & vejr',r:'101 ▸',a:()=>{closeMenu();ttxOpen(101)}},{l:'Tekst-TV forside',r:'100 ▸',a:()=>{closeMenu();ttxOpen(100)}},{l:'🗺 Danmarkskort',r:'160 ▸',a:()=>{closeMenu();ttxOpen(160)}},{l:'🎟 Biografbilletter',r:'170 ▸',a:()=>{closeMenu();ttxOpen(170)}},{l:'TV-guide',a:()=>{closeMenu();ACT.guide()}},{l:'Hvad kører nu',a:()=>{closeMenu();ACT.info()}}];
+ if(m=='kcom')return[{l:'📱 Telefon-fjernbetjening',a:()=>rcOpen()},{l:'📻 Radiovæg · hele verden',r:'▸',a:()=>{mMode='krad';mSel=0;renderMenu()}},{l:'Nyheder & vejr',r:'101 ▸',a:()=>{closeMenu();ttxOpen(101)}},{l:'Tekst-TV forside',r:'100 ▸',a:()=>{closeMenu();ttxOpen(100)}},{l:'🗺 Danmarkskort',r:'160 ▸',a:()=>{closeMenu();ttxOpen(160)}},{l:'🎟 Biografbilletter',r:'170 ▸',a:()=>{closeMenu();ttxOpen(170)}},{l:'TV-guide',a:()=>{closeMenu();ACT.guide()}},{l:'Hvad kører nu',a:()=>{closeMenu();ACT.info()}}];
  if(m=='kpow')return[{l:'🌙 Godnat',r:GN.on?'AKTIV':'START',a:()=>{closeMenu();GN.on?gnStop(true):gnStart()}},{l:'📀 Pauseskærm',a:()=>{closeMenu();setTimeout(ssStart,300)}},{l:'Menu-stil',r:'SKIFT',a:()=>{konCycle()}},{l:'Sluk TV',a:()=>{closeMenu();power()}}];
  return null}
-function konCycle(){const o=['classic','tt','kon','kon2'];const i=o.indexOf(st.menuStyle==null?'tt':st.menuStyle);st.menuStyle=o[(i+1)%o.length];save();$('menu').classList.remove('kon');mMode='main';mSel=0;setTimeout(renderMenu,0)}
-window.__konCycle=konCycle;window.__konName=()=>({classic:'KLASSISK',kon:'KONSOL GRØN',kon2:'KONSOL RAV'})[st.menuStyle]||'TEKST-TV';
+function konCycle(){const o=['classic','tt','kon','kon2','kon3'];const i=o.indexOf(st.menuStyle==null?'tt':st.menuStyle);st.menuStyle=o[(i+1)%o.length];save();konHtml();$('menu').classList.remove('kon');mMode='main';mSel=0;setTimeout(renderMenu,0)}
+window.__konCycle=konCycle;window.__konName=()=>({classic:'KLASSISK',kon:'KONSOL GRØN',kon2:'KONSOL RAV',kon3:'KONSOL ATOM'})[st.menuStyle]||'TEKST-TV';
 {const _tl=tmList;tmList=function(){if(konOn()){if(mMode=='main')return konMain();const r=konSub(mMode);if(r)return r}else if(KTITLE[mMode]){mMode='main'}return _tl.apply(this,arguments)}}
 
 const SCP=(()=>{let d='M0 50';for(let x=0;x<=200;x+=1){const t=x/100*Math.PI*2;const y=50-(Math.sin(t*2)*26+Math.sin(t*5)*10)*(.55+.45*Math.sin(t));d+=' L'+x+' '+y.toFixed(1)}return d})();
 function konEl(){let k=$('kon');if(k)return k;k=document.createElement('div');k.id='kon';
- k.innerHTML='<div class="kh"><div class="kb">ANTTUBE SYSTEMS</div><div class="ks">AT/M: 902 MULTIBÅNDS-MODTAGER &amp; DATATERMINAL</div><div class="ko"><b>ONLINE</b>LINK AKTIV</div><div class="kc" id="konC"></div></div>'+
- '<div class="km"><div class="kL"><h3>TERMINAL</h3><ul id="konL"></ul></div><div class="kR"><h3 id="konT"></h3><ul id="konR"></ul></div></div>'+
- '<div class="kf"><pre class="klog" id="konG"></pre><div class="ksc"><div class="g"></div><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="'+SCP+'" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div></div>'+
+ k.innerHTML='<div class="kh"><div class="ky"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="5"/><path fill="currentColor" d="M50 50 L31 17 A38 38 0 0 1 69 17 Z M50 50 L88 50 A38 38 0 0 1 69 83 Z M50 50 L31 83 A38 38 0 0 1 12 50 Z"/><circle cx="50" cy="50" r="13" fill="#0d3317"/><circle cx="50" cy="50" r="7" fill="currentColor"/></svg></div><div class="kb">ANTTUBE SYSTEMS</div><div class="kb3">ANTTUBE INDUSTRIES (TM) DATALINK</div><div class="ks">AT/M: 902 MULTIBÅNDS-MODTAGER &amp; DATATERMINAL</div><div class="ks3">&quot;STUE-TV SIKKERHEDS- OG INFORMATIONSSYSTEM&quot;<br>SYS_OP: STUE-111 // PORT-404</div><div class="ko"><b>ONLINE</b>LINK AKTIV</div><div class="ko3">&gt; FORBINDELSE AKTIV / ONLINE</div><div class="kc" id="konC"></div></div><div class="kst"><span>SEKTOR 4-B // ANT-03\nSEKTOR 4-B // ANT-03</span><span id="konH"></span><span>SIG LEVEL: NORMAL\nSTATUS: SIKKER</span></div>'+
+ '<div class="km"><div class="kL"><h3 id="konLT">TERMINAL</h3><ul id="konL"></ul></div><div class="kR"><h3 id="konT"></h3><ul id="konR"></ul></div></div>'+
+ '<div class="kf"><pre class="klog" id="konG"></pre><div class="kfr"><div class="ksl">SCANNER... / SCANNING...</div><div class="ksb"><div class="ksc"><div class="g"></div><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="'+SCP+'" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div><div class="kga"><i>SIG</i><svg viewBox="0 0 100 60"><path d="M12 52 A40 40 0 0 1 88 52" fill="none" stroke="#ffb347" stroke-width="3" stroke-dasharray="2 5"/><path d="M12 52 A40 40 0 0 1 88 52" fill="none" stroke="#ffb347" stroke-width="1.2"/><line id="konN" x1="50" y1="54" x2="50" y2="18" stroke="#ffd23f" stroke-width="3"/></svg></div></div></div></div>'+
  '<div class="kx"><span><b>▮</b> OK = VÆLG / ENTER TO EXECUTE</span><span id="konS">SCANNING...</span></div>';
  $('menu').appendChild(k);
  k.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li){mSel=+li.dataset.i;const x=mItems[mSel];if(x&&x.a)x.a()}});return k}
-function konClock(){const e=$('konC');if(!e)return;const d=new Date();const up=Math.floor((Date.now()-KT0)/1000);e.textContent=d.toTimeString().slice(0,8)+'\n'+two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear()+'\nT+'+two(Math.floor(up/3600))+':'+two(Math.floor(up/60)%60)+':'+two(up%60)}
+function konClock(){const e=$('konC');if(!e)return;const d=new Date();const up=Math.floor((Date.now()-KT0)/1000);const hh=$('konH');if(hh){const hx=n=>Array.from({length:n},()=>'0123456789ABCDEF'[Math.random()*16|0]).join('');hh.textContent='TID: '+d.toTimeString().slice(0,8)+' // '+two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear()+' // '+hx(4)+':'+hx(6)+'\nSEKT NØGLE: '+hx(2)+':'+hx(2)+':'+hx(2)+' // '+hx(8)+':'+hx(4)+'(STE:10:1)'}const nn=$('konN');if(nn){nn.setAttribute('transform','rotate('+(-35+Math.random()*50).toFixed(0)+' 50 54)')}e.textContent=d.toTimeString().slice(0,8)+'\n'+two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear()+'\nT+'+two(Math.floor(up/3600))+':'+two(Math.floor(up/60)%60)+':'+two(up%60)}
 function konLog(){const e=$('konG');if(!e)return;const c=CHANNELS[st.ch];let now='';try{now=cur&&cur.it?(cur.it.t||cur.it.big||''):''}catch(_){}
  let weak=false;try{const n=navigator.connection;weak=navigator.onLine===false||(n&&n.downlink&&n.downlink<2)}catch(_){}
  const hx=()=>Array.from({length:7},()=>('0000'+Math.floor(Math.random()*65536).toString(16)).slice(-4).toUpperCase()+('00'+Math.floor(Math.random()*999)).slice(-3)).join('  ');
- e.innerHTML='<s>'+hx()+'</s>'+esc('LINK GENOPRETTET...\nSIGNAL: '+(weak?'SVAGT - INTERFERENS':'STÆRKT')+'\nDATAPAKKER: SIKRE\nkanal = P'+(c?c.no:'--')+' '+(c?c.name:'')+'\nnu: '+String(now).slice(0,46))}
+ e.innerHTML='<s>'+hx()+'</s>'+esc('LINK GENOPRETTET...\nSIGNAL: '+(weak?'SVAGT - INTERFERENS':'STÆRKT')+'\nDATAPAKKER: SIKRE'+'\n')+'<u>'+esc('kanal = P'+(c?c.no:'--')+' '+(c?c.name:'')+'\nnu: '+String(now).slice(0,46))+'</u>'}
 function konSize(){const k=$('kon');if(!k)return;const r=$('menu').getBoundingClientRect();if(!r.height)return;k.style.setProperty('--u',(Math.min(r.height,r.width*.5625)/100).toFixed(3)+'px');k.classList.toggle('nar',r.width<r.height*1.05)}
 window.addEventListener('resize',()=>{try{konSize()}catch(e){}});
-function konRender(){const k=konEl();k.className=st.menuStyle==='kon2'?'k2':'k1';konSize();
+function konRender(){const k=konEl();k.className=({kon2:'k2',kon3:'k3'})[st.menuStyle]||'k1';konHtml();konSize();
  mItems=menuList();if(!mItems.length)mItems=[{l:'(tom)',a:nop}];mSel=(mSel+mItems.length)%mItems.length;
  const main=mMode=='main';let L,par=-1;if(main)L=mItems;else{const m=mMode;mMode='main';try{L=konMain()}finally{mMode=m}par=KPAR(m)}
- $('konL').innerHTML=L.map((x,i)=>'<li '+(main?'data-i="'+i+'" ':'')+'class="'+(main&&i==mSel?'sel':(!main&&i==par?'par':''))+'">'+esc(x.l)+'</li>').join('');
+ $('konL').innerHTML=L.map((x,i)=>'<li '+(main?'data-i="'+i+'" ':'')+'class="'+(main&&i==mSel?'sel':(!main&&i==par?'par':''))+'">'+esc(x.l)+'<em>'+(KICO[x.l]||'◇')+'</em></li>').join('');$('konLT').textContent=st.menuStyle==='kon3'?'Systemvalg':'TERMINAL';
  const G={};try{for(const x of rcGuide())G[x[0]]=x[3]}catch(e){}
  let h='',title='';
- if(main){title='Kanalliste (Channels)';const c0=CHANNELS[st.ch];const V=CHANNELS.filter(c=>vis(c)&&!c.list&&!c.tmp&&(!c.ero||eroOK));const i0=Math.max(0,V.indexOf(c0));const W=8;const a=Math.max(0,Math.min(i0-3,V.length-W));
+ if(main){title=st.menuStyle==='kon3'?'Kanalliste / Feed list':'Kanalliste (Channels)';const c0=CHANNELS[st.ch];const V=CHANNELS.filter(c=>vis(c)&&!c.list&&!c.tmp&&(!c.ero||eroOK));const i0=Math.max(0,V.indexOf(c0));const W=st.menuStyle==='kon3'?6:8;const a=Math.max(0,Math.min(i0-3,V.length-W));
   for(const c of V.slice(a,a+W)){const n=G[c.no]||'';h+='<li class="'+(c===c0?'on':'')+'">CH-'+esc(String(c.no).padStart(2,'0'))+' | '+esc(c.name)+(c===c0?' <i>- AKTIV</i>':(n?' <i>- '+esc(String(n).slice(0,40))+'</i>':''))+'</li>'}}
- else{const pg=tmPage();title=KTITLE[mMode]||(mMode=='grp'?(mGrp=='★'?'Mine favoritter':String(mGrp||'')):mMode=='setc'?'Indstillinger · '+TMCATS[TM.cat][0]:(TMTITLE[pg]&&pg!=100?TMTITLE[pg]:'Værktøjer'));
-  const N=mItems.length,W=7;let a=0,b=N;if(N>W+1){a=Math.max(0,Math.min(mSel-3,N-W));b=a+W}
+ else{const pg=tmPage();title=(window.__rvTitle&&__rvTitle())||KTITLE[mMode]||(mMode=='grp'?(mGrp=='★'?'Mine favoritter':String(mGrp||'')):mMode=='setc'?'Indstillinger · '+TMCATS[TM.cat][0]:(TMTITLE[pg]&&pg!=100?TMTITLE[pg]:'Værktøjer'));
+  const N=mItems.length,W=st.menuStyle==='kon3'?6:7;let a=0,b=N;if(N>W+1){a=Math.max(0,Math.min(mSel-3,N-W));b=a+W}
   if(a>0)h+='<li class="more">▲ '+a+' flere</li>';
   for(let i=a;i<b;i++){const x=mItems[i];let r=x.r||'',code;if(x.chi!=null&&CHANNELS[x.chi]){const ch=CHANNELS[x.chi];code='CH-'+String(ch.no).padStart(2,'0');if(!r)r=G[ch.no]||''}else code=two(i+1);
    h+='<li data-i="'+i+'" class="'+(i==mSel?'sel':'')+'">'+esc(code)+' | '+esc(x.l)+(r?' <i>- '+esc(String(r).slice(0,44))+'</i>':'')+'</li>'}
@@ -3471,6 +3506,69 @@ function konRender(){const k=konEl();k.className=st.menuStyle==='kon2'?'k2':'k1'
 setInterval(()=>{try{if(menuOpen()&&konOn()){konClock();if(Date.now()%4000<1000)konLog()}}catch(e){}},1000);
 try{I18.unshift(['Program/Kanaler','Shows/Channels','Emisión/Canales'],['Systemdata','System data','Datos del sistema'],['Arkiv / Bånd','Archive / Tapes','Archivo / Cintas'],['Kommunikation','Communication','Comunicación'],['Reservestrøm','Backup power','Energía de reserva'],['Kanalliste (Channels)','Channel list','Lista de canales'],['Kanaler på båndet','Channels on air','Canales en antena'],['Kanalgrupper','Channel groups','Grupos de canales'],['Aktiv kanal','Active channel','Canal activo'],['Bånd i arkivet','Tapes in archive','Cintas en archivo'],['Oppetid','Uptime','Tiempo activo'],['Fejl i loggen','Errors in log','Errores en el registro'],['🎬 Auteur-arkivet','🎬 Auteur archive','🎬 Archivo de autores'],['📱 Telefon-fjernbetjening','📱 Phone remote','📱 Mando del teléfono']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
 }catch(e){try{logErr('v6.4: '+e.message)}catch(_){}}
+
+/* ===== v6.5: tema på nyhedsbjælke + kanalskilt, Dagens overraskelse, Verdensturen, Endeløst arkiv, Radiovæg ===== */
+try{
+{const T=[['html.uth-term','#021307','#6dff8a','#6dff8a','#021307'],['html.uth-amber','#0b0c04','#ffb62b','#ffb62b','#0b0c04'],['html.uth-rum','#06140d','#7dff9a','#ffb300','#021a0c'],['html.uth-fjul','#3a0a0d','#fff3d6','#ffcf5c','#4a0d10'],['html.uth-midnat','#0a0312','#e9d5ff','#6d28d9','#fff'],['html.uth-arkade','#140428','#22f3ff','#ff3df2','#fff'],['html.uth-atom','#031008','#5dff9b','#ffd23f','#031008'],
+ ['html.kon-k1','#07130c','#c9f7c6','#ffcf96','#0a120c'],['html.kon-k2','#0a100b','#ffdba6','#ffdba6','#0a120c'],['html.kon-k3','#04140a','#7dff7a','#ffd23f','#04140a']];
+ let c='';for(const [s,bg,fg,lb,lf] of T){const kon=/kon-/.test(s);
+  c+=s+' .ticker{background:'+bg+'!important;border-top:2px solid '+fg+'!important;color:'+fg+'!important;text-shadow:0 0 6px '+fg+'}'+
+     s+' .ticker b{background:'+lb+'!important;color:'+lf+'!important;text-shadow:none}'+
+     s+' #chOsd{color:'+fg+'!important;text-shadow:0 0 8px '+fg+'!important;background:'+bg+'!important;border:2px solid '+fg+';padding:.12em .5em .16em;'+(kon?'letter-spacing:.06em;text-transform:uppercase;':'')+'}'+
+     s+' #chOsd small{color:'+lb+'!important}'+
+     s+' .third{background:'+bg+'!important;border:2px solid '+fg+'!important;border-left:6px solid '+lb+'!important;color:'+fg+'!important}'+s+' .third span{color:'+lb+'!important}'+s+' .third strong{'+(kon||/term|amber|atom|rum/.test(s)?'font:400 clamp(17px,2.8vw,32px)/1.1 VT323,monospace!important;':'')+'}\n'}
+ c+='html.uth-fjul .ticker,html.uth-fjul #chOsd{font-family:Rubik,sans-serif!important;text-shadow:none!important}html.kon-k3 .ticker b{background:linear-gradient(90deg,#ffd23f,#b6ff6a)!important}html.kon-k2 .ticker b::before,html.kon-k1 .ticker b::before,html.kon-k3 .ticker b::before{content:"> "}#chOsd:empty{border:0!important;background:none!important;padding:0!important}';
+ const s=document.createElement('style');s.textContent=c;document.head.appendChild(s)}
+
+/* --- daglige selvsøgende kanaler --- */
+const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const BADT=/reaction|#shorts|shorts|tutorial|how to|ranked|unboxing|review|trailer|podcast/i;
+function mkDaily(o){let S={};try{S=JSON.parse(localStorage.getItem(o.id)||'{}')||{}}catch(e){}let busy=false;
+ const th=()=>o.themes[(dayNo()*o.step+o.seed)%o.themes.length];
+ const ch={name:o.name,short:o.short,color:o.color,g57:1,seed:o.seed,build(r){const L=S.L||[];if(!L.length)return[{k:'c',d:30,big:o.name,sub:IS_WEB?'Denne kanal findes kun i TV-appen':'Henter dagens program …'}];const out=[];shuffle(L,r).forEach((p,i)=>{if(i%5==0)out.push({k:'c',d:6,big:S.t||o.name,sub:o.sub});out.push(Y(p))});return out}};
+ prepCh(ch);if(!IS_WEB)CHANNELS.push(ch);
+ async function load(){if(IS_WEB||busy||S.d==dayNo())return;busy=true;try{const T=th();const seen=new Set(),L=[];
+  for(const q of T[1]){try{const d=ytParse(await (await fetch('https://www.youtube.com/results?hl=en&search_query='+encodeURIComponent(q))).text());if(!d)continue;
+   ytItems(d,24).filter(x=>x[1]>=180&&x[1]<=5400&&!seen.has(x[0])&&!BADT.test(x[2])).slice(0,7).forEach(x=>{seen.add(x[0]);L.push([x[0],x[1],String(x[2]).slice(0,70)])})}catch(e){}}
+  if(L.length>=4){S={d:dayNo(),t:T[0],L};try{localStorage.setItem(o.id,JSON.stringify(S))}catch(e){}prepCh(ch);if(st.on&&CHANNELS[st.ch]===ch)tune()}}catch(e){}busy=false}
+ setTimeout(load,o.delay);setInterval(load,1800e3);ch.__load=load;ch.__th=th;return ch}
+
+const OVT=[['Tog set fra førerhuset',['cab ride train 4k','train drivers view scenic']],['Fyrtårne & hav',['lighthouse documentary','lighthouse storm waves']],['Gamle håndværk',['traditional craftsmanship documentary','old craftsman at work']],['Dybhavet',['deep sea creatures documentary','ocean exploration footage']],['Rumfart',['space documentary nasa footage','apollo mission footage restored']],['Vulkaner',['volcano eruption documentary','lava flow 4k']],['Modeltog & miniaturer',['model railway layout tour','miniature world tour']],['Gadekøkkener',['street food tour','night market food']],['Jazz live',['jazz live concert full','jazz club live session']],['Nordlys',['northern lights real time 4k','aurora borealis timelapse']],['Gamle computere',['vintage computer restoration','retro computing documentary']],['Sådan bliver det lavet',['how it is made factory process','factory production process']],['Skibe & havne',['ship bridge view sailing','container ship time lapse']],['Urmagerens værksted',['watchmaker restoration','clock repair workshop']],['Dyreliv i Afrika',['african wildlife documentary 4k','safari wildlife footage']],['København før i tiden',['København gamle optagelser','Copenhagen old footage']],['Bjerge',['mountain climbing documentary','alps hiking 4k']],['Stumfilmens komikere',['silent comedy short film 1920s','silent film comedy restored']],['Kanalbåde & slow TV',['narrowboat canal journey','slow tv boat journey']],['Byggeri i time-lapse',['construction time lapse','bridge building time lapse']],['Restaurering',['restoration old tool','furniture restoration workshop']],['Bier & biavl',['beekeeping documentary','bees close up nature']],['Storme & vejr',['storm chasing footage','thunderstorm time lapse 4k']],['Klassiske koncerter',['symphony orchestra live concert','piano recital live']],['Dukketeater & marionetter',['marionette theatre performance','puppet theater traditional']],['Veteranbiler',['classic car restoration','vintage car rally']],['Fra cockpittet',['cockpit view landing 4k','pilot view flight']],['Akvarier & koralrev',['coral reef 4k','aquarium relaxing 4k']],['Skovens lyde',['forest ambience 4k','forest walk nature sounds']],['Arkitektur',['architecture documentary','modern architecture house tour']],['Keramik & glas',['pottery throwing wheel','glassblowing artist']],['Cirkus & artister',['circus performance classic','juggling acrobat performance']],['Sejlads',['sailing ocean crossing','sailing documentary']],['Brød & bagning',['artisan bakery bread making','baking traditional bread']],['Togstationer i verden',['train station walk tour','railway documentary']],['Øer i Nordatlanten',['Faroe Islands 4k','Iceland landscape 4k']],['Japanske haver',['japanese garden 4k','kyoto garden walk']],['Vinter & sne',['snowfall walk 4k','winter cabin ambience']],['Gamle tegnefilm',['public domain cartoon 1930s','classic cartoon 1940s public domain']],['Markeder & basarer',['bazaar market walk','flea market tour']],['Kort & opdagelsesrejser',['history of maps documentary','explorers documentary']],['Dans fra hele verden',['traditional folk dance performance','ballet performance full']]];
+const OVCH=mkDaily({id:'ovr65',name:'Dagens overraskelse',short:'OVERRASK',color:'#00838f',seed:5,step:11,themes:OVT,sub:'Et nyt tema hver dag · fundet af AntTube selv',delay:150000});
+
+const VTL=[['Japan','Tokyo'],['Italien','Rom'],['Marokko','Marrakech'],['Island','Reykjavik'],['Peru','Cusco'],['Indien','Jaipur'],['Portugal','Lissabon'],['Vietnam','Hanoi'],['Grækenland','Athen'],['Mexico','Mexico City'],['Norge','Bergen'],['Tyrkiet','Istanbul'],['Skotland','Edinburgh'],['Egypten','Kairo'],['Sydkorea','Seoul'],['Spanien','Sevilla'],['Cuba','Havana'],['Nepal','Kathmandu'],['Frankrig','Paris'],['Thailand','Bangkok'],['Argentina','Buenos Aires'],['Georgien','Tbilisi'],['Østrig','Wien'],['Kenya','Nairobi'],['Irland','Dublin'],['Usbekistan','Samarkand'],['Tjekkiet','Prag'],['Brasilien','Rio de Janeiro'],['Sverige','Stockholm'],['Jordan','Amman'],['Canada','Montreal'],['Indonesien','Bali'],['Ungarn','Budapest'],['Etiopien','Addis Ababa'],['Holland','Amsterdam'],['Colombia','Cartagena'],['Finland','Helsinki'],['Sri Lanka','Colombo'],['Polen','Krakow'],['New Zealand','Queenstown'],['Schweiz','Luzern'],['Tunesien','Tunis'],['Kroatien','Dubrovnik'],['Filippinerne','Manila'],['Belgien','Brugge'],['Chile','Valparaiso'],['Estland','Tallinn'],['Senegal','Dakar'],['Taiwan','Taipei'],['Færøerne','Torshavn'],['Grønland','Nuuk'],['Malta','Valletta'],['Australien','Sydney'],['Sydafrika','Cape Town'],['Rumænien','Brasov'],['Bolivia','La Paz'],['Singapore','Singapore'],['Bhutan','Thimphu'],['Tyskland','Berlin'],['England','London']];
+const VTCH=mkDaily({id:'vtur65',name:'Verdensturen',short:'VERDEN',color:'#2e7d32',seed:3,step:7,themes:VTL.map(([l,c])=>['I dag: '+l+' · '+c,[c+' walking tour 4k',c+' traditional music live',c+' travel documentary']]),sub:'Et nyt land hver dag · gåture, musik og film',delay:190000});
+
+/* --- Endeløst arkiv (archive.org) --- */
+const EAC=[['prelinger','Prelinger-arkivet'],['classic_cartoons','Klassiske tegnefilm'],['newsandpublicaffairs','Nyhedsfilm'],['silent_films','Stumfilm'],['classic_tv_commercials','Gamle TV-reklamer'],['educationalfilms','Undervisningsfilm'],['home_movies','Smalfilm'],['avgeeks','AV Geeks-arkivet'],['sports','Sportsfilm'],['mst3k','Kultfilm'],['film_noir','Film noir'],['SciFi_Horror','Sci-fi & gys']];
+let EAS={};try{EAS=JSON.parse(localStorage.getItem('eark65')||'{}')||{}}catch(e){}
+const EACH={name:'Endeløst arkiv',short:'ARKIV ∞',color:'#5d4037',g57:1,seed:65,build(r){const L=EAS.L||[];if(!L.length)return[{k:'c',d:30,big:'Endeløst arkiv',sub:'Henter dagens fund fra Internet Archive …'}];const o=[];shuffle(L,r).forEach((p,i)=>{if(i%4==0)o.push({k:'c',d:6,big:'Endeløst arkiv',sub:(EAS.t||'')+' · Internet Archive'});o.push(V(p))});return o}};
+prepCh(EACH);CHANNELS.push(EACH);
+const eaLen=x=>{if(x==null)return 0;const s=String(x);if(/^\d+(\.\d+)?$/.test(s))return Math.round(+s);const p=s.split(':').map(Number);if(p.some(isNaN))return 0;return p.reduce((a,b)=>a*60+b,0)};
+let eaBusy=false;
+async function eaLoad(){if(eaBusy||EAS.d==dayNo())return;eaBusy=true;try{const C=EAC[(dayNo()*5+2)%EAC.length];const pg=1+(dayNo()*13)%25;
+ const j=await (await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent('collection:'+C[0]+' AND mediatype:movies')+'&fl[]=identifier&fl[]=title&fl[]=year&rows=40&page='+pg+'&output=json')).json();
+ const D=shuffle(((j.response||{}).docs||[]).slice(),rng(dayNo())).slice(0,16);const L=[];
+ for(const d of D){if(L.length>=10)break;try{const m=await (await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier))).json();const F=(m.files||[]).filter(f=>/\.mp4$/i.test(f.name||'')&&eaLen(f.length)>=60&&eaLen(f.length)<=5400);if(!F.length)continue;F.sort((a,b)=>(+a.size||0)-(+b.size||0));const f=F[0];
+  L.push([d.identifier,f.name,eaLen(f.length),String(Array.isArray(d.title)?d.title[0]:d.title||d.identifier).slice(0,70),+String(d.year||'').slice(0,4)||null])}catch(e){}}
+ if(L.length>=3){EAS={d:dayNo(),t:C[1],L};try{localStorage.setItem('eark65',JSON.stringify(EAS))}catch(e){}prepCh(EACH);if(st.on&&CHANNELS[st.ch]===EACH)tune()}}catch(e){}eaBusy=false}
+setTimeout(eaLoad,IS_WEB?12000:110000);setInterval(eaLoad,1800e3);
+
+/* --- Radiovæg (radio-browser.info) --- */
+const RVL=[['DK','🇩🇰 Danmark'],['SE','🇸🇪 Sverige'],['NO','🇳🇴 Norge'],['FI','🇫🇮 Finland'],['IS','🇮🇸 Island'],['FO','🇫🇴 Færøerne'],['GL','🇬🇱 Grønland'],['DE','🇩🇪 Tyskland'],['GB','🇬🇧 Storbritannien'],['IE','🇮🇪 Irland'],['FR','🇫🇷 Frankrig'],['ES','🇪🇸 Spanien'],['IT','🇮🇹 Italien'],['PT','🇵🇹 Portugal'],['NL','🇳🇱 Holland'],['PL','🇵🇱 Polen'],['GR','🇬🇷 Grækenland'],['TR','🇹🇷 Tyrkiet'],['US','🇺🇸 USA'],['CA','🇨🇦 Canada'],['BR','🇧🇷 Brasilien'],['AR','🇦🇷 Argentina'],['MX','🇲🇽 Mexico'],['CU','🇨🇺 Cuba'],['JP','🇯🇵 Japan'],['KR','🇰🇷 Sydkorea'],['IN','🇮🇳 Indien'],['AU','🇦🇺 Australien'],['ZA','🇿🇦 Sydafrika'],['MA','🇲🇦 Marokko']];
+const RV={c:null,L:[],cache:{}};
+async function rvOpen(cc,nm){showOsdMsg('📻 HENTER STATIONER …');try{let L=RV.cache[cc];if(!L){const j=await (await fetch('https://de1.api.radio-browser.info/json/stations/search?countrycode='+cc+'&limit=60&order=clickcount&reverse=true&hidebroken=true')).json();
+  const seen=new Set();L=[];for(const s of j){const u=String(s.url_resolved||s.url||'');if(!/^https?:\/\//i.test(u)||(IS_WEB&&!/^https:/i.test(u)))continue;const n=String(s.name||'').trim().slice(0,40);if(!n||seen.has(n.toLowerCase()))continue;seen.add(n.toLowerCase());L.push([n,u,String(s.tags||'').split(',')[0].slice(0,18)])}RV.cache[cc]=L}
+  if(!L.length){showOsdMsg('📻 INGEN STATIONER FUNDET');return}RV.c=nm;RV.L=L;mMode='krads';mSel=0;if(!menuOpen())openMenu();mMode='krads';mSel=0;renderMenu()}catch(e){showOsdMsg('📻 RADIOLISTEN SVARER IKKE')}}
+function rvRows(){if(mMode=='krad')return RVL.map(([cc,n])=>({l:n,r:'▸',a:()=>rvOpen(cc,n)}));if(mMode=='krads')return RV.L.map(([n,u,t])=>({l:'📻 '+n,r:t||'',a:()=>{closeMenu();tmpPlay(u,n)}}));return null}
+window.__rvTitle=()=>mMode=='krad'?'Radiovæg':mMode=='krads'?'Radio · '+(RV.c||''):'';
+{const _ml65=menuList;menuList=function(){const r=rvRows();if(r)return r;const L=_ml65.apply(this,arguments);try{if(mMode=='tools'&&!document.documentElement.classList.contains('simple')){const i=L.findIndex(x=>x&&x.l=='📼 VHS-hylden');L.splice(i>=0?i+1:L.length,0,{l:'📻 Radiovæg · hele verden',r:'▸',a:()=>{mMode='krad';mSel=0;renderMenu()}},...(IS_WEB?[]:[{l:'🎁 Dagens overraskelse',r:'P'+OVCH.no,a:()=>{closeMenu();setCh(CHANNELS.indexOf(OVCH))}},{l:'🌍 Verdensturen',r:'P'+VTCH.no,a:()=>{closeMenu();setCh(CHANNELS.indexOf(VTCH))}}]),{l:'🗄 Endeløst arkiv',r:'P'+EACH.no,a:()=>{closeMenu();setCh(CHANNELS.indexOf(EACH))}})}}catch(e){}return L}}
+{const _tb=tmBack;tmBack=function(){if(mMode=='krads'){mMode='krad';mSel=0;renderMenu();return}if(mMode=='krad'){mMode='tools';mSel=0;renderMenu();return}return _tb.apply(this,arguments)}}
+{const _kb=window.KE_back;window.KE_back=function(){try{if(!modal&&menuOpen()&&!tmOn()&&(mMode=='krad'||mMode=='krads')){mMode=mMode=='krads'?'krad':'tools';mSel=0;renderMenu();return 'ok'}}catch(e){}return _kb.apply(this,arguments)}}
+{const _sd65=sayDo;sayDo=function(q){const x=String(q||'').toLowerCase();if(/radiov(æ|ae)g/.test(x)){if(!menuOpen())openMenu();mMode='krad';mSel=0;renderMenu();return}if(!IS_WEB&&/overrask/.test(x)){setCh(CHANNELS.indexOf(OVCH));return}if(!IS_WEB&&/verdenstur/.test(x)){setCh(CHANNELS.indexOf(VTCH));return}if(/endel(ø|o)st arkiv/.test(x)){setCh(CHANNELS.indexOf(EACH));return}return _sd65.apply(this,arguments)}}
+try{I18.unshift(['Dagens overraskelse','Surprise of the day','Sorpresa del día'],['Verdensturen','World tour','Vuelta al mundo'],['Endeløst arkiv','Endless archive','Archivo infinito'],['📻 Radiovæg · hele verden','📻 Radio wall · the whole world','📻 Muro de radio · todo el mundo'],['🎁 Dagens overraskelse','🎁 Surprise of the day','🎁 Sorpresa del día'],['🌍 Verdensturen','🌍 World tour','🌍 Vuelta al mundo'],['🗄 Endeløst arkiv','🗄 Endless archive','🗄 Archivo infinito'],['Radiovæg','Radio wall','Muro de radio'],['Systemvalg','System options','Opciones del sistema']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+renumber();
+}catch(e){try{logErr('v6.5: '+e.message)}catch(_){}}
 
 }
 </script>
