@@ -18,6 +18,14 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v6.3
+- 🧭 Hvad skal vi se? (195), ⏲ æggeur, ⭐ stjerner (185), 🛰 antennesøgning, 🕹 TV-Pong med telefonerne (Remote 2.1), 🔉 nattelyd.
+- 🎞 Nye kanaler: Filmplakater 1915–1928 (fri af ophavsret, Wikimedia Commons) og Filmmusik.
+- 🎬 Auteur: favoritter (tast 0 på side 190).
+
+## Nyt i v6.2
+- 🎬 **Auteur** (kanal 94, Tekst-TV 190): 151 af verdens store instruktører – interviews, masterclasses, dokumentarer og videoessays. Dagens instruktør, Nordisk aften om torsdagen, Mestrene om søndagen. Appen søger selv, og listen opdateres hver nat. Undertekster på engelsk eller dansk. Tast X: vis ikke igen.
+
 ## Nyt i v6.1
 - 🌙 Sovetilstand: lyd og lys toner ud de sidste 5 minutter, og billedrøret slukker.
 - 🔁 Forfra (Z) og spoling på bånd (, og .) med VHS-striber.
@@ -143,7 +151,7 @@ På en computer virker tastaturet også: piletaster, Enter, `O` (menu), `G` (gui
 
 ## Installér på Android TV
 
-Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v6.1.apk`. Telefon-appen `AntTubeRemote-v2.0.apk` forbindes over samme wifi med en kode, som vises på TV'et.
+Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kilder" på TV-boksen og installér `DanishAntTube-v6.3.apk`. Telefon-appen `AntTubeRemote-v2.1.apk` forbindes over samme wifi med en kode, som vises på TV'et.
 
 ## Godt at vide
 
