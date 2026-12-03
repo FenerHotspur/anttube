@@ -18,6 +18,10 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v6.7
+- 🖼 Vælg selv app-ikon og forside på Android TV (Værktøjer → App-ikon): Original, Konsol Grøn, Konsol Rav, Konsol Atom eller Retro-TV.
+- 📱 Remote 2.2: ryddeligt layout og hvidt tema.
+
 ## Nyt i v6.6
 - 🎮 Menuen styres nu kun med piletasterne: ▶ åbner, ◀ går tilbage (OK virker stadig). ▶ på en kanal giver Se / Favorit / Skjul.
 - 🖥 Konsol-menuerne viser en forhåndsvisning af det valgte punkt i højre rude.

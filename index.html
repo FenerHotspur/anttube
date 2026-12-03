@@ -3595,6 +3595,15 @@ try{const p=document.querySelector('#menu .mbox>p');if(p)p.textContent='▲▼ v
 try{I18.unshift(['▲▼ vælg · ▶ / OK åbn · ◀ tilbage','▲▼ choose · ▶ / OK open · ◀ back','▲▼ elegir · ▶ / OK abrir · ◀ atrás'],['★ Favorit','★ Favourite','★ Favorito'],['🚫 Skjul kanal','🚫 Hide channel','🚫 Ocultar canal'],['▶ Afspil','▶ Play','▶ Reproducir'],['🗑 Fjern fra Min liste','🗑 Remove from My list','🗑 Quitar de Mi lista'],['TRYK OK FOR AT BEKRÆFTE','PRESS OK TO CONFIRM','PULSA OK PARA CONFIRMAR']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
 }catch(e){try{logErr('v6.6: '+e.message)}catch(_){}}
 
+/* ===== v6.7: valgfrit app-ikon ===== */
+try{
+const ICN=[['Orig','ORIGINAL'],['A','KONSOL GRØN'],['B','KONSOL RAV'],['C','KONSOL ATOM'],['D','RETRO-TV']];
+const icOk=()=>!!(window.AntTV&&AntTV.setIcon);
+function icCycle(){const i=ICN.findIndex(x=>x[0]==(st.icon||'Orig'));const n=ICN[(i+1)%ICN.length];st.icon=n[0];save();try{AntTV.setIcon(n[0])}catch(e){}showOsdMsg('🖼 APP-IKON: '+n[1]+' · SES PÅ STARTSKÆRMEN OM LIDT');if(menuOpen())renderMenu()}
+{const _ml67=menuList;menuList=function(){const L=_ml67.apply(this,arguments);try{if(icOk()&&(mMode=='tools'||mMode=='kpow')){const n=(ICN.find(x=>x[0]==(st.icon||'Orig'))||ICN[0])[1];const it={l:'🖼 App-ikon',r:n,a:icCycle};if(mMode=='tools'){const i=L.findIndex(x=>x&&x.l=='📻 Radiovæg · hele verden');L.splice(i>=0?i:L.length,0,it)}else L.splice(Math.max(0,L.length-1),0,it)}}catch(e){}return L}}
+try{I18.unshift(['🖼 App-ikon','🖼 App icon','🖼 Icono de la app']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+}catch(e){try{logErr('v6.7: '+e.message)}catch(_){}}
+
 }
 </script>
 </body>
