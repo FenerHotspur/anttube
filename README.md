@@ -18,6 +18,10 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v6.4
+- 🖥 **Konsol-menu** i to farver (grøn og rav): to ruder, kanalliste, systemlog og oscilloskop. Vælg under Indstillinger → System → Menu-stil.
+- Nye menuer i konsollen: Systemdata, Arkiv / Bånd, Kommunikation og Reservestrøm.
+
 ## Nyt i v6.3
 - 🧭 Hvad skal vi se? (195), ⏲ æggeur, ⭐ stjerner (185), 🛰 antennesøgning, 🕹 TV-Pong med telefonerne (Remote 2.1), 🔉 nattelyd.
 - 🎞 Nye kanaler: Filmplakater 1915–1928 (fri af ophavsret, Wikimedia Commons) og Filmmusik.
