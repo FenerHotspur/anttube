@@ -18,6 +18,10 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v6.6
+- 🎮 Menuen styres nu kun med piletasterne: ▶ åbner, ◀ går tilbage (OK virker stadig). ▶ på en kanal giver Se / Favorit / Skjul.
+- 🖥 Konsol-menuerne viser en forhåndsvisning af det valgte punkt i højre rude.
+
 ## Nyt i v6.5
 - 🖥 Tredje konsol-menu: **Konsol Atom** (grønne rammer, ikoner, signalmåler). Nyhedsbjælken, kanalskiltet og "nu"-skiltet følger nu temaet.
 - 🎁 **Dagens overraskelse** og 🌍 **Verdensturen** (kun TV-appen): nyt tema og nyt land hver dag, fundet af appen selv.

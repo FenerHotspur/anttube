@@ -3458,6 +3458,7 @@ function konMain(){const R=[
 const KPAR=m=>{const L=konMain().map(x=>x.l);const f=n=>L.indexOf(n);
  if(m=='chans'||m=='grp')return (m=='grp'&&mGrp=='IPTV'&&f('IPTV')>=0)?f('IPTV'):0;if(m=='watch')return f('Se nu');if(m=='ksys')return f('Systemdata');if(m=='karc'||m=='list'||m=='hist'||m=='tmach')return f('Arkiv / Bånd');
  if(m=='kcom')return f('Kommunikation');if(m=='kpow')return f('Reservestrøm');if(m=='set'||m=='setc')return f('Indstillinger');return f('Værktøjer')};
+window.__kpar=m=>KPAR(m);const KPREV={'Se nu':'watch','Systemdata':'ksys','Arkiv / Bånd':'karc','Værktøjer':'tools','Kommunikation':'kcom','Reservestrøm':'kpow','Indstillinger':'set'};
 const KTITLE={ksys:'Systemdata',karc:'Arkiv / Bånd',kcom:'Kommunikation',kpow:'Reservestrøm'};
 const nop=()=>{};
 function konSub(m){
@@ -3477,7 +3478,7 @@ function konEl(){let k=$('kon');if(k)return k;k=document.createElement('div');k.
  k.innerHTML='<div class="kh"><div class="ky"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="5"/><path fill="currentColor" d="M50 50 L31 17 A38 38 0 0 1 69 17 Z M50 50 L88 50 A38 38 0 0 1 69 83 Z M50 50 L31 83 A38 38 0 0 1 12 50 Z"/><circle cx="50" cy="50" r="13" fill="#0d3317"/><circle cx="50" cy="50" r="7" fill="currentColor"/></svg></div><div class="kb">ANTTUBE SYSTEMS</div><div class="kb3">ANTTUBE INDUSTRIES (TM) DATALINK</div><div class="ks">AT/M: 902 MULTIBÅNDS-MODTAGER &amp; DATATERMINAL</div><div class="ks3">&quot;STUE-TV SIKKERHEDS- OG INFORMATIONSSYSTEM&quot;<br>SYS_OP: STUE-111 // PORT-404</div><div class="ko"><b>ONLINE</b>LINK AKTIV</div><div class="ko3">&gt; FORBINDELSE AKTIV / ONLINE</div><div class="kc" id="konC"></div></div><div class="kst"><span>SEKTOR 4-B // ANT-03\nSEKTOR 4-B // ANT-03</span><span id="konH"></span><span>SIG LEVEL: NORMAL\nSTATUS: SIKKER</span></div>'+
  '<div class="km"><div class="kL"><h3 id="konLT">TERMINAL</h3><ul id="konL"></ul></div><div class="kR"><h3 id="konT"></h3><ul id="konR"></ul></div></div>'+
  '<div class="kf"><pre class="klog" id="konG"></pre><div class="kfr"><div class="ksl">SCANNER... / SCANNING...</div><div class="ksb"><div class="ksc"><div class="g"></div><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="'+SCP+'" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div><div class="kga"><i>SIG</i><svg viewBox="0 0 100 60"><path d="M12 52 A40 40 0 0 1 88 52" fill="none" stroke="#ffb347" stroke-width="3" stroke-dasharray="2 5"/><path d="M12 52 A40 40 0 0 1 88 52" fill="none" stroke="#ffb347" stroke-width="1.2"/><line id="konN" x1="50" y1="54" x2="50" y2="18" stroke="#ffd23f" stroke-width="3"/></svg></div></div></div></div>'+
- '<div class="kx"><span><b>▮</b> OK = VÆLG / ENTER TO EXECUTE</span><span id="konS">SCANNING...</span></div>';
+ '<div class="kx"><span><b>▮</b> ▲▼ VÆLG · ▶ ÅBN · ◀ TILBAGE</span><span id="konS">SCANNING...</span></div>';
  $('menu').appendChild(k);
  k.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li){mSel=+li.dataset.i;const x=mItems[mSel];if(x&&x.a)x.a()}});return k}
 function konClock(){const e=$('konC');if(!e)return;const d=new Date();const up=Math.floor((Date.now()-KT0)/1000);const hh=$('konH');if(hh){const hx=n=>Array.from({length:n},()=>'0123456789ABCDEF'[Math.random()*16|0]).join('');hh.textContent='TID: '+d.toTimeString().slice(0,8)+' // '+two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear()+' // '+hx(4)+':'+hx(6)+'\nSEKT NØGLE: '+hx(2)+':'+hx(2)+':'+hx(2)+' // '+hx(8)+':'+hx(4)+'(STE:10:1)'}const nn=$('konN');if(nn){nn.setAttribute('transform','rotate('+(-35+Math.random()*50).toFixed(0)+' 50 54)')}e.textContent=d.toTimeString().slice(0,8)+'\n'+two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear()+'\nT+'+two(Math.floor(up/3600))+':'+two(Math.floor(up/60)%60)+':'+two(up%60)}
@@ -3494,8 +3495,10 @@ function konRender(){const k=konEl();k.className=({kon2:'k2',kon3:'k3'})[st.menu
  const G={};try{for(const x of rcGuide())G[x[0]]=x[3]}catch(e){}
  let h='',title='';
  if(main){title=st.menuStyle==='kon3'?'Kanalliste / Feed list':'Kanalliste (Channels)';const c0=CHANNELS[st.ch];const V=CHANNELS.filter(c=>vis(c)&&!c.list&&!c.tmp&&(!c.ero||eroOK));const i0=Math.max(0,V.indexOf(c0));const W=st.menuStyle==='kon3'?6:8;const a=Math.max(0,Math.min(i0-3,V.length-W));
-  for(const c of V.slice(a,a+W)){const n=G[c.no]||'';h+='<li class="'+(c===c0?'on':'')+'">CH-'+esc(String(c.no).padStart(2,'0'))+' | '+esc(c.name)+(c===c0?' <i>- AKTIV</i>':(n?' <i>- '+esc(String(n).slice(0,40))+'</i>':''))+'</li>'}}
- else{const pg=tmPage();title=(window.__rvTitle&&__rvTitle())||KTITLE[mMode]||(mMode=='grp'?(mGrp=='★'?'Mine favoritter':String(mGrp||'')):mMode=='setc'?'Indstillinger · '+TMCATS[TM.cat][0]:(TMTITLE[pg]&&pg!=100?TMTITLE[pg]:'Værktøjer'));
+  const pm=KPREV[(mItems[mSel]||{}).l];let P=null;if(pm){mMode=pm;try{P=menuList()}catch(e){P=null}finally{mMode='main'}}
+  if(P&&P.length){title=(mItems[mSel].l);P.slice(0,W).forEach((x,i)=>{h+='<li>'+esc(two(i+1))+' | '+esc(x.l)+(x.r?' <i>- '+esc(String(x.r).slice(0,40))+'</i>':'')+'</li>'});if(P.length>W)h+='<li class="more">▼ '+(P.length-W)+' flere</li>'}
+  else for(const c of V.slice(a,a+W)){const n=G[c.no]||'';h+='<li class="'+(c===c0?'on':'')+'">CH-'+esc(String(c.no).padStart(2,'0'))+' | '+esc(c.name)+(c===c0?' <i>- AKTIV</i>':(n?' <i>- '+esc(String(n).slice(0,40))+'</i>':''))+'</li>'}}
+ else{const pg=tmPage();title=(window.__kaTitle&&__kaTitle())||(window.__rvTitle&&__rvTitle())||KTITLE[mMode]||(mMode=='grp'?(mGrp=='★'?'Mine favoritter':String(mGrp||'')):mMode=='setc'?'Indstillinger · '+TMCATS[TM.cat][0]:(TMTITLE[pg]&&pg!=100?TMTITLE[pg]:'Værktøjer'));
   const N=mItems.length,W=st.menuStyle==='kon3'?6:7;let a=0,b=N;if(N>W+1){a=Math.max(0,Math.min(mSel-3,N-W));b=a+W}
   if(a>0)h+='<li class="more">▲ '+a+' flere</li>';
   for(let i=a;i<b;i++){const x=mItems[i];let r=x.r||'',code;if(x.chi!=null&&CHANNELS[x.chi]){const ch=CHANNELS[x.chi];code='CH-'+String(ch.no).padStart(2,'0');if(!r)r=G[ch.no]||''}else code=two(i+1);
@@ -3569,6 +3572,28 @@ window.__rvTitle=()=>mMode=='krad'?'Radiovæg':mMode=='krads'?'Radio · '+(RV.c|
 try{I18.unshift(['Dagens overraskelse','Surprise of the day','Sorpresa del día'],['Verdensturen','World tour','Vuelta al mundo'],['Endeløst arkiv','Endless archive','Archivo infinito'],['📻 Radiovæg · hele verden','📻 Radio wall · the whole world','📻 Muro de radio · todo el mundo'],['🎁 Dagens overraskelse','🎁 Surprise of the day','🎁 Sorpresa del día'],['🌍 Verdensturen','🌍 World tour','🌍 Vuelta al mundo'],['🗄 Endeløst arkiv','🗄 Endless archive','🗄 Archivo infinito'],['Radiovæg','Radio wall','Muro de radio'],['Systemvalg','System options','Opciones del sistema']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
 renumber();
 }catch(e){try{logErr('v6.5: '+e.message)}catch(_){}}
+
+/* ===== v6.6: piletaster i menuen – ▶ åbner, ◀ går tilbage ===== */
+try{
+const KA={rows:[],bk:null};
+const DANGER=/Sluk|Fjern|Slet|Nulstil|Ryd |Genstart|Power off|Remove|Delete|Reset|Apagar|Quitar|Borrar/i;
+function kaOpen(rows,title){KA.rows=rows;KA.t=title;KA.bk={m:mMode,s:mSel,g:(typeof mGrp!='undefined'?mGrp:null)};mMode='kact';mSel=0;renderMenu()}
+function kaBack(){const b=KA.bk;if(!b){mMode='main';mSel=0}else{mMode=b.m;try{if(b.g!=null)mGrp=b.g}catch(e){}mSel=b.s}renderMenu()}
+window.__kaTitle=()=>mMode=='kact'?(KA.t||''):'';
+{const _ml66=menuList;menuList=function(){if(mMode=='kact')return KA.rows;return _ml66.apply(this,arguments)}}
+{const _tb66=tmBack;tmBack=function(){if(mMode=='kact'){kaBack();return}const pm=mMode;const r=_tb66.apply(this,arguments);try{if(window.__konOn&&__konOn()&&menuOpen()&&mMode=='main'&&pm!='main'&&window.__kpar){const i=__kpar(pm);if(i>=0){mSel=i;renderMenu()}}}catch(e){}return r}}
+{const _kb66=window.KE_back;window.KE_back=function(){try{if(!modal&&menuOpen()&&mMode=='kact'){kaBack();return 'ok'}}catch(e){}return _kb66.apply(this,arguments)}}
+const _r66=ACT.right,_l66=ACT.left;
+ACT.right=function(){if(!menuOpen()||modal)return _r66.apply(this,arguments);const x=mItems[mSel];if(!x)return;
+ if(x.chi!=null&&CHANNELS[x.chi]){const c=CHANNELS[x.chi];const fav=()=>(st.fav||[]).includes(c.name),hid=()=>(st.hid||[]).includes(c.name);const ok=x.a;
+  const mk=()=>[{l:'▶ Se '+c.name,r:'P'+c.no,a:()=>{ok()}},{l:'★ Favorit',r:fav()?'TIL':'FRA',a:()=>{togList('fav',c.name);KA.rows=mk();renderMenu()}},{l:'🚫 Skjul kanal',r:hid()?'SKJULT':'VIST',a:()=>{togList('hid',c.name);KA.rows=mk();renderMenu()}}];kaOpen(mk(),c.name);return}
+ if(x.li!=null){const i=x.li,ok=x.a;kaOpen([{l:'▶ Afspil',a:()=>{ok()}},{l:'🗑 Fjern fra Min liste',a:()=>{st.mylist.splice(i,1);save();KA.bk&&(KA.bk.s=Math.max(0,KA.bk.s-1));kaBack()}}],String(x.l||'').slice(0,40));return}
+ if(DANGER.test(String(x.l||''))){showOsdMsg('TRYK OK FOR AT BEKRÆFTE');return}
+ if(x.a)x.a()};
+ACT.left=function(){if(!menuOpen()||modal)return _l66.apply(this,arguments);window.KE_back()};
+try{const p=document.querySelector('#menu .mbox>p');if(p)p.textContent='▲▼ vælg · ▶ / OK åbn · ◀ tilbage'}catch(e){}
+try{I18.unshift(['▲▼ vælg · ▶ / OK åbn · ◀ tilbage','▲▼ choose · ▶ / OK open · ◀ back','▲▼ elegir · ▶ / OK abrir · ◀ atrás'],['★ Favorit','★ Favourite','★ Favorito'],['🚫 Skjul kanal','🚫 Hide channel','🚫 Ocultar canal'],['▶ Afspil','▶ Play','▶ Reproducir'],['🗑 Fjern fra Min liste','🗑 Remove from My list','🗑 Quitar de Mi lista'],['TRYK OK FOR AT BEKRÆFTE','PRESS OK TO CONFIRM','PULSA OK PARA CONFIRMAR']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+}catch(e){try{logErr('v6.6: '+e.message)}catch(_){}}
 
 }
 </script>
