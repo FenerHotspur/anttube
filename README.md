@@ -18,6 +18,10 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v6.8
+- 🖥 To nye konsol-menuer: **Konsol Neon** (blå/cyan) og **Konsol Kode** (grøn koderegn). Konsol-opstart når TV tændes.
+- ⚡ Hurtigmenu (hold OK nede), 🔁 kanal-skifter mellem to kanaler, 📓 logbog, 📡 signalkort, hemmelige koder, radio-favoritter og kanalbillede i menuen.
+
 ## Nyt i v6.7
 - 🖼 Vælg selv app-ikon og forside på Android TV (Værktøjer → App-ikon): Original, Konsol Grøn, Konsol Rav, Konsol Atom eller Retro-TV.
 - 📱 Remote 2.2: ryddeligt layout og hvidt tema.
