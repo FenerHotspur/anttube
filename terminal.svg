@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Consolas,Menlo,'DejaVu Sans Mono','Courier New',monospace">
+<defs><radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#143020"/><stop offset="1" stop-color="#040b06"/></radialGradient>
+<pattern id="sl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.3" fill="#000" opacity=".28"/></pattern>
+<radialGradient id="vg" cx="50%" cy="50%" r="72%"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+<filter id="gl" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="sc"><rect x="960" y="486" width="170" height="104"/></clipPath>
+<style>.w{animation:w 2.6s linear infinite}@keyframes w{to{transform:translateX(-200px)}}.c{animation:c 1s steps(1) infinite}@keyframes c{50%{opacity:0}}.t{animation:t 6s steps(1) infinite}@keyframes t{0%,45%{opacity:1}50%,95%{opacity:.82}}</style></defs>
+<rect width="1200" height="640" rx="26" fill="#23261f"/><rect x="10" y="10" width="1180" height="620" rx="20" fill="#14160f" stroke="#3a3d33" stroke-width="2"/>
+<rect x="34" y="30" width="1132" height="580" rx="46" fill="url(#bg)"/>
+<g filter="url(#gl)" class="t">
+<text x="600" y="98" text-anchor="middle" font-size="52" letter-spacing="5" fill="#c9f7c6" font-weight="700">ANTTUBE SYSTEMS</text>
+<text x="600" y="136" text-anchor="middle" font-size="26" letter-spacing="2" fill="#c9f7c6">AT/M: 902 MULTIBÅNDS-MODTAGER &amp; DATATERMINAL</text>
+<rect x="80" y="156" width="1040" height="3" fill="#c9f7c6"/>
+<text x="118" y="206" font-size="28" fill="#c9f7c6">TERMINAL</text>
+<rect x="96" y="220" width="330" height="40" fill="#c9f7c6"/><text x="106" y="250" font-size="27" fill="#07120a" font-weight="700">&gt; PROGRAM/KANALER</text>
+<text x="124" y="294" font-size="27" fill="#c9f7c6">SE NU</text>
+<text x="124" y="338" font-size="27" fill="#c9f7c6">SYSTEMDATA</text>
+<text x="124" y="382" font-size="27" fill="#c9f7c6">ARKIV / BÅND</text>
+<text x="124" y="426" font-size="27" fill="#c9f7c6">VÆRKTØJER</text>
+<text x="124" y="470" font-size="27" fill="#c9f7c6">INDSTILLINGER</text>
+<text x="470" y="206" font-size="28" fill="#c9f7c6">KANALLISTE (CHANNELS)</text>
+<rect x="462" y="220" width="660" height="40" fill="#ffcf96"/><text x="472" y="250" font-size="25" fill="#0a120c" font-weight="700">CH-01 | ANTTUBE MIX<tspan font-size="20"> - AKTIV</tspan></text>
+<text x="472" y="292" font-size="25" fill="#ffcf96">CH-10 | RETRO ARKIV<tspan font-size="20"> - 16 KANALER</tspan></text>
+<text x="472" y="334" font-size="25" fill="#ffcf96">CH-30 | DANSK YOUTUBE<tspan font-size="20"> - 20 KANALER</tspan></text>
+<text x="472" y="376" font-size="25" fill="#ffcf96">CH-90 | HYGGE &amp; HISTORIE<tspan font-size="20"> - AUTEUR, FILMMUSIK ...</tspan></text>
+<text x="472" y="418" font-size="25" fill="#ffcf96">CH-100 | LIVE TV<tspan font-size="20"> - DR, TV 2 M.FL.</tspan></text>
+<text x="472" y="460" font-size="25" fill="#ffcf96">CH-180 | RADIO<tspan font-size="20"> - DIREKTE</tspan></text>
+<text x="100" y="506" font-size="19" fill="#c9f7c6">LINK GENOPRETTET...</text>
+<text x="100" y="529" font-size="19" fill="#c9f7c6">SIGNAL: STÆRKT</text>
+<text x="100" y="552" font-size="19" fill="#c9f7c6">DATAPAKKER: SIKRE</text>
+<text x="100" y="575" font-size="19" fill="#c9f7c6">web · iPad · Android TV · telefon-fjernbetjening</text>
+<rect x="960" y="486" width="170" height="104" fill="none" stroke="#c9f7c6" stroke-width="2"/><line x1="960" y1="538" x2="1130" y2="538" stroke="#c9f7c6" opacity=".35"/><line x1="1045" y1="486" x2="1045" y2="590" stroke="#c9f7c6" opacity=".35"/><circle cx="1045" cy="538" r="30" fill="none" stroke="#c9f7c6" opacity=".35"/>
+<g clip-path="url(#sc)"><g transform="translate(960 488)"><polyline class="w" points="0,50.0 2,42.5 4,35.4 6,30.5 8,28.7 10,29.9 12,32.8 14,35.6 16,37.0 18,36.5 20,35.1 22,34.7 24,37.2 26,43.8 28,53.7 30,64.9 32,74.8 34,80.7 36,81.4 38,77.3 40,70.1 42,62.3 44,55.9 46,52.0 48,50.4 50,50.0 52,49.7 54,48.7 56,46.8 58,44.6 60,42.9 62,42.3 64,42.9 66,44.4 68,46.3 70,48.1 72,49.6 74,50.6 76,51.3 78,51.7 80,51.9 82,52.0 84,52.4 86,53.3 88,54.9 90,57.1 92,59.3 94,60.5 96,59.7 98,56.1 100,50.0 102,42.5 104,35.4 106,30.5 108,28.7 110,29.9 112,32.8 114,35.6 116,37.0 118,36.5 120,35.1 122,34.7 124,37.2 126,43.8 128,53.7 130,64.9 132,74.8 134,80.7 136,81.4 138,77.3 140,70.1 142,62.3 144,55.9 146,52.0 148,50.4 150,50.0 152,49.7 154,48.7 156,46.8 158,44.6 160,42.9 162,42.3 164,42.9 166,44.4 168,46.3 170,48.1 172,49.6 174,50.6 176,51.3 178,51.7 180,51.9 182,52.0 184,52.4 186,53.3 188,54.9 190,57.1 192,59.3 194,60.5 196,59.7 198,56.1 200,50.0 202,42.5 204,35.4 206,30.5 208,28.7 210,29.9 212,32.8 214,35.6 216,37.0 218,36.5 220,35.1 222,34.7 224,37.2 226,43.8 228,53.7 230,64.9 232,74.8 234,80.7 236,81.4 238,77.3 240,70.1 242,62.3 244,55.9 246,52.0 248,50.4 250,50.0 252,49.7 254,48.7 256,46.8 258,44.6 260,42.9 262,42.3 264,42.9 266,44.4 268,46.3 270,48.1 272,49.6 274,50.6 276,51.3 278,51.7 280,51.9 282,52.0 284,52.4 286,53.3 288,54.9 290,57.1 292,59.3 294,60.5 296,59.7 298,56.1 300,50.0 302,42.5 304,35.4 306,30.5 308,28.7 310,29.9 312,32.8 314,35.6 316,37.0 318,36.5 320,35.1 322,34.7 324,37.2 326,43.8 328,53.7 330,64.9 332,74.8 334,80.7 336,81.4 338,77.3 340,70.1 342,62.3 344,55.9 346,52.0 348,50.4 350,50.0 352,49.7 354,48.7 356,46.8 358,44.6 360,42.9 362,42.3 364,42.9 366,44.4 368,46.3 370,48.1 372,49.6 374,50.6 376,51.3 378,51.7 380,51.9 382,52.0 384,52.4 386,53.3 388,54.9 390,57.1 392,59.3 394,60.5 396,59.7 398,56.1 400,50.0" fill="none" stroke="#c9f7c6" stroke-width="2"/></g></g>
+<text x="600" y="600" text-anchor="middle" font-size="22" fill="#c9f7c6"><tspan class="c">▮</tspan> ▲▼ VÆLG · ▶ ÅBN · ◀ TILBAGE</text>
+</g>
+<rect x="34" y="30" width="1132" height="580" rx="46" fill="url(#sl)"/><rect x="34" y="30" width="1132" height="580" rx="46" fill="url(#vg)"/>
+</svg>

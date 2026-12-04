@@ -1,8 +1,14 @@
+<p align="center"><img src="terminal.svg" alt="ANTTUBE SYSTEMS – multibånds-modtager &amp; dataterminal" width="100%"></p>
+
 # 📺 AntTube
 
 **Retro-TV til iPad, browser og Android TV** – tænd, zap og læn dig tilbage.
 
 AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klassisk fjernsyn med kanalnumre, programguide, Tekst-TV-menu og ægte retro-billedfiltre. Ingen algoritme-feed, ingen Shorts – bare kanaler, der kører.
+
+```text
+> LINK AKTIV · SIGNAL: STÆRKT · DATAPAKKER: SIKRE
+```
 
 ### ▶ [Åbn AntTube Web](https://fenerhotspur.github.io/anttube/)  ·  ⬇ [Hent Android-APK (zip)](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip)
 
