@@ -24,6 +24,10 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v7.1
+- 🖥 Fem nye konsol-skins: **Park**, **Grid**, **Station**, **Fragt** og **Tid**.
+- 🌊 **Emnetræ** med over 500 døre (natur, byer, år, transport, kunst, videnskab, musik, mad, håndværk, historie og en hemmelig nat-etage), 🕳 kaninhul, 🎲 tilfældig dør, 🧭 dagens sti, samlekort og flere arkivsamlinger – under Værktøjer → Ekstra.
+
 ## Nyt i v7.0
 - 🖥 To nye konsol-menuer: **Konsol Panel** (farvede felter) og **Konsol Rød** (rød HUD). TV-ramme (metal, træ, hvid) med ambilight på Android TV.
 - 🎬 AntTube-aften, 🏭 kanalfabrik (skriv "fabrik jazz, damptog" på telefonen), 📺 kanaltur, om lidt-bånd og statuslinje – alt under Værktøjer → Ekstra.
