@@ -24,6 +24,13 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v7.3
+- ▶ **Mine playlister**: tilføj dine egne YouTube-playlister og -kanaler som kanaler (Værktøjer → Mine playlister). Virker også i mobil-appen og på web.
+- 🔗 Plex og de andre app-links åbner nu også fra mobil-appen og browseren.
+
+## Nyt i v7.2
+- 📺 CH ▲ / CH ▼ på TV-fjernbetjeningen: flere tastetyper understøttes, og under Værktøjer → Ekstra kan appen lære din fjernbetjenings kanal-taster.
+
 ## Nyt i v7.1
 - 🖥 Fem nye konsol-skins: **Park**, **Grid**, **Station**, **Fragt** og **Tid**.
 - 🌊 **Emnetræ** med over 500 døre (natur, byer, år, transport, kunst, videnskab, musik, mad, håndværk, historie og en hemmelig nat-etage), 🕳 kaninhul, 🎲 tilfældig dør, 🧭 dagens sti, samlekort og flere arkivsamlinger – under Værktøjer → Ekstra.
