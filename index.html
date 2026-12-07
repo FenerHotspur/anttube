@@ -2869,9 +2869,9 @@ window.__MPAD="";
     if(v=='x'){N.classList.remove('on');return}if(v=='ok'){K('ok');return}const d=N.querySelector('.disp');d.textContent=(d.textContent.length>=3?'':d.textContent)+v;clearTimeout(N._t);N._t=setTimeout(()=>{d.textContent=''},2200);K('d'+v)})}
   N.innerHTML='<div class="box"><div class="disp"></div>'+['1','2','3','4','5','6','7','8','9','x','0','ok'].map(v=>'<button data-n="'+v+'">'+(v=='x'?'✕':v=='ok'?'OK':v)+'</button>').join('')+'</div>';N.classList.add('on')}
  window.__numPad=numPad;
- function sheet(){SH.innerHTML='<div class="box"><div class="hd">ANTTUBE</div>'+[['menu','☰',t('menu')],['guide','▦',t('guide')],['info','ⓘ',t('info')],['fx','🎞',t('fx')],['tmach','⏳',t('year')],['share','👥',t('share')],['theme','🎨',t('theme')],['fs','⛶',t('fs')],['lang','🌍',t('lang')],['num','🔢',t('num')]].map(x=>'<button data-s="'+x[0]+'"><b>'+x[1]+'</b>'+x[2]+'</button>').join('')+'<button data-s="close" style="grid-column:1/-1;min-height:52px">'+t('close')+'</button></div>';SH.classList.add('on')}
+ function sheet(){SH.innerHTML='<div class="box"><div class="hd">ANTTUBE</div>'+[['menu','☰',t('menu')],['guide','▦',t('guide')],['info','ⓘ',t('info')],['fx','🎞',t('fx')],['tmach','⏳',t('year')],['share','👥',t('share')],['theme','🎨',t('theme')],['fs','⛶',t('fs')],['lang','🌍',t('lang')],['num','🔢',t('num')],['vhs','📼','VHS Store']].map(x=>'<button data-s="'+x[0]+'"><b>'+x[1]+'</b>'+x[2]+'</button>').join('')+'<button data-s="close" style="grid-column:1/-1;min-height:52px">'+t('close')+'</button></div>';SH.classList.add('on')}
  SH.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===SH)SH.classList.remove('on');return}e.stopPropagation();vib();const s=b.dataset.s;SH.classList.remove('on');
-  if(s=='close')return;if(s=='num'){numPad();return}if(s=='theme'){try{window.__thCycle()}catch(x){}return}
+  if(s=='close')return;if(s=='num'){numPad();return}if(s=='vhs'){try{window.__vsOpen()}catch(x){}return}if(s=='theme'){try{window.__thCycle()}catch(x){}return}
   if(s=='lang'){try{const i=LANGS.findIndex(x=>x[0]==st.lang);setLang(LANGS[(i+1)%LANGS.length][0])}catch(x){}render();return}
   if(s=='fs'){const d=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(x){}return}
   K(s)});
@@ -4180,6 +4180,320 @@ function evBack(){const f=evFrom||{m:'main',s:0};evFrom=null;mMode=f.m;mSel=f.s;
 {const _k=window.__k69;window.__k69=m=>{if(KM75[m])return KM75[m]();const r=_k?_k(m):null;if(m=='kmore'&&r){r.unshift({l:L75('🧾 Hændelseslog · hvorfor skiftede kanalen?','🧾 Event log · why did the channel change?','🧾 Registro · ¿por qué cambió el canal?'),r:'▸',a:()=>{evOpen()}})}return r}}
 {const _sl=settingsList;settingsList=function(){const L=_sl.apply(this,arguments);try{L.push({l:L75('Hændelseslog (fejlfinding)','Event log (troubleshooting)','Registro de eventos'),r:'▸',a:()=>{evOpen()}})}catch(e){}return L}}
 window.__evl=()=>EVL;
+
+/* ===== v7.6: PLEX VHS VIDEO STORE – en rigtig videobutik med din egen Plex-samling ===== */
+try{
+const VSCATS=[
+ ['new','NYHEDER','#ffd000',null],['horror','HORROR','#e3132b',/horror|gyser|korku|terror|skr[aä]ck|grusel/i],['action','ACTION','#ff6a00',/action|aksiyon|acci[oó]n/i],
+ ['comedy','COMEDY','#ffd400',/comed|komedi|kom[oö]die|humor/i],['scifi','SCI-FI','#18c8ff',/sci.?fi|science.?fiction|bilim.?kurgu|ciencia/i],
+ ['thriller','THRILLER','#9b4dff',/thriller|gerilim|suspense|crime|krimi|su[cç]|myster|polis/i],['drama','DRAMA','#4a86ff',/drama|\bdram\b/i],
+ ['adventure','ADVENTURE','#2ecc40',/advent|eventyr|macera|aventur|fantas/i],['animation','ANIMATION','#ff4fa3',/anima|tegnefilm|cartoon/i],
+ ['romance','ROMANCE','#ff5e7e',/romanc|romant|k[æa]rlighed|\ba[sş]k\b/i],['classics','CLASSICS','#d4af37',null],
+ ['family','FAMILY','#36d399',/famil|aile|kids|children|b[øo]rn|[cç]ocuk|infantil/i],['all','ALLE FILM','#c8c8c8',null]];
+const VSSORT=()=>[['az','A–Z'],['za','Z–A'],['yold',L75('År · ældste først','Year · oldest first','Año · más antiguas')],['ynew',L75('År · nyeste først','Year · newest first','Año · más nuevas')],
+ ['added',L75('Senest tilføjet','Recently added','Añadidas recientemente')],['viewed',L75('Senest set','Recently watched','Vistas recientemente')],['unseen',L75('Ikke set endnu','Not watched yet','Sin ver')],['fav',L75('Favoritter','Favourites','Favoritas')]];
+const VS={items:null,t:0,ci:0,sel:{},view:'shelf',bi:0,ps:0,pop:null,err:'',cats:[],lists:{},back:null,busy:false,lay:null,anim:false,el:{},cov:null};
+st.vsSort=st.vsSort||'az';st.vsFav=Array.isArray(st.vsFav)?st.vsFav:[];st.vsCov=st.vsCov&&typeof st.vsCov=='object'?st.vsCov:{};
+try{const c=JSON.parse(localStorage.getItem('vsCache')||'null');if(c&&Array.isArray(c.items)){VS.items=c.items;VS.t=c.t||0}}catch(e){}
+let vsSaveT=0;function vsSave(){clearTimeout(vsSaveT);vsSaveT=setTimeout(()=>{try{localStorage.setItem('vsCache',JSON.stringify({t:VS.t,items:VS.items}))}catch(e){try{localStorage.setItem('vsCache',JSON.stringify({t:VS.t,items:VS.items.map(x=>Object.assign({},x,{sum:''}))}))}catch(_){}}},800)}
+const VSPAL=[['#f2f2ee','#111'],['#111','#ffd000'],['#c8102e','#fff'],['#1d3f9a','#fff'],['#b9b9c0','#111'],['#0f5f3a','#fff'],['#f5c400','#111'],['#5b1f7a','#fff']];
+const vsH=s=>{let h=7;for(const c of String(s))h=(h*33+c.charCodeAt(0))|0;return Math.abs(h)};
+const vsTok=()=>PX.cfg&&PX.cfg.stok||'';
+function vsImg(path,w,h){if(!path||!PX.base)return'';const rel=path[0]=='/';const inner=rel?path+(path.includes('?')?'&':'?')+'X-Plex-Token='+vsTok():path;
+ return PX.base+'/photo/:/transcode?width='+w+'&height='+h+'&minSize=1&upscale=1&url='+encodeURIComponent(inner)+'&X-Plex-Token='+vsTok()}
+const vsCover=i=>st.vsCov[i.rk]||i.th;
+function vsMk(x,sec){const m=x.Media&&x.Media[0],p=m&&m.Part&&m.Part[0];if(!p)return null;try{if(typeof ERO_RX!='undefined'&&String(p.file||'').split(/[\\\/]/).some(q=>ERO_RX.test(q)))return null}catch(e){}
+ return{rk:String(x.ratingKey),sec:String(sec),t:x.title||'?',y:x.year||null,sum:String(x.summary||'').slice(0,600),th:x.thumb||'',art:x.art||'',add:x.addedAt||0,lv:x.lastViewedAt||0,vc:x.viewCount||0,vo:x.viewOffset||0,d:x.duration||0,
+  g:(x.Genre||[]).map(g=>g.tag),cr:x.contentRating||'',ra:x.audienceRating||x.rating||null,stu:x.studio||'',pk:p.key,dir:/^(mp4|mov|m4v)$/.test(m.container||'')&&OKV.test(m.videoCodec||'')&&OKA.test(m.audioCodec||'')}}
+async function vsLoad(){if(!PX.cfg){VS.err='nolink';return false}VS.busy=true;vsMsg();
+ try{if(!await pxConnect()){VS.err='offline';return false}
+  const secs=(await pxq('/library/sections')).MediaContainer.Directory||[];const out=[];
+  for(const d of secs){if(d.type!='movie'||PXSKIP.test(d.title||''))continue;
+   const M=(await pxq('/library/sections/'+d.key+'/all?type=1')).MediaContainer.Metadata||[];let anyG=false;const by={};
+   for(const x of M){const it=vsMk(x,d.key);if(!it)continue;if(it.g.length)anyG=true;by[it.rk]=it;out.push(it)}
+   if(!anyG&&out.length){try{const G=(await pxq('/library/sections/'+d.key+'/genre')).MediaContainer.Directory||[];
+    for(const g of G.slice(0,40)){const L=(await pxq('/library/sections/'+d.key+'/all?type=1&genre='+g.key)).MediaContainer.Metadata||[];L.forEach(x=>{const i=by[x.ratingKey];if(i&&!i.g.includes(g.title))i.g.push(g.title)})}}catch(e){}}}
+  VS.items=out;VS.t=Date.now();VS.err='';vsSave();return true}catch(e){VS.err='offline';return false}finally{VS.busy=false}}
+/* --- kategorier & sortering --- */
+const vsSk=t=>String(t).replace(/^(the|a|an|den|det|de|der|die|das|el|la|los|las|le|les)\s+/i,'').toLowerCase();
+const vsFav=i=>st.vsFav.includes(i.rk);
+function vsSorted(list){const s=st.vsSort;let L=list.slice();if(s=='unseen')L=L.filter(x=>!x.vc&&!x.vo);if(s=='fav')L=L.filter(vsFav);if(s=='viewed')L=L.filter(x=>x.lv);
+ const tc=(a,b)=>vsSk(a.t).localeCompare(vsSk(b.t),'da');const C={za:(a,b)=>-tc(a,b),yold:(a,b)=>(a.y||9999)-(b.y||9999)||tc(a,b),ynew:(a,b)=>(b.y||0)-(a.y||0)||tc(a,b),added:(a,b)=>(b.add||0)-(a.add||0),viewed:(a,b)=>(b.lv||0)-(a.lv||0)};
+ return L.sort(C[s]||tc)}
+function vsBuild(){const I=VS.items||[];VS.lists={};VS.cats=[];const nowS=Date.now()/1000;let nw=I.filter(x=>x.add&&nowS-x.add<90*86400);if(nw.length<8)nw=I.slice().sort((a,b)=>(b.add||0)-(a.add||0)).slice(0,24);
+ for(const [id,name,col,rx] of VSCATS){let M=id=='new'?nw:id=='all'?I:id=='classics'?I.filter(x=>x.y&&x.y<1970):I.filter(x=>x.g.some(g=>rx.test(g)));const L=vsSorted(M);if(L.length){VS.lists[id]=L;VS.cats.push([id,name,col])}}
+ if(!VS.cats.length){VS.cats.push(['all','ALLE FILM','#c8c8c8']);VS.lists.all=[]}VS.ci=Math.min(VS.ci,VS.cats.length-1)}
+const vsCat=k=>VS.cats[(k+VS.cats.length)%VS.cats.length];
+const vsList=k=>VS.lists[vsCat(k)[0]]||[];
+const vsSelOf=k=>{const id=vsCat(k)[0];const n=vsList(k).length;return Math.max(0,Math.min(n-1,VS.sel[id]||0))};
+const vsCur=()=>vsList(VS.ci)[vsSelOf(VS.ci)];
+/* --- lyd: syntetiske, ingen filer --- */
+let vsAC=null;function vsSnd(k){if(st.vsSnd===false||st.mute)return;try{if(!vsAC)vsAC=new (window.AudioContext||window.webkitAudioContext)();const a=vsAC,t=a.currentTime,o=a.destination;
+ const noise=(dur,f,q,v,t0)=>{const b=a.createBuffer(1,Math.ceil(a.sampleRate*dur),a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/c.length,3);const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;const g=a.createGain();g.gain.value=v;s.connect(fl).connect(g).connect(o);s.start(t+(t0||0))};
+ const tone=(f,dur,v,ty,t0,f2)=>{const s=a.createOscillator(),g=a.createGain();s.type=ty||'sine';s.frequency.setValueAtTime(f,t+(t0||0));if(f2)s.frequency.exponentialRampToValueAtTime(f2,t+(t0||0)+dur);g.gain.setValueAtTime(v,t+(t0||0));g.gain.exponentialRampToValueAtTime(.0001,t+(t0||0)+dur);s.connect(g).connect(o);s.start(t+(t0||0));s.stop(t+(t0||0)+dur+.02)};
+ if(k=='tick')noise(.035,2600,1.2,.18);else if(k=='shelf'){tone(95,.12,.22,'sine');noise(.08,700,.8,.12)}else if(k=='open'){noise(.28,900,.6,.14);tone(180,.08,.08,'square',.2)}
+ else if(k=='close')noise(.2,600,.7,.12);else if(k=='fav')tone(880,.12,.08,'triangle',0,1320);else if(k=='insert'){noise(.06,500,1,.3);tone(70,.9,.06,'sawtooth',.15);noise(.05,1800,2,.25,.95);tone(1200,.05,.06,'square',1.05)}}catch(e){}}
+/* --- DOM --- */
+const VSCSS=`#vs{position:fixed;inset:0;z-index:99997;display:none;overflow:hidden;background:#0c0a12;color:#fff;font-family:Rubik,system-ui,sans-serif;--h:540px;user-select:none;-webkit-user-select:none;touch-action:none}
+#vs.on{display:block}#vs *{box-sizing:border-box}
+#vs .vsbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,#4a3a6e 0,#1b1530 38%,#0b0910 75%),#0b0910}
+#vs .vsbg:before{content:'';position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--h)*.06),#000 0 calc(var(--h)*.062)),repeating-linear-gradient(0deg,#ffffff08 0 2px,transparent 2px 6px)}
+#vs .vsbg:after{content:'';position:absolute;left:8%;right:8%;top:0;height:calc(var(--h)*.03);background:linear-gradient(#fff8,#fff0);filter:blur(6px);opacity:.5}
+#vs .vshd{position:absolute;left:0;right:0;top:0;height:calc(var(--h)*.14);display:flex;align-items:center;gap:2%;padding:0 3%;background:linear-gradient(#000c,#0000)}
+#vs .vslogo{font:900 calc(var(--h)*.042)/1 Bungee,Impact,sans-serif;letter-spacing:.02em;color:#ffd000;text-shadow:0 0 .25em #ff8a0088,.06em .06em 0 #c2185b;white-space:nowrap}
+#vs .vslogo b{display:block;font-size:.62em;color:#ff3d7f;text-shadow:0 0 .3em #ff3d7f99;letter-spacing:.32em}
+#vs .vssign{flex:1;text-align:center;font:400 calc(var(--h)*.085)/1 Bungee,Impact,sans-serif;letter-spacing:.06em;color:var(--sc,#fff);text-shadow:0 0 .12em var(--sc),0 0 .45em var(--sc),0 0 1.1em var(--sc);animation:vsfl 7s infinite;white-space:nowrap;overflow:hidden}
+#vs .vssign small{display:block;font:600 calc(var(--h)*.022)/1.4 Rubik,sans-serif;letter-spacing:.3em;color:#fff9;text-shadow:none}
+@keyframes vsfl{0%,93%,100%{opacity:1}94%{opacity:.55}95%{opacity:1}97%{opacity:.75}}
+#vs .vsmeta{text-align:right;font:600 calc(var(--h)*.024)/1.35 Rubik,sans-serif;color:#fffa;white-space:nowrap}#vs .vsmeta b{color:#ffd000}
+#vs .vsbtns{display:flex;gap:6px}#vs .vsbtns button,#vs .vsdb button{border:0;border-radius:8px;background:#ffffff1a;color:#fff;font:700 calc(var(--h)*.03)/1 Rubik,sans-serif;min-width:calc(var(--h)*.075);min-height:calc(var(--h)*.075);cursor:pointer}
+#vs .vswall{position:absolute;left:0;right:0;top:calc(var(--h)*.14);height:calc(var(--h)*.66);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+#vs .vsshs{position:absolute;left:0;right:0;top:0;will-change:transform}
+#vs .vsshs.an{transition:transform .38s cubic-bezier(.3,.7,.2,1)}
+#vs .vssh{position:absolute;left:0;right:0;height:var(--shh)}
+#vs .vssh.dim{filter:brightness(.42) saturate(.6)}
+#vs .vslab{position:absolute;left:3%;bottom:calc(var(--shh)*.018);z-index:2;font:400 calc(var(--shh)*.06)/1 Bungee,Impact,sans-serif;color:#1a1208;background:linear-gradient(#fffef6,#e9e2cc);padding:.15em .6em;border-radius:2px;letter-spacing:.1em;box-shadow:0 1px 3px #0009;border-left:.5em solid var(--lc)}
+#vs .vsrow{position:absolute;left:0;right:0;top:calc(var(--shh)*.07);bottom:calc(var(--shh)*.09);perspective:calc(var(--h)*1.9);perspective-origin:50% 18%}
+#vs .vstr{position:absolute;left:0;top:0;bottom:0;transform-style:preserve-3d;will-change:transform}
+#vs .vstr.an{transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+#vs .vsbd{position:absolute;left:-2%;right:-2%;bottom:0;height:calc(var(--shh)*.11);background:linear-gradient(#b0703a 0,#8a5226 18%,#5d3415 70%,#3b200c),#6b3d1a;box-shadow:0 calc(var(--h)*.02) calc(var(--h)*.03) #000c,inset 0 2px 0 #e0a76a}
+#vs .vsbd:before{content:'';position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(92deg,transparent 0 23px,#2a14054d 24px 26px,transparent 27px 61px,#ffffff14 62px 63px)}
+#vs .vsbd:after{content:'';position:absolute;left:0;right:0;bottom:100%;height:calc(var(--shh)*.05);background:linear-gradient(#0000,#0008)}
+#vs .vssh:before{content:'';position:absolute;left:0;right:0;top:calc(var(--shh)*.05);height:calc(var(--shh)*.5);background:radial-gradient(ellipse at 50% 0,#ffe9b833,#0000 65%);pointer-events:none}
+#vs .vb{position:absolute;bottom:0;width:var(--sw);height:var(--sph);transform-style:preserve-3d;transition:transform .3s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+#vs .vb.sl{width:calc(var(--sw)*.8)}
+#vs .vb>div{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:cover;background-position:center}
+#vs .sp{inset:0;border-radius:2px;overflow:hidden;background-color:#222;background-size:auto 100%;display:flex;flex-direction:column;align-items:center;box-shadow:inset 0 0 0 1px #0007}
+#vs .sp:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000a,#0000 18%,#fff2 46%,#0000 60%,#000b),linear-gradient(#0006,#0003 30%,#0003 70%,#000b)}
+#vs .vb.sl .sp:before{background:linear-gradient(90deg,#0007,#0000 30%,#0000 70%,#0007),linear-gradient(#0003,#0000 30%,#0000 70%,#0007)}
+#vs .sp .bnd{position:relative;width:100%;height:9%;background:var(--c);display:flex;align-items:center;justify-content:center;font:900 calc(var(--sw)*.26)/1 Rubik,sans-serif;color:#000c;letter-spacing:-.02em}
+#vs .sp .gd{position:relative;display:block;width:calc(var(--sw)*.42);height:calc(var(--sw)*.42);border-radius:50%;background:var(--c);margin:4% 0 0;box-shadow:0 1px 2px #000a,inset 0 0 0 1px #fff6}
+#vs .sp .tt{position:relative;flex:1;writing-mode:vertical-rl;transform:rotate(180deg);font:800 calc(var(--sw)*.42)/1.05 'Roboto Condensed','Arial Narrow',Rubik,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff;text-shadow:0 1px 2px #000,0 0 6px #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6% 0;max-height:72%}
+#vs .sp .yy{position:relative;font:700 calc(var(--sw)*.27)/1 Rubik,sans-serif;color:#fffd;text-shadow:0 1px 2px #000;margin-bottom:3%}
+#vs .sp .stk{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:5%}
+#vs .stk i{display:block;font:900 calc(var(--sw)*.2)/1 Rubik,sans-serif;font-style:normal;padding:2px 1px;border-radius:2px;min-width:80%;text-align:center}
+#vs .stk .w{background:#1f9d55;color:#fff}#vs .stk .p{background:#e3132b;color:#fff}#vs .stk .n{background:#ffd000;color:#000;transform:rotate(-8deg)}#vs .stk .f{color:#ffd000;font-size:calc(var(--sw)*.4);text-shadow:0 0 4px #000}
+#vs .stk .bar{width:70%;height:3px;background:#0008;border-radius:2px;overflow:hidden}#vs .stk .bar b{display:block;height:100%;background:#e3132b}
+#vs .sdL,#vs .sdR{top:0;bottom:0;width:var(--cw);background-color:#333}#vs .sdL:after,#vs .sdR:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000a,#0005)}
+#vs .sdL{left:calc(var(--cw)*-1);transform-origin:right center;transform:rotateY(-90deg)}
+#vs .sdR{left:100%;transform-origin:left center;transform:rotateY(90deg)}
+#vs .tp{left:0;right:0;top:calc(var(--cw)*-1);height:var(--cw);transform-origin:bottom center;transform:rotateX(90deg);background:linear-gradient(#111,#2a2a2a)}
+#vs .vb.sl .tp{background:#3a3226}
+#vs .vb.on{transform:translateZ(calc(var(--cw)*.95)) translateY(-7%) rotateY(-30deg);z-index:5}
+#vs .vb.on .sp{box-shadow:0 0 0 2px #ffd000,0 0 18px #ffd00099}
+#vs .vb .sh{left:-10%;right:-10%;bottom:-3%;height:6%;background:radial-gradient(#000c,#0000 70%);transform:translateZ(-20px)}
+#vs.lite .sdL,#vs.lite .sdR,#vs.lite .tp,#vs.lite .vb .sh{display:none}#vs.lite .vb.on{transform:translateY(-6%) scale(1.12)}
+#vs .vsinfo{position:absolute;left:0;right:0;bottom:calc(var(--h)*.06);height:calc(var(--h)*.14);padding:0 4%;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(#0000,#000c 40%)}
+#vs .vsinfo h2{margin:0;font:800 calc(var(--h)*.05)/1.1 Rubik,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vs .vsinfo p{margin:.25em 0 0;font:500 calc(var(--h)*.026)/1.3 Rubik,sans-serif;color:#fffb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vs .vsinfo em{font-style:normal;color:#ffd000;font-weight:800}#vs .vsinfo .rd{color:#ff5a6e}#vs .vsinfo .gr{color:#5bd68b}
+#vs .vsft{position:absolute;left:0;right:0;bottom:0;height:calc(var(--h)*.06);display:flex;align-items:center;justify-content:center;gap:3%;font:600 calc(var(--h)*.022)/1 Rubik,sans-serif;color:#fff8;background:#000a;letter-spacing:.04em}
+#vs .vsft b{color:#ffd000}
+#vs .vscrt{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0003 3px 4px),radial-gradient(ellipse at center,#0000 55%,#000a);mix-blend-mode:multiply;z-index:30}
+#vs .vsmsg{position:absolute;left:10%;right:10%;top:34%;text-align:center;z-index:25}
+#vs .vsmsg h1{font:400 calc(var(--h)*.08)/1.1 Bungee,Impact,sans-serif;color:#ff3d7f;text-shadow:0 0 .3em #ff3d7f;margin:0 0 .3em}
+#vs .vsmsg p{font:500 calc(var(--h)*.032)/1.45 Rubik,sans-serif;color:#fffc;margin:0}#vs .vsmsg p b{color:#ffd000}
+#vs .reel{display:inline-block;width:calc(var(--h)*.07);height:calc(var(--h)*.07);border-radius:50%;border:calc(var(--h)*.012) dashed #ffd000;animation:vsspin 1.2s linear infinite;margin:0 .4em}
+@keyframes vsspin{to{transform:rotate(360deg)}}
+#vs .vsdet{position:absolute;inset:0;z-index:20;display:none;background:#08060c}#vs .vsdet.on{display:block;animation:vsin .35s ease-out}
+@keyframes vsin{from{opacity:0;transform:scale(1.04)}}
+#vs .vdbg{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:.32;filter:saturate(1.2)}
+#vs .vdbg:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08060cf0 0,#08060c99 45%,#08060cf2 70%)}
+#vs .vdl{position:absolute;left:5%;top:9%;bottom:9%;width:34%;perspective:calc(var(--h)*2.4);display:flex;align-items:center;justify-content:center}
+#vs .vdbox{position:relative;height:96%;aspect-ratio:105/190;transform-style:preserve-3d;transform:rotateY(18deg) rotateX(2deg);animation:vsflt 6s ease-in-out infinite}
+@keyframes vsflt{50%{transform:rotateY(11deg) rotateX(-1deg) translateY(-1.5%)}}
+#vs .vdbox>div{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#vs .vdf{inset:0;background-size:cover;background-position:center;border-radius:3px;box-shadow:0 calc(var(--h)*.04) calc(var(--h)*.08) #000c}
+#vs .vdf:after{content:'';position:absolute;inset:0;border-radius:3px;background:linear-gradient(115deg,#fff0 30%,#fff3 38%,#fff0 46%,#fff0 70%,#fff1 74%,#fff0 80%),linear-gradient(#fff1,#0000 8%);box-shadow:inset 0 0 0 calc(var(--h)*.006) #ffffff22}
+#vs .vdsp{top:0;bottom:0;left:calc(var(--h)*-.07);width:calc(var(--h)*.07);transform-origin:right center;transform:rotateY(-90deg);background:#111 center/auto 100%;filter:brightness(.6)}
+#vs .vdstk{position:absolute;right:-4%;top:6%;transform:rotate(12deg) translateZ(2px);background:#ffd000;color:#000;font:900 calc(var(--h)*.022)/1.1 Rubik,sans-serif;padding:.4em .6em;border-radius:4px;box-shadow:0 2px 6px #0008;text-align:center}
+#vs .vdstk small{display:block;font-size:.7em;font-weight:700}
+#vs .vdr{position:absolute;left:44%;right:5%;top:8%;bottom:8%;display:flex;flex-direction:column;background:linear-gradient(#1a1622f0,#100d16f0);border-radius:6px;box-shadow:0 0 0 1px #fff2,0 20px 60px #000c;overflow:hidden}
+#vs .vdtop{height:calc(var(--h)*.012);background:var(--c,#ffd000)}
+#vs .vdr .in{padding:4% 5%;flex:1;display:flex;flex-direction:column;min-height:0}
+#vs .vdr h1{margin:0;font:800 calc(var(--h)*.058)/1.05 Rubik,sans-serif;text-transform:uppercase}
+#vs .vdr .mt{margin:.5em 0;font:600 calc(var(--h)*.026)/1.4 Rubik,sans-serif;color:#fffb}#vs .vdr .mt span{display:inline-block;margin-right:.9em}
+#vs .vdr .sum{font:400 calc(var(--h)*.027)/1.45 Rubik,sans-serif;color:#fffd;overflow:hidden;flex:1;min-height:0;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical}
+#vs .vdr .spec{display:flex;gap:1.2em;margin:.6em 0;font:800 calc(var(--h)*.019)/1 Rubik,sans-serif;letter-spacing:.12em;color:#fff8}
+#vs .vdr .spec span{border:1px solid #fff5;padding:.35em .5em;border-radius:3px}
+#vs .vsdb{display:flex;flex-wrap:wrap;gap:2%;margin-top:.6em}
+#vs .vsdb button{flex:1 1 auto;padding:0 1em;font-size:calc(var(--h)*.028)}
+#vs .vsdb button.on{background:#ffd000;color:#000;box-shadow:0 0 18px #ffd00088}
+#vs .vspop{position:absolute;z-index:40;right:4%;top:12%;max-height:82%;overflow:auto;width:min(46%,calc(var(--h)*.95));background:#15111dfa;border-radius:10px;box-shadow:0 0 0 2px #ffd000,0 20px 60px #000;padding:1.4% 0;display:none}
+#vs .vspop.on{display:block;animation:vsin .2s}
+#vs .vspop h3{margin:0 6% .4em;font:400 calc(var(--h)*.034)/1.2 Bungee,Impact,sans-serif;color:#ffd000}
+#vs .vspop div{padding:.42em 6%;font:600 calc(var(--h)*.028)/1.1 Rubik,sans-serif;display:flex;justify-content:space-between;cursor:pointer}
+#vs .vspop div.on{background:#ffd000;color:#000}#vs .vspop div i{font-style:normal;opacity:.7}
+#vs .vscov{position:absolute;inset:0;z-index:45;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center}#vs .vscov.on{display:flex}
+#vs .vscov h3{font:400 calc(var(--h)*.04)/1.2 Bungee,Impact,sans-serif;color:#ffd000;margin:0 0 3%}
+#vs .vscov .cl{display:flex;gap:2%;justify-content:center;width:92%}
+#vs .vscov .cl div{height:calc(var(--h)*.5);aspect-ratio:2/3;background:#222 center/cover;border-radius:4px;opacity:.55;transition:all .2s;cursor:pointer;position:relative}
+#vs .vscov .cl div.on{opacity:1;transform:scale(1.08);box-shadow:0 0 0 3px #ffd000,0 0 30px #ffd00088}
+#vs .vscov .cl div i{position:absolute;left:0;right:0;bottom:-1.6em;text-align:center;font:700 calc(var(--h)*.022)/1 Rubik,sans-serif;font-style:normal;color:#fffa}
+#vs .vscov p{font:500 calc(var(--h)*.025)/1.4 Rubik,sans-serif;color:#fffa;margin-top:5%;text-align:center}
+#vs .vsvcr{position:absolute;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center}#vs .vsvcr.on{display:flex}
+#vs .vcr{position:relative;width:min(80%,calc(var(--h)*1.25));height:calc(var(--h)*.24);background:linear-gradient(#5a5a60,#2c2c31 50%,#1d1d21);border-radius:8px;box-shadow:inset 0 2px 0 #9a9aa2,0 20px 50px #000}
+#vs .vcr .slot{position:absolute;left:8%;top:22%;width:46%;height:32%;background:#050505;border-radius:3px;box-shadow:inset 0 3px 8px #000;overflow:hidden}
+#vs .vcr .flap{position:absolute;inset:0;background:linear-gradient(#3a3a40,#202024);transform-origin:top;transition:transform .25s}
+#vs .vcr.ld .flap{transform:rotateX(80deg)}
+#vs .vcr .led{position:absolute;right:6%;top:26%;width:30%;height:30%;background:#071208;border-radius:3px;display:flex;align-items:center;justify-content:center;font:400 calc(var(--h)*.05)/1 VT323,'Courier New',monospace;color:#3cff6a;text-shadow:0 0 6px #3cff6a;letter-spacing:.08em}
+#vs .vcr .brand{position:absolute;left:8%;bottom:14%;font:800 calc(var(--h)*.022)/1 Rubik,sans-serif;letter-spacing:.3em;color:#cfcfd6}
+#vs .tape{position:absolute;left:calc(8% + 3%);width:40%;height:calc(var(--h)*.22);bottom:calc(var(--h)*-.3);background:#151515;border-radius:4px;box-shadow:0 10px 30px #000;display:flex;align-items:center;justify-content:center}
+#vs .tape b{background:#f4efe2;color:#222;font:700 calc(var(--h)*.022)/1.2 'Courier New',monospace;padding:.3em .6em;max-width:86%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(-1deg)}
+#vs .vsvcr.on .tape{animation:vstape 1.05s cubic-bezier(.4,.1,.3,1) forwards}
+@keyframes vstape{0%{bottom:calc(var(--h)*-.3)}55%{bottom:calc(var(--h)*.37);opacity:1}100%{bottom:calc(var(--h)*.42);opacity:0}}
+@media (orientation:portrait){#vs .vshd{height:calc(var(--h)*.12);flex-wrap:wrap;align-content:center;row-gap:4px}#vs .vssign{order:3;flex:1 1 100%;font-size:calc(var(--h)*.042)}#vs .vssign small{display:none}#vs .vslogo{flex:1}
+ #vs .vdr .in{overflow:auto}#vs .vdr .sum{-webkit-line-clamp:4;flex:none}#vs .vsdb{position:sticky;bottom:0;background:linear-gradient(#100d1600,#100d16 35%);padding-top:.6em}#vs .vdl{height:36%}#vs .vdr{top:40%}#vs .vscov p{margin-top:9%}#vs .vdr h1{font-size:calc(var(--h)*.04)}#vs .vscov .cl div{height:calc(var(--h)*.26)}#vs .vsft{font-size:calc(var(--h)*.017)}#vs .vslogo{font-size:calc(var(--h)*.026)}#vs .vsbtns button{min-width:calc(var(--h)*.055);min-height:calc(var(--h)*.055);font-size:calc(var(--h)*.024)}
+ #vs .vswall{top:calc(var(--h)*.12);height:calc(var(--h)*.6)}#vs .vsmeta{display:none}
+ #vs .vdl{left:15%;right:15%;width:auto;top:3%;bottom:auto;height:42%}#vs .vdr{left:4%;right:4%;top:47%;bottom:3%}#vs .vdbox{height:100%}}`;
+function vsDom(){if(VS.el.root)return VS.el.root;const s=document.createElement('style');s.textContent=VSCSS;document.head.appendChild(s);
+ const r=document.createElement('div');r.id='vs';r.setAttribute('translate','no');
+ r.innerHTML='<div class="vsbg"></div><div class="vshd"><div class="vslogo">ANTTUBE<b>VIDEO</b></div><div class="vssign"></div><div class="vsmeta"></div><div class="vsbtns"><button data-v="up" aria-label="op">▲</button><button data-v="down" aria-label="ned">▼</button><button data-v="menu" aria-label="sorter">⇅</button><button data-v="back" aria-label="luk">✕</button></div></div>'+
+  '<div class="vswall"><div class="vsshs"></div></div><div class="vsinfo"></div><div class="vsft"></div><div class="vsmsg"></div><div class="vsdet"></div><div class="vspop"></div><div class="vscov"></div><div class="vsvcr"><div class="vcr"><div class="slot"><div class="flap"></div></div><div class="led">STOP</div><div class="brand">ANTTUBE · HQ VHS</div></div><div class="tape"><b></b></div></div><div class="vscrt"></div>';
+ document.body.appendChild(r);const q=c=>r.querySelector(c);VS.el={root:r,shs:q('.vsshs'),sign:q('.vssign'),meta:q('.vsmeta'),info:q('.vsinfo'),ft:q('.vsft'),msg:q('.vsmsg'),det:q('.vsdet'),pop:q('.vspop'),cov:q('.vscov'),vcr:q('.vsvcr'),crt:q('.vscrt')};
+ vsTouch(r);window.addEventListener('resize',()=>{if(vsOn())vsLayout(true)});return r}
+const vsOn=()=>!!(modal&&modal.t=='vstore');
+function vsLayout(force){const r=VS.el.root;const W=r.clientWidth||innerWidth,H=r.clientHeight||innerHeight;if(!force&&VS.lay&&VS.lay.W==W&&VS.lay.H==H)return;
+ const port=H>W;const wallH=H*(port?.6:.66);const shh=port?wallH/1.75:wallH/1.5;const sph=Math.min(shh*.84,W*(port?.7:.45));const sw=Math.max(20,sph/(port?4.6:5.1));const cw=sph*.5;
+ VS.lay={W,H,wallH,shh,sph,sw,cw,pitch:sw+Math.max(2,sw*.07),port};const S=r.style;S.setProperty('--h',H+'px');S.setProperty('--shh',shh+'px');S.setProperty('--sph',sph+'px');S.setProperty('--sw',sw+'px');S.setProperty('--cw',cw+'px');
+ r.classList.toggle('lite',!!st.vsLite);VS.el.crt.style.display=(st.crtLv===0)?'none':'';vsRender(true)}
+/* --- raf-gengivelse (kun synlige kassetter tegnes) --- */
+function vsBoxHTML(i,k,on){const c=vsCat(k)[2];const h=vsH(i.rk);const sl=h%10<3;const im=vsImg(vsCover(i),160,240);const bg=im?"background-image:url('"+im.replace(/'/g,'%27')+"')":'';
+ const nowS=Date.now()/1000;const pct=i.vo&&i.d?Math.min(99,Math.round(i.vo/i.d*100)):0;
+ const stk=(vsFav(i)?'<i class="f">★</i>':'')+(i.vc?'<i class="w">'+L75('SET','SEEN','VISTA')+'</i>':pct?'<i class="p">'+pct+'%</i><span class="bar"><b style="width:'+pct+'%"></b></span>':'')+(!i.vc&&!pct&&i.add&&nowS-i.add<21*86400?'<i class="n">'+L75('NY','NEW','NUEVA')+'</i>':'');
+ return '<div class="sp" style="--c:'+c+';'+bg+';background-size:auto 340%;background-position:'+(25+h%50)+'% 9%"><span class="bnd" style="background:'+VSPAL[h%VSPAL.length][0]+';color:'+VSPAL[h%VSPAL.length][1]+'">'+(['AT','◢◤','VHS','HQ','▲V','HiFi'][h%6])+'</span><i class="gd"></i><span class="tt">'+esc(i.t)+'</span><span class="yy">'+(i.y||'')+'</span><span class="stk">'+stk+'</span></div>'+
+  '<div class="sdL" style="'+bg+'"></div><div class="sdR" style="'+bg+'"></div><div class="tp"></div><div class="sh"></div>'}
+function vsShelf(k,role){const L=vsList(k),cat=vsCat(k),sel=vsSelOf(k),P=VS.lay.pitch,W=VS.lay.W;const half=Math.ceil(W/P/2)+4;
+ let el=VS.el.shs.querySelector('.vssh[data-r="'+role+'"]');if(!el){el=document.createElement('div');el.className='vssh';el.dataset.r=role;el.innerHTML='<div class="vslab"></div><div class="vsrow"><div class="vstr"></div></div><div class="vsbd"></div>';VS.el.shs.appendChild(el)}
+ el.style.top=({p:0,c:1,n:2}[role]*VS.lay.shh)+'px';el.classList.toggle('dim',role!='c');el.style.setProperty('--lc',cat[2]);
+ el.querySelector('.vslab').textContent=cat[1]+' · '+L.length;
+ const tr=el.querySelector('.vstr');if(tr.dataset.cat!==cat[0]){tr.innerHTML='';tr.dataset.cat=cat[0];tr.classList.remove('an')}
+ const lo=Math.max(0,sel-half),hi=Math.min(L.length-1,sel+half);const keep={};
+ for(const b of Array.from(tr.children)){const ix=+b.dataset.i;if(ix<lo||ix>hi||b.dataset.rk!==(L[ix]&&L[ix].rk)||b.dataset.v!==VS.ver)b.remove();else keep[ix]=b}
+ for(let ix=lo;ix<=hi;ix++){let b=keep[ix];const it=L[ix];if(!b){b=document.createElement('div');b.className='vb'+(vsH(it.rk)%10<3?' sl':'');b.dataset.i=ix;b.dataset.rk=it.rk;b.dataset.v=VS.ver;b.style.left=(ix*P)+'px';b.innerHTML=vsBoxHTML(it,k);tr.appendChild(b)}
+  b.classList.toggle('on',role=='c'&&ix===sel&&VS.view=='shelf')}
+ const n=L.length,m=W*.04;let tx=W/2-(sel+.5)*P;if(n*P<W-2*m)tx=(W-n*P)/2;else tx=Math.max(W-m-n*P,Math.min(m,tx));tr.style.transform='translateX('+tx+'px)';if(!L.length&&role=='c')tr.innerHTML='<div style="position:absolute;left:'+(W*.35)+'px;bottom:30%;font:600 '+(VS.lay.H*.03)+'px Rubik;color:#fff8">'+L75('Ingen film på denne hylde','No films on this shelf','No hay películas aquí')+'</div>'}
+function vsRender(full){if(!VS.items||!VS.lay)return;if(full){VS.ver=String(Date.now());VS.el.shs.innerHTML=''}
+ VS.el.shs.classList.remove('an');VS.el.shs.style.transform='translateY('+(-VS.lay.shh*.5+(VS.lay.wallH-VS.lay.shh*2)/2)+'px)';
+ vsShelf(VS.ci-1,'p');vsShelf(VS.ci,'c');vsShelf(VS.ci+1,'n');vsHead();vsInfo()}
+function vsHead(){const c=vsCat(VS.ci);VS.el.sign.style.setProperty('--sc',c[2]);VS.el.sign.innerHTML=esc(c[1])+'<small>'+L75('REOL','AISLE','PASILLO')+' '+(VS.ci+1)+' / '+VS.cats.length+'</small>';
+ const so=VSSORT().find(x=>x[0]==st.vsSort);const L=vsList(VS.ci);VS.el.meta.innerHTML=L75('Sortering','Sort','Orden')+': <b>'+esc(so?so[1]:'A–Z')+'</b><br>'+(L.length?vsSelOf(VS.ci)+1:0)+' / '+L.length+' · '+(VS.items||[]).length+' '+L75('film','films','películas');
+ VS.touch=VS.touch||matchMedia('(pointer:coarse)').matches;VS.el.ft.innerHTML=VS.view=='det'&&!VS.touch?'<span><b>◄ ►</b> '+L75('bladr','browse','pasar')+'</span><span><b>▲ ▼</b> '+L75('vælg','choose','elegir')+'</span><span><b>OK</b> '+L75('afspil','play','reproducir')+'</span><span><b>←</b> '+L75('tilbage til hylden','back to shelf','volver')+'</span>'
+  :VS.touch?'<span><b>↔</b> '+L75('swipe langs hylden','swipe the shelf','desliza')+'</span><span><b>▲ ▼</b> '+L75('reol','aisle','pasillo')+'</span><span><b>☝</b> '+L75('tryk på en kassette','tap a tape','toca una cinta')+'</span>'
+  :'<span><b>◄ ►</b> '+L75('gå langs hylden','walk the shelf','recorrer')+'</span><span><b>▲ ▼</b> '+L75('skift reol','change aisle','cambiar pasillo')+'</span><span><b>OK</b> '+L75('tag kassetten ud','take out','sacar')+'</span><span><b>MENU</b> '+L75('sortér','sort','ordenar')+'</span><span><b>←</b> '+L75('forlad butikken','leave store','salir')+'</span>'}
+const vsDur=ms=>{const m=Math.round((ms||0)/60000);return m?(m>=60?Math.floor(m/60)+L75(' t ',' h ',' h ')+(m%60)+' min':m+' min'):''};
+function vsStatus(i){const pct=i.vo&&i.d?Math.round(i.vo/i.d*100):0;return i.vc?'<span class="gr">✓ '+L75('Set','Watched','Vista')+(i.vc>1?' ×'+i.vc:'')+'</span>':pct?'<span class="rd">◐ '+L75('Set ','Watched ','Vista ')+pct+'% · '+L75('fortsæt','resume','continuar')+'</span>':'<span>'+L75('Ikke set','Not watched','Sin ver')+'</span>'}
+function vsInfo(){const i=vsCur();if(!i){VS.el.info.innerHTML='';return}VS.el.info.innerHTML='<h2>'+(vsFav(i)?'<em>★</em> ':'')+esc(i.t)+'</h2><p><em>'+(i.y||'')+'</em> · '+esc(i.g.slice(0,3).join(' / ')||'—')+' · '+vsDur(i.d)+(i.ra?' · ★ '+(+i.ra).toFixed(1):'')+(i.cr?' · '+esc(i.cr):'')+' · '+vsStatus(i)+'</p>'}
+function vsMsg(){const m=VS.el.msg;if(!m)return;if(VS.busy&&!(VS.items&&VS.items.length)){m.innerHTML='<h1><span class="reel"></span>'+L75('PAKKER UD','UNPACKING','DESEMPACANDO')+'<span class="reel"></span></h1><p>'+L75('Henter din filmsamling fra Plex …','Fetching your film collection from Plex …','Cargando tu colección de Plex …')+'</p>';return}
+ if(VS.err=='nolink'){m.innerHTML='<h1>'+L75('BUTIKKEN ER LUKKET','STORE IS CLOSED','TIENDA CERRADA')+'</h1><p>'+L75('Forbind din Plex-server for at åbne videobutikken.<br>Tryk <b>OK</b> for at forbinde.','Link your Plex server to open the video store.<br>Press <b>OK</b> to link.','Conecta tu servidor Plex para abrir la tienda.<br>Pulsa <b>OK</b>.')+'</p>';return}
+ if(VS.err=='offline'&&!(VS.items&&VS.items.length)){m.innerHTML='<h1>PLEX OFFLINE</h1><p>'+L75('Kan ikke nå din Plex-server. Er computeren tændt?<br>Tryk <b>OK</b> for at prøve igen.','Cannot reach your Plex server. Is it on?<br>Press <b>OK</b> to retry.','No se puede conectar con Plex.<br>Pulsa <b>OK</b> para reintentar.')+'</p>';return}
+ if(VS.items&&!VS.items.length){m.innerHTML='<h1>'+L75('TOMME HYLDER','EMPTY SHELVES','ESTANTES VACÍAS')+'</h1><p>'+L75('Der er ingen film i dine Plex-filmbiblioteker endnu.','There are no films in your Plex movie libraries yet.','Aún no hay películas en Plex.')+'</p>';return}
+ m.innerHTML=VS.err=='offline'?'<p style="position:absolute;left:0;right:0;top:-170%;color:#ff8a8a">⚠ PLEX OFFLINE · '+L75('viser gemt katalog','showing saved catalogue','catálogo guardado')+'</p>':''}
+/* --- åbn / luk --- */
+async function vsOpen(keepPos){vsDom();closeMenu();try{if(modal&&modal.t!='vstore')closeModal()}catch(e){}modal={t:'vstore'};VS.el.root.classList.add('on');VS.view='shelf';VS.el.det.classList.remove('on');VS.el.pop.classList.remove('on');VS.el.cov.classList.remove('on');VS.el.vcr.classList.remove('on');
+ vsSnd('open');if(VS.items){vsBuild();vsLayout(true)}else{VS.lay=null;vsLayout(true)}vsMsg();
+ const stale=!VS.items||Date.now()-VS.t>10*60e3;if(stale&&!VS.busy){const before=JSON.stringify((VS.items||[]).map(x=>x.rk+':'+x.vc+':'+x.vo));const ok=await vsLoad();
+  if(vsOn()){if(ok&&JSON.stringify(VS.items.map(x=>x.rk+':'+x.vc+':'+x.vo))!==before){vsBuild();vsLayout(true)}vsMsg()}}}
+function vsClose(){if(!VS.el.root)return;VS.el.root.classList.remove('on');if(modal&&modal.t=='vstore')modal=null;vsSnd('close')}
+window.__vsOpen=()=>vsOpen();
+/* --- navigation --- */
+function vsMove(d){const L=vsList(VS.ci);if(!L.length)return;const id=vsCat(VS.ci)[0];const n=Math.max(0,Math.min(L.length-1,vsSelOf(VS.ci)+d));if(n===vsSelOf(VS.ci))return;VS.sel[id]=n;
+ const tr=VS.el.shs.querySelector('.vssh[data-r="c"] .vstr');if(tr)tr.classList.add('an');vsShelf(VS.ci,'c');vsHead();vsInfo();vsSnd('tick')}
+function vsAisle(d){if(VS.cats.length<2||VS.anim)return;VS.anim=true;vsSnd('shelf');const sh=VS.el.shs;sh.querySelectorAll('.vb.on').forEach(b=>b.classList.remove('on'));
+ const base=-VS.lay.shh*.5+(VS.lay.wallH-VS.lay.shh*2)/2;sh.classList.add('an');sh.style.transform='translateY('+(base-d*VS.lay.shh)+'px)';
+ setTimeout(()=>{VS.ci=(VS.ci+d+VS.cats.length)%VS.cats.length;VS.el.shs.innerHTML='';VS.ver=String(Date.now());vsRender(false);VS.anim=false},390)}
+function vsKey(a){if(VS.el.vcr.classList.contains('on'))return;
+ if(VS.cov)return vsCovKey(a);if(VS.pop)return vsPopKey(a);
+ if(a=='power'){vsClose();return ACT.power()}if(a=='mute'||a=='volUp'||a=='volDown'){return ACT[a]&&ACT[a]()}
+ if(!VS.items||!VS.items.length||!VS.lay){if(a=='ok'){if(VS.err=='nolink'){vsClose();try{pxLink()}catch(e){}}else{VS.t=0;vsOpen()}}if(a=='back')vsClose();return}
+ if(VS.view=='det')return vsDetKey(a);
+ if(a=='left')vsMove(-1);else if(a=='right')vsMove(1);else if(a=='chUp')vsMove(10);else if(a=='chDown')vsMove(-10);else if(a=='up')vsAisle(-1);else if(a=='down')vsAisle(1);
+ else if(a=='ok'||a=='info')vsDetOpen();else if(a=='menu'||a=='guide')vsSortOpen();else if(a=='back')vsClose();
+ else if(/^d\d$/.test(a)){const L=vsList(VS.ci);const ch=a[1];const ix=L.findIndex(x=>vsKey0(x.t).startsWith(String(ch)));if(ix>=0)vsMove(ix-vsSelOf(VS.ci))}}
+const vsKey0=t=>vsSk(t).replace(/^[^a-z0-9æøå]+/i,'');
+/* --- detaljer: kassetten taget ud --- */
+function vsDetOpen(){const i=vsCur();if(!i)return;VS.view='det';VS.bi=0;vsSnd('open');vsDet();VS.el.det.classList.add('on');vsHead();
+ VS.el.shs.querySelectorAll('.vb.on').forEach(b=>b.classList.remove('on'))}
+function vsBtns(i){const B=[['play',i.vo&&!i.vc?'▶ '+L75('FORTSÆT','RESUME','CONTINUAR'):'▶ '+L75('AFSPIL','PLAY','REPRODUCIR')]];if(i.vo&&!i.vc)B.push(['start','⏮ '+L75('FRA START','FROM START','DESDE EL INICIO')]);
+ B.push(['fav',vsFav(i)?'★ '+L75('FAVORIT','FAVOURITE','FAVORITA'):'☆ '+L75('FAVORIT','FAVOURITE','FAVORITA')],['cov','🖼 '+L75('KAPAKER','COVERS','PORTADAS')],['back','⏏ '+L75('TILBAGE','BACK','VOLVER')]);return B}
+function vsDet(){const i=vsCur();if(!i)return;const c=vsCat(VS.ci)[2];const B=vsBtns(i);VS.bi=Math.min(VS.bi,B.length-1);const cov=vsImg(vsCover(i),600,900),art=vsImg(i.art||vsCover(i),480,270);
+ VS.el.det.innerHTML='<div class="vdbg" style="background-image:url(\''+art+'\')"></div><div class="vdl"><div class="vdbox"><div class="vdsp" style="background-image:url(\''+vsImg(vsCover(i),160,240)+'\')"></div><div class="vdf" style="background-image:url(\''+cov+'\')"></div>'+
+  '<div class="vdstk">ANTTUBE VIDEO<small>'+L75('LEJ · 2 DAGE','RENT · 2 DAYS','ALQUILER · 2 DÍAS')+'</small></div></div></div>'+
+  '<div class="vdr" style="--c:'+c+'"><div class="vdtop"></div><div class="in"><h1>'+esc(i.t)+'</h1><div class="mt"><span>'+(i.y||'')+'</span><span>'+vsDur(i.d)+'</span>'+(i.cr?'<span>'+esc(i.cr)+'</span>':'')+(i.ra?'<span>★ '+(+i.ra).toFixed(1)+'</span>':'')+'<span>'+vsStatus(i)+'</span></div>'+
+  '<div class="mt">'+esc(i.g.join(' · ')||'')+'</div><div class="sum">'+esc(i.sum||L75('Ingen beskrivelse.','No description.','Sin descripción.'))+'</div>'+
+  '<div class="spec"><span>VHS</span><span>PAL</span><span>HI-FI STEREO</span>'+(i.stu?'<span>'+esc(i.stu.toUpperCase().slice(0,22))+'</span>':'')+'</div>'+
+  '<div class="vsdb">'+B.map((b,k)=>'<button data-b="'+b[0]+'" class="'+(k==VS.bi?'on':'')+'">'+b[1]+'</button>').join('')+'</div></div></div>'}
+function vsDetKey(a){const i=vsCur();const B=vsBtns(i);
+ if(a=='left'||a=='right'){const before=vsSelOf(VS.ci);vsMove(a=='left'?-1:1);if(vsSelOf(VS.ci)!==before){VS.bi=0;vsDet()}return}
+ if(a=='up'){VS.bi=(VS.bi+B.length-1)%B.length;vsDet();vsSnd('tick');return}if(a=='down'){VS.bi=(VS.bi+1)%B.length;vsDet();vsSnd('tick');return}
+ if(a=='ok')return vsDo(B[VS.bi][0]);if(a=='back'){vsDetClose();return}if(a=='menu')vsSortOpen()}
+function vsDetClose(){VS.view='shelf';VS.el.det.classList.remove('on');vsSnd('close');vsShelf(VS.ci,'c');vsHead()}
+function vsDo(b){const i=vsCur();if(!i)return;if(b=='play')return vsPlay(i,false);if(b=='start')return vsPlay(i,true);if(b=='back')return vsDetClose();
+ if(b=='fav'){const k=st.vsFav.indexOf(i.rk);if(k>=0)st.vsFav.splice(k,1);else st.vsFav.push(i.rk);save();vsSnd('fav');vsDet();vsInfo();const b2=VS.el.shs.querySelector('.vssh[data-r="c"] .vb[data-rk="'+i.rk+'"]');if(b2)b2.innerHTML=vsBoxHTML(i,VS.ci);return}
+ if(b=='cov')return vsCovOpen(i)}
+/* --- sortering & indstillinger --- */
+function vsPopRows(){const R=VSSORT().map(x=>({l:x[1],r:st.vsSort==x[0]?'●':'',a:()=>{st.vsSort=x[0];save();VS.sel={};vsBuild();vsPopClose();VS.el.shs.innerHTML='';vsRender(true);vsSnd('shelf')}}));
+ R.push({l:'🔊 '+L75('Butikslyde','Store sounds','Sonidos'),r:st.vsSnd===false?L75('FRA','OFF','NO'):L75('TIL','ON','SÍ'),a:()=>{st.vsSnd=st.vsSnd===false;save();vsPopDraw()}},
+  {l:'📼 '+L75('Kassette i båndoptageren','Tape-insert animation','Animación de cinta'),r:st.vsAnim===false?L75('FRA','OFF','NO'):L75('TIL','ON','SÍ'),a:()=>{st.vsAnim=st.vsAnim===false;save();vsPopDraw()}},
+  {l:'⚡ '+L75('Enkel visning (hurtigere)','Simple view (faster)','Vista simple'),r:st.vsLite?L75('TIL','ON','SÍ'):L75('FRA','OFF','NO'),a:()=>{st.vsLite=!st.vsLite;save();vsLayout(true);vsPopDraw()}},
+  {l:'⟳ '+L75('Hent nye film fra Plex nu','Fetch new films from Plex now','Actualizar desde Plex'),r:'',a:()=>{vsPopClose();VS.t=0;vsOpen()}});return R}
+function vsSortOpen(){VS.pop={s:Math.max(0,VSSORT().findIndex(x=>x[0]==st.vsSort))};vsPopDraw();VS.el.pop.classList.add('on');vsSnd('tick')}
+function vsPopDraw(){const R=vsPopRows();VS.el.pop.innerHTML='<h3>'+L75('SORTÉR HYLDERNE','SORT THE SHELVES','ORDENAR')+'</h3>'+R.map((r,k)=>'<div data-k="'+k+'" class="'+(k==VS.pop.s?'on':'')+'"><span>'+esc(r.l)+'</span><i>'+esc(r.r)+'</i></div>').join('');const on=VS.el.pop.querySelector('div.on');if(on)on.scrollIntoView({block:'nearest'})}
+function vsPopClose(){VS.pop=null;VS.el.pop.classList.remove('on')}
+function vsPopKey(a){const R=vsPopRows();if(a=='up')VS.pop.s=(VS.pop.s+R.length-1)%R.length;else if(a=='down')VS.pop.s=(VS.pop.s+1)%R.length;else if(a=='ok'||a=='right')return R[VS.pop.s].a();else if(a=='back'||a=='menu'||a=='left'){vsPopClose();return}vsPopDraw()}
+/* --- kapakvælger: Plex' egne alternative plakater + standard --- */
+async function vsCovOpen(i){VS.cov={i,list:[{k:i.th,n:'Plex'}],s:0};vsCovDraw();VS.el.cov.classList.add('on');
+ try{const M=(await pxq('/library/metadata/'+i.rk+'/posters')).MediaContainer.Metadata||[];const seen=new Set([i.th]);for(const p of M){const k=p.key||p.thumb;if(k&&!seen.has(k)){seen.add(k);VS.cov.list.push({k,n:p.provider||'Plex'})}}
+  const cur=st.vsCov[i.rk];VS.cov.s=Math.max(0,VS.cov.list.findIndex(x=>x.k==cur));vsCovDraw()}catch(e){}}
+function vsCovDraw(){const C=VS.cov;if(!C)return;const lo=Math.max(0,Math.min(C.s-2,C.list.length-5));const V=C.list.slice(lo,lo+5);
+ VS.el.cov.innerHTML='<h3>'+L75('VÆLG KAPAK','CHOOSE COVER','ELEGIR PORTADA')+' · '+(C.s+1)+'/'+C.list.length+'</h3><div class="cl">'+V.map((x,k)=>'<div data-k="'+(lo+k)+'" class="'+(lo+k==C.s?'on':'')+'" style="background-image:url(\''+vsImg(x.k,300,450)+'\')"><i>'+esc(x.n)+'</i></div>').join('')+'</div>'+
+  '<p>'+L75('◄ ► bladr · OK vælg · ← fortryd<br>Tip: læg din egen VHS-scanning som <b>poster.jpg</b> i filmens mappe, eller upload den i Plex (Rediger → Plakat).','◄ ► browse · OK choose · ← cancel<br>Tip: put your own VHS scan as <b>poster.jpg</b> in the film folder, or upload it in Plex (Edit → Poster).','◄ ► pasar · OK elegir · ← cancelar<br>Consejo: pon tu escaneo VHS como <b>poster.jpg</b> en la carpeta de la película.')+'</p>'}
+function vsCovKey(a){const C=VS.cov;if(a=='left'){C.s=Math.max(0,C.s-1);vsCovDraw();vsSnd('tick')}else if(a=='right'){C.s=Math.min(C.list.length-1,C.s+1);vsCovDraw();vsSnd('tick')}
+ else if(a=='ok'){const x=C.list[C.s];if(x.k===C.i.th)delete st.vsCov[C.i.rk];else st.vsCov[C.i.rk]=x.k;save();VS.cov=null;VS.el.cov.classList.remove('on');vsSnd('fav');VS.el.shs.innerHTML='';VS.ver=String(Date.now());vsRender(false);vsDet()}
+ else if(a=='back'){VS.cov=null;VS.el.cov.classList.remove('on')}}
+/* --- afspilning via Plex + synkronisering af set/halvset --- */
+const VSCH={name:'VHS Video Store',short:'VHS',color:'#e3132b',seed:76,tmp:1,vstore:1,build(){return[{k:'c',d:4,big:'VHS'}]}};prepCh(VSCH);CHANNELS.push(VSCH);
+function vsPlay(i,fromStart){const off=!fromStart&&i.vo>60000&&i.d&&i.vo<i.d*.95?Math.max(0,i.vo/1000-5):0;const it={k:'v',px:1,vs:1,rk:i.rk,pk:i.pk,d:Math.round((i.d||0)/1000)||7200,t:i.t,y:i.y,direct:i.dir,s:0};
+ const go=()=>{VSCH.items=[it,{k:'mix',d:1,s:it.d}];VSCH.len=it.d+1;const c0=CHANNELS[st.ch];if(c0&&!c0.tmp)VS.back=c0;vsClose();
+  const start=()=>{VS.start=Date.now();const k=CHANNELS.indexOf(VSCH);if(st.ch!==k)setCh(k);setTimeout(()=>{try{play(0,off,true);showOsdMsg('▶ '+String(i.t).toUpperCase().slice(0,40)+(off?' · '+L75('FORTSÆTTER','RESUMING','CONTINUANDO'):''))}catch(e){}},60)};
+  if(!st.on){ACT.power();setTimeout(start,1500)}else start()};
+ if(st.vsAnim===false)return go();const v=VS.el.vcr;v.querySelector('.tape b').textContent=i.t;const vc=v.querySelector('.vcr'),led=v.querySelector('.led');vc.classList.remove('ld');led.textContent='LOAD';v.classList.add('on');vsSnd('insert');
+ setTimeout(()=>vc.classList.add('ld'),350);setTimeout(()=>{led.textContent='PLAY ▶'},950);setTimeout(()=>{v.classList.remove('on');go()},1500)}
+const VSP={rk:null,pos:0,dur:0,last:0,scrob:false};
+function vsReq(p){if(!PX.base||!PX.cfg)return;fetch(PX.base+p+'&X-Plex-Token='+vsTok(),{headers:pxHead()}).catch(()=>{})}
+function vsItem(rk){return(VS.items||[]).find(x=>x.rk==rk)}
+function vsTL(rk,state,pos,dur){vsReq('/:/timeline?ratingKey='+rk+'&key=%2Flibrary%2Fmetadata%2F'+rk+'&state='+state+'&time='+Math.round(pos)+'&duration='+Math.round(dur)+'&playbackTime='+Math.round(pos));
+ const i=vsItem(rk);if(i&&pos>60000&&!(i.vc&&VSP.scrob)){i.vo=pos;i.lv=Math.floor(Date.now()/1000);vsSave()}}
+function vsScrob(rk){vsReq('/:/scrobble?key='+rk+'&identifier=com.plexapp.plugins.library');const i=vsItem(rk);if(i){i.vc=(i.vc||0)+1;i.vo=0;i.lv=Math.floor(Date.now()/1000);vsSave()}}
+setInterval(()=>{try{const ch=CHANNELS[st.ch];const it=cur&&cur.it;const on=st.on&&ch===VSCH&&it&&it.vs;
+ if(on){if(VSP.rk!==it.rk){VSP.rk=it.rk;VSP.scrob=false;VSP.last=0}VSP.pos=Math.max(0,(cur.off+(now()-cur.t0))*1000);VSP.dur=(it.d||0)*1000;
+  if(Date.now()-VSP.last>10000){VSP.last=Date.now();vsTL(it.rk,vid&&vid.paused?'paused':'playing',VSP.pos,VSP.dur)}
+  if(!VSP.scrob&&VSP.dur&&VSP.pos/VSP.dur>.9){VSP.scrob=true;vsScrob(it.rk)}}
+ else if(VSP.rk){const i=vsItem(VSP.rk);if(VSP.scrob&&i){i.vo=0}vsTL(VSP.rk,'stopped',VSP.scrob?0:VSP.pos,VSP.dur);if(VSP.scrob&&i){i.vo=0;vsSave()}VSP.rk=null}}catch(e){}},2000);
+{const _te=tmpEnd;tmpEnd=function(){if(CHANNELS[st.ch]===VSCH){if(Date.now()-(VS.start||0)<4000)return;const b=VS.back;const k=b?CHANNELS.indexOf(b):-1;setCh(k>=0?k:0);setTimeout(()=>vsOpen(),700);return}return _te.apply(this,arguments)}}
+function vsEject(){showOsdMsg('⏏ EJECT');const b=VS.back;const k=b?CHANNELS.indexOf(b):-1;setCh(k>=0?k:0);setTimeout(()=>vsOpen(),500)}
+/* --- taster, tilbage, menu, touch --- */
+{const _mk=modalKey;modalKey=function(a){if(modal&&modal.t=='vstore'){try{vsKey(a)}catch(e){try{logErr('vstore: '+e.message)}catch(_){}}return true}return _mk.apply(this,arguments)}}
+{const _kb=window.KE_back;window.KE_back=function(){try{if(modal&&modal.t=='vstore'){vsKey('back');return 'ok'}if(!modal&&!menuOpen()&&st.on&&CHANNELS[st.ch]===VSCH){vsEject();return 'ok'}}catch(e){}return _kb.apply(this,arguments)}}
+document.addEventListener('keydown',e=>{if((e.key=='s'||e.key=='S')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!modal&&!menuOpen()&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))){e.preventDefault();vsOpen()}});
+{const _ml=menuList;menuList=function(){const L=_ml.apply(this,arguments);try{if(mMode=='main'&&Array.isArray(L)&&!L.some(x=>x&&x.vs76))L.splice(Math.min(1,L.length),0,{vs76:1,l:'📼 VHS Video Store',r:PX.cfg?'PLEX':'',a:()=>{closeMenu();vsOpen()}})}catch(e){}return L}}
+function vsTouch(r){let x0=0,y0=0,t0=0,drag=false,tr=null,base=0;
+ r.addEventListener('touchend',e=>e.stopPropagation(),{passive:true});
+ r.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v){e.stopPropagation();const v=b.dataset.v;vsKey(v=='menu'?'menu':v);return}
+  if(b&&b.dataset.b){e.stopPropagation();VS.bi=Math.max(0,vsBtns(vsCur()).findIndex(x=>x[0]==b.dataset.b));vsDo(b.dataset.b);return}
+  const pd=e.target.closest('.vspop div[data-k]');if(pd){VS.pop.s=+pd.dataset.k;vsPopRows()[VS.pop.s].a();return}
+  const cd=e.target.closest('.vscov .cl div');if(cd){const k=+cd.dataset.k;if(k===VS.cov.s)vsCovKey('ok');else{VS.cov.s=k;vsCovDraw()}return}
+  if(VS.el.msg.innerHTML&&e.target.closest('.vsmsg')){vsKey('ok');return}
+  if(drag)return;const vb=e.target.closest('.vb');if(vb){const sh=vb.closest('.vssh');if(sh.dataset.r!=='c'){vsAisle(sh.dataset.r=='p'?-1:1);return}const ix=+vb.dataset.i;if(VS.view=='shelf'){if(ix!==vsSelOf(VS.ci))vsMove(ix-vsSelOf(VS.ci));setTimeout(vsDetOpen,180)}return}
+  const sh=e.target.closest('.vssh');if(sh&&sh.dataset.r!=='c'&&VS.view=='shelf')vsAisle(sh.dataset.r=='p'?-1:1)});
+ r.addEventListener('pointerdown',e=>{if(VS.view!='shelf'||VS.pop||VS.cov)return;const row=e.target.closest('.vssh[data-r="c"]');if(!row)return;tr=row.querySelector('.vstr');x0=e.clientX;y0=e.clientY;t0=Date.now();drag=false;const m=/translateX\((-?[\d.]+)px/.exec(tr.style.transform);base=m?+m[1]:0});
+ r.addEventListener('pointermove',e=>{if(!tr)return;const dx=e.clientX-x0;if(!drag&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(e.clientY-y0))drag=true;if(drag){tr.classList.remove('an');tr.style.transform='translateX('+(base+dx)+'px)'}});
+ const up=e=>{if(!tr)return;const t=tr;tr=null;if(!drag){return}const dx=e.clientX-x0,v=dx/Math.max(1,Date.now()-t0);const steps=Math.round(-(dx+v*180)/VS.lay.pitch);t.classList.add('an');vsMove(steps||0);if(!steps)vsShelf(VS.ci,'c');setTimeout(()=>{drag=false},50)};
+ r.addEventListener('pointerup',up);r.addEventListener('pointercancel',up);
+ r.addEventListener('wheel',e=>{if(VS.view!='shelf'||VS.pop||VS.cov)return;e.preventDefault();const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))vsMove(d>0?1:-1);else vsAisle(d>0?1:-1)},{passive:false})}
+try{I18.unshift(['📼 VHS Video Store','📼 VHS Video Store','📼 Videoclub VHS']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
+window.__vs=VS;
+}catch(e){try{logErr('v7.6: '+e.message)}catch(_){}}
 
 }
 </script>

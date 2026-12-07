@@ -24,6 +24,9 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v7.6
+- 📼 **VHS Video Store**: din egen Plex-filmsamling som en rigtig 80'er-videobutik. Kassetter på træhylder, reoler efter genre (Horror, Action, Comedy, Sci-Fi …), 8 sorteringer, set/halvset-mærker, favoritter og valg af kapak. OK afspiller via Plex og fortsætter hvor du slap; det du ser, markeres også som set i Plex. Åbn med Menu → 📼 VHS Video Store, tasten S, eller ⋯ → VHS Store på telefonen.
+
 ## Nyt i v7.5
 - 🧾 **Hændelseslog**: se præcis hvorfor kanalen skiftede eller TV'et slukkede (Indstillinger → Hændelseslog, eller Værktøjer → Ekstra).
 - 🔢 **Taltaster på telefonen** (⋯ → Taltaster): skriv kanalnumre direkte.
