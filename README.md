@@ -24,6 +24,12 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v7.4
+- 🌍 Velkomst med sprogvalg (dansk, English, español) for nye seere.
+- 🔗 Del kanalen du ser med link og QR · 🎁 del dine egne kanaler med en kode.
+- 📰 Ugeavisen · ⏯ fortsæt halvsete videoer · 🌙 Midnatskanalen (kun 00–01) · 🗳 Fællesskabets kanal: stem på kanalforslag på GitHub.
+- 📺 CRT-opstart, tracking på VHS-hylden og billeder når du zapper.
+
 ## Nyt i v7.3
 - ▶ **Mine playlister**: tilføj dine egne YouTube-playlister og -kanaler som kanaler (Værktøjer → Mine playlister). Virker også i mobil-appen og på web.
 - 🔗 Plex og de andre app-links åbner nu også fra mobil-appen og browseren.

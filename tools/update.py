@@ -272,6 +272,35 @@ def main():
     except Exception as e:
         LOG['auteur_fejl'] = str(e)[:200]
 
+    # --- Fællesskabets kanaler: kanalforslag fra GitHub Issues med mindst 3 👍 ---
+    try:
+        raw = get('https://api.github.com/repos/FenerHotspur/anttube/issues?state=open&per_page=100')
+        com = []
+        for it in (json.loads(raw) if raw else []):
+            if 'pull_request' in it or not str(it.get('title', '')).lower().startswith('kanalforslag'): continue
+            votes = int((it.get('reactions') or {}).get('+1', 0))
+            if votes < 3: continue
+            body = str(it.get('body') or '')
+            m = re.search(r'[?&]list=([A-Za-z0-9_-]{10,})', body)
+            lid = m.group(1) if m else None
+            if not lid:
+                m = re.search(r'/channel/(UC[A-Za-z0-9_-]{22})', body)
+                if m: lid = 'UU' + m.group(1)[2:]
+            if not lid:
+                m = re.search(r'youtube\.com/(@[A-Za-z0-9._-]{2,})', body)
+                if m:
+                    h = get('https://www.youtube.com/' + m.group(1))
+                    mm = re.search(r'"(?:channelId|externalId)":"(UC[A-Za-z0-9_-]{22})"', h or '')
+                    if mm: lid = 'UU' + mm.group(1)[2:]
+            if not lid: continue
+            name = re.sub(r'^kanalforslag:?\s*', '', str(it.get('title', '')), flags=re.I).strip()[:30] or 'Forslag'
+            com.append({'n': name, 'l': lid, 'v': votes})
+        com.sort(key=lambda x: -x['v'])
+        json.dump(com[:12], open('community.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        LOG['community'] = len(com)
+    except Exception as e:
+        LOG['community_fejl'] = str(e)[:200]
+
     try: bake['_lokal'] = lokal(cache.get('_lokal'))
     except Exception as e: LOG['lokal_fejl'] = str(e)[:200]; bake['_lokal'] = cache.get('_lokal') or {}
     if bake['_lokal']: cache['_lokal'] = bake['_lokal']
