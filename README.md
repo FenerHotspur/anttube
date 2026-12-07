@@ -24,6 +24,11 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v7.5
+- 🧾 **Hændelseslog**: se præcis hvorfor kanalen skiftede eller TV'et slukkede (Indstillinger → Hændelseslog, eller Værktøjer → Ekstra).
+- 🔢 **Taltaster på telefonen** (⋯ → Taltaster): skriv kanalnumre direkte.
+- 📱 Telefon: menuen springer ikke længere op, når du scroller i kanallisten.
+
 ## Nyt i v7.4.1
 - Erotik- og PIN-indstillinger er fjernet fra GitHub-versionen (de var rester uden indhold)
 - Plex på web og mobil: tydelig besked om, at Plex virker bedst i Android TV-appen
