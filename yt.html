@@ -10,7 +10,7 @@ function onYouTubeIframeAPIReady(){
  if(cc){pv.cc_load_policy=1;pv.cc_lang_pref=cc;pv.hl=cc}
  P=new YT.Player('p',{width:'100%',height:'100%',playerVars:pv,events:{
   onReady:function(){ready=true;send({ev:'ready'});if(pend){run(pend);pend=null}},
-  onStateChange:function(e){if(e.data==1)send({ev:'playing'});else if(e.data==0){if(PL){try{var L=P.getPlaylist()||[];if(P.getPlaylistIndex()<L.length-1)return}catch(x){}}send({ev:'ended'})};else if(e.data==3)send({ev:'buffering'})},
+  onStateChange:function(e){if(e.data==1)send({ev:'playing'});else if(e.data==0){if(PL){try{var L=P.getPlaylist()||[];if(P.getPlaylistIndex()<L.length-1)return}catch(x){}}send({ev:'ended'})}else if(e.data==3)send({ev:'buffering'})},
   onError:function(e){send({ev:'error',code:e.data})}}})}
 function run(m){
  if(m.cmd=='load'&&String(m.id).indexOf('list:')==0){PL=1;P.loadPlaylist({list:m.id.slice(5),listType:'playlist',index:0});setTimeout(function(){try{P.setShuffle(true);P.nextVideo()}catch(e){}},2500);P.setVolume(Math.round((m.vol==null?0.7:m.vol)*100));if(m.mute)P.mute();else P.unMute()}
