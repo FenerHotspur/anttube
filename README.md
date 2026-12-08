@@ -24,6 +24,9 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v8.5.2
+- 🛠 Rettelse: *Danske videosider* og *VHS Video Store* vises nu også i konsol-menuerne (fx ANT 2600 og Station 7), selv når menuen åbner i en undermenu.
+
 ## Nyt i v8.4
 - 🇩🇰 **Danske videosider** – et kurateret katalog med 38 verificerede danske videosider i 13 kategorier (nyheder, sport, dansk TV, film, dokumentar, musik, gaming, børn, læring, rejser, lokalt, live-TV, populære).
 - 🔍 Søg med fjernbetjeningen (skærmtastatur) eller tastaturet på web, filtrér gratis / betaling / live / TV-app, og gem dine favoritter.
