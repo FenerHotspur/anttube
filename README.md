@@ -24,6 +24,11 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v8.3
+- 📺 **YouTube og video i fuld skærm igen** – ingen sorte kanter i siderne; programinfo-boksen ligger fortsat højere, så den ikke dækker undertekster.
+- ▦ **Menu-stil lige ved kanalknapperne** (web): knappen *Stil* i bundbjælken, ▦ på mobilen og MENU-STIL ◀ ▶ på TV-kabinettets panel – menuen åbner straks i den nye stil.
+- ⚡ YouTube-kanallister fortolkes nu i baggrunden, så billedet ikke hakker, mens de opdateres.
+
 ## Nyt i v8.1
 - ⚡ **VHS Video Store åbner uden at fryse**: hylde-teksturerne laves nu i baggrunden, én ad gangen – butikken åbner op til 15× hurtigere på langsomme TV-bokse.
 - 🧹 **Ro på skærmen**: når kanal-surf-baren vises, skjules programinfo, biografbillet og VHS-tidskode et øjeblik, så intet overlapper.
