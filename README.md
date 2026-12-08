@@ -24,6 +24,13 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v8.1
+- ⚡ **VHS Video Store åbner uden at fryse**: hylde-teksturerne laves nu i baggrunden, én ad gangen – butikken åbner op til 15× hurtigere på langsomme TV-bokse.
+- 🧹 **Ro på skærmen**: når kanal-surf-baren vises, skjules programinfo, biografbillet og VHS-tidskode et øjeblik, så intet overlapper.
+- 📐 **Nyhedsbåndet** ligger nu inden for TV'ets sikre område, så intet bliver skåret af på TV med overscan.
+- 🇩🇰 **TV-guide og programinfo følger sproget**: NU, TV-GUIDE, Luk, DIREKTE og ugedage på dansk (engelsk/spansk når det er valgt).
+- 🔈 Tryk-lyden i videobutikken stables ikke længere, når du holder en piletast nede.
+
 ## Nyt i v7.7
 - 📼 **VHS Video Store i nyt design**: rigtige papkassetter og plastik-lejebokse med slid, papirstruktur og plastikglans, fiktive 80'er-udgivere, stregkoder, lejenumre og HI-FI/PAL-mærker. Træhylder med prisskinne, lysstofrør og slørede reoler i baggrunden.
 - 🔄 Tag en kassette ud og **vend den**: forside, ryg og bagside med handling, scenebilleder, medvirkende og teknisk boks.
