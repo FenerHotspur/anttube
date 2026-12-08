@@ -24,6 +24,13 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
 
+## Nyt i v8.4
+- 🇩🇰 **Danske videosider** – et kurateret katalog med 38 verificerede danske videosider i 13 kategorier (nyheder, sport, dansk TV, film, dokumentar, musik, gaming, børn, læring, rejser, lokalt, live-TV, populære).
+- 🔍 Søg med fjernbetjeningen (skærmtastatur) eller tastaturet på web, filtrér gratis / betaling / live / TV-app, og gem dine favoritter.
+- ℹ️ For hver side: video, live, pris, dansk sprog, TV-app, adgang uden for Danmark og login – "?" hvor det ikke kunne verificeres.
+- 🔗 Kun officielle links: siden åbnes i browseren – har TV'et ingen browser, vises en QR-kode til telefonen. Ingen logoer, ingen streams hentes.
+- Åbnes fra menuen (Tekst-TV side 335) eller fra *Bibliotek & apps*.
+
 ## Nyt i v8.3
 - 📺 **YouTube og video i fuld skærm igen** – ingen sorte kanter i siderne; programinfo-boksen ligger fortsat højere, så den ikke dækker undertekster.
 - ▦ **Menu-stil lige ved kanalknapperne** (web): knappen *Stil* i bundbjælken, ▦ på mobilen og MENU-STIL ◀ ▶ på TV-kabinettets panel – menuen åbner straks i den nye stil.
