@@ -4905,6 +4905,79 @@ window.hsTvOpen=hOpen;window.__hsS=HS;
 document.head.appendChild(cs);if(IS_WEB){const w=document.createElement('style');w.textContent='#hstv .hd{padding-right:22%}';document.head.appendChild(w)}}
 }catch(e){try{logErr('v8.6 hstv: '+e.message)}catch(_){}}
 
+
+
+/* === v81: menu-omlægning trin 1 – hvert menupunkt får en sektion (ingen synlig ændring) ===
+   1 = Se TV (live & broadcast) · 2 = Arkiv & video · 3 = System & indstillinger · 4 = Forbindelse & ekstra */
+{const HSSEC=[
+ [1,/^(▶|Se nu|What's on now|TV[ -]guide|Kanaloversigt|Kanaler\b|Program\/Kanaler|(?:Holte Station|Holte Station)$|Dansk YouTube|Tema & Norden|Tema&Norden|Gratis film|Live TV|Radio$|Hygge & Historie|IPTV|Nyheder & vejr|📺 (?:Holte Station|Holte Station) TV|↺ Senest|★ Min|📌 Min liste|📺 4-skærm|🔀 Kanal-surf|🍿 Fredagsbio|🔥 Hygge$|🚂 Nat-TV|👥 Se sammen|▣ Lille vindue|\s*(?:Holte Station|Holte Station) · Dansk YT)/],
+ [2,/^(📼|🗄|Arkiv|Retro Arkiv|Arkiv & Foto|🇩🇰 Danske videosider|⏳ Tidsmaskine|📅 Det skete|📺 Dansk TV-historie|🎂 Dit fødselsår|🎁 Julekalender|⏺ Optag|📌 Gem i Min liste|Bibliotek & apps|Link Plex|Plex)/],
+ [3,/^(Settings|Indstillinger|Værktøjer|Systemdata|Reservestrøm|🌙 Godnat|⏰ Påmindelser|📀 Pauseskærm|⏸ Pause med reklamer|🌦 Vejret kl|🔥 Hygge efter|💡 Ambilight|⌨️ Terminal|🕰️ Stationsur|📺 TV-kabinet|🎨 Tema|Turn TV off|Sluk TV|Menu-stil)/],
+ [4,/^(Kommunikation|Foreslå en kanal|🗳|🔗|📡|🛰|📓|GitHub|🎮|🕹|🔔|📰 Ugens TV-blad|✨ Dit|🏅|⭐|🛂|🧰|📻|🗺|Tekst-TV)/]];
+ const hsSec=l=>{l=String(l||'').trim();for(const [n,r] of HSSEC)if(r.test(l))return n;return 0};
+ window.hsSec=hsSec;window.__HSSEC=HSSEC;
+ /* rapport til test: hvilke punkter i hovedmenuen mangler en sektion */
+ window.hsSecReport=()=>{const sv=mMode,ms=st.menuStyle,R={};try{for(const s of ['classic','tm','kon']){st.menuStyle=s;mMode='main';let L=[];try{L=menuList()}catch(e){}R[s]={n:L.length,miss:L.filter(x=>!hsSec(x.l)).map(x=>x.l),by:[1,2,3,4].map(k=>L.filter(x=>hsSec(x.l)==k).length)}}}finally{st.menuStyle=ms;mMode=sv}return R};
+}
+
+/* === v82: menu-omlægning trin 2 – klassisk menu samles i 4 sektioner (gammel flad menu kan stadig åbnes) === */
+{const SN=['','Se TV','Arkiv','System','Forbindelse'];const SI=['','📺','📼','⚙️','📡'];
+ const HS={from:'',sel:0};window.__hsMenu=HS;
+
+ const flat=()=>{const sv=mMode;mMode='main';try{return _ml()}finally{mMode=sv}};
+ const on=()=>st.menuStyle==='classic'&&!tmOn()&&st.hsSec!==false;
+ const _ml=menuList;
+ menuList=function(){
+  if(!on())return _ml.apply(this,arguments);
+  if(mMode=='main'){const L=_ml.apply(this,arguments);if(!L||L.length<=14)return L;
+   const R=[1,2,3,4].map(k=>{const n=L.filter(x=>hsSec(x.l)==k).length;return{l:SI[k]+' ['+k+'] '+SN[k],r:n+' ▸',hsk:k,a:()=>{HS.from='hs'+k;HS.sel=mSel;mMode='hs'+k;mSel=0;renderMenu()}}}).filter((x,i)=>/^[1-9]/.test(x.r));
+   const rest=L.filter(x=>!hsSec(x.l));
+   R.push({l:'☰ Hele menuen (gammel visning)',r:L.length+' ▸',a:()=>{HS.from='hsall';HS.sel=mSel;mMode='hsall';mSel=0;renderMenu()}});
+   return R.concat(rest)}
+  const m=/^hs([1-4]|all)$/.exec(mMode);if(m){const L=flat();return m[1]=='all'?L:L.filter(x=>hsSec(x.l)==+m[1])}
+  return _ml.apply(this,arguments)};
+ const toMain=()=>{mMode='main';mSel=HS.sel||0;HS.from='';renderMenu()};
+ const isHs=()=>/^hs([1-4]|all)$/.test(mMode);
+ const _kb=window.KE_back;window.KE_back=function(){if(on()&&menuOpen()&&!modal&&isHs()){toMain();return 'ok'}
+  const prev=mMode;const r=_kb.apply(this,arguments);
+  try{if(on()&&HS.from&&prev!=mMode&&mMode=='main'&&menuOpen()){mMode=HS.from;mSel=0;renderMenu()}}catch(e){}return r};
+ const _l=ACT.left;ACT.left=function(){if(on()&&menuOpen()&&!modal&&isHs()){toMain();return}return _l.apply(this,arguments)};
+ const _cm=closeMenu;closeMenu=function(){HS.from='';if(isHs())mMode='main';return _cm.apply(this,arguments)};
+}
+
+/* === v83: menu trin 3 (titel + beslægtede punkter samlet) og web: stabilitet på iPad/telefon === */
+{/* -- menu: sektionens navn i titlen, og beslægtede punkter står ved siden af hinanden -- */
+ const PAIR=[/Pauseskærm/,/Hygge/,/VHS/,/Tekst-TV/,/Plex/];
+ const _ml=menuList;menuList=function(){const L=_ml.apply(this,arguments);
+  if(!/^hs[1-4]$/.test(mMode)||!Array.isArray(L))return L;
+  const out=[],used=new Set();L.forEach((x,i)=>{if(used.has(i))return;out.push(x);used.add(i);const r=PAIR.find(p=>p.test(x.l));if(r)L.forEach((y,j)=>{if(!used.has(j)&&r.test(y.l)){out.push(y);used.add(j)}})});return out};
+ const ttl=()=>{try{const m=/^hs([1-4]|all)$/.exec(mMode);if(!m){const h0=$('menu')&&$('menu').querySelector('.mbox h2');if(h0&&h0.dataset.hs){h0.textContent=h0.dataset.hs;delete h0.dataset.hs}return}const T={1:'📺 Se TV',2:'📼 Arkiv',3:'⚙️ System',4:'📡 Forbindelse',all:'☰ Hele menuen'}[m[1]];
+  const mb=$('menu')&&$('menu').querySelector('.mbox');const h=mb&&mb.querySelector('h2');if(h&&h.textContent!==T){if(!h.dataset.hs)h.dataset.hs=h.textContent;h.textContent=T}}catch(e){}};
+ const _rm=renderMenu;renderMenu=function(){const r=_rm.apply(this,arguments);ttl();return r};
+}
+{/* -- web på iPad/telefon: skærmen må ikke gå i sort, video må ikke fryse -- */
+ if(window.__WEB){const touch=('ontouchstart' in window)||navigator.maxTouchPoints>1;
+  /* 1. hold skærmen tændt mens TV'et er tændt */
+  let wl=null;const wake=async()=>{try{if(!navigator.wakeLock||document.hidden)return;if(st.on&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}if(!st.on&&wl){wl.release();wl=null}}catch(e){wl=null}};
+  setInterval(wake,5000);addEventListener('touchend',wake,{passive:true});addEventListener('click',wake);
+  /* 2. hvis browseren nægter afspilning med lyd: afspil uden lyd og vis "tryk for lyd" */
+  let pill=null;const showPill=()=>{if(pill)return;pill=document.createElement('button');pill.textContent='🔇 Tryk for lyd';pill.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;padding:.55em 1.1em;border:0;border-radius:2em;background:#ffd23f;color:#000;font:600 16px system-ui';
+   pill.onclick=e=>{e.stopPropagation();try{vid.muted=!!st.mute;vid.play().catch(()=>{})}catch(x){}pill.remove();pill=null};document.body.appendChild(pill)};
+  const p0=HTMLMediaElement.prototype.play;
+  vid.play=function(){const pr=p0.call(vid);return pr&&pr.catch?pr.catch(e=>{if(e&&e.name=='NotAllowedError'&&!vid.muted){vid.muted=true;showPill();return p0.call(vid)}throw e}):pr};
+  /* 3. telefon/iPad: ingen forudindlæsning af nabokanaler (for mange videoer får iOS til at fryse) */
+  if(touch){try{warmAll=function(){try{bgStop()}catch(e){}}}catch(e){}}
+  /* 4. tilbage til appen efter skærmlås/fanebytte: synkroniser kanalen igen i stedet for sort/frosset billede */
+  let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}
+   wake();if(st.on&&hidAt&&Date.now()-hidAt>20000){try{tune()}catch(e){}}else if(st.on&&cur&&cur.it&&cur.it.k=='v'&&vid.paused){vid.play().catch(()=>{})}hidAt=0});
+  /* 5. vagthund: billedet står stille selvom videoen spiller (8 sek.) -> prøv at fortsætte, ellers stil ind igen */
+  let still=0,lastT=-1;setInterval(()=>{try{if(!st.on||document.hidden||!cur||!cur.it||cur.it.k!='v'||(typeof menuOpen=='function'&&menuOpen())||modal){still=0;return}
+    if(!vid.paused&&vid.readyState>=2&&vid.currentTime===lastT){still++}else still=0;lastT=vid.currentTime;
+    if(still==3)vid.play().catch(()=>{});if(still>=8){still=0;tune()}}catch(e){}},1000);
+  window.__webFix={wake,get wl(){return wl},get pill(){return !!pill}};
+ }
+}
+
 }
 </script>
 </body>
