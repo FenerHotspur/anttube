@@ -8,8 +8,8 @@
 <rect width="1200" height="640" rx="26" fill="#23261f"/><rect x="10" y="10" width="1180" height="620" rx="20" fill="#14160f" stroke="#3a3d33" stroke-width="2"/>
 <rect x="34" y="30" width="1132" height="580" rx="46" fill="url(#bg)"/>
 <g filter="url(#gl)" class="t">
-<text x="600" y="98" text-anchor="middle" font-size="52" letter-spacing="5" fill="#c9f7c6" font-weight="700">ANTTUBE SYSTEMS</text>
-<text x="600" y="136" text-anchor="middle" font-size="26" letter-spacing="2" fill="#c9f7c6">AT/M: 902 MULTIBÅNDS-MODTAGER &amp; DATATERMINAL</text>
+<text x="600" y="98" text-anchor="middle" font-size="52" letter-spacing="5" fill="#c9f7c6" font-weight="700">HOLTE STATION</text>
+<text x="600" y="136" text-anchor="middle" font-size="26" letter-spacing="2" fill="#c9f7c6">HS/M: 902 MULTIBÅNDS-MODTAGER &amp; DATATERMINAL</text>
 <rect x="80" y="156" width="1040" height="3" fill="#c9f7c6"/>
 <text x="118" y="206" font-size="28" fill="#c9f7c6">TERMINAL</text>
 <rect x="96" y="220" width="330" height="40" fill="#c9f7c6"/><text x="106" y="250" font-size="27" fill="#07120a" font-weight="700">&gt; PROGRAM/KANALER</text>
@@ -19,7 +19,7 @@
 <text x="124" y="426" font-size="27" fill="#c9f7c6">VÆRKTØJER</text>
 <text x="124" y="470" font-size="27" fill="#c9f7c6">INDSTILLINGER</text>
 <text x="470" y="206" font-size="28" fill="#c9f7c6">KANALLISTE (CHANNELS)</text>
-<rect x="462" y="220" width="660" height="40" fill="#ffcf96"/><text x="472" y="250" font-size="25" fill="#0a120c" font-weight="700">CH-01 | ANTTUBE MIX<tspan font-size="20"> - AKTIV</tspan></text>
+<rect x="462" y="220" width="660" height="40" fill="#ffcf96"/><text x="472" y="250" font-size="25" fill="#0a120c" font-weight="700">CH-01 | HOLTE STATION MIX<tspan font-size="20"> - AKTIV</tspan></text>
 <text x="472" y="292" font-size="25" fill="#ffcf96">CH-10 | RETRO ARKIV<tspan font-size="20"> - 16 KANALER</tspan></text>
 <text x="472" y="334" font-size="25" fill="#ffcf96">CH-30 | DANSK YOUTUBE<tspan font-size="20"> - 20 KANALER</tspan></text>
 <text x="472" y="376" font-size="25" fill="#ffcf96">CH-90 | HYGGE &amp; HISTORIE<tspan font-size="20"> - AUTEUR, FILMMUSIK ...</tspan></text>

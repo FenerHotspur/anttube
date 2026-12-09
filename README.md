@@ -1,28 +1,34 @@
-<p align="center"><img src="terminal.svg" alt="ANTTUBE SYSTEMS – multibånds-modtager &amp; dataterminal" width="100%"></p>
+<p align="center"><img src="terminal.svg" alt="HOLTE STATION – multibånds-modtager &amp; dataterminal" width="100%"></p>
 
-# 📺 AntTube
+# 📺 Holte Station
 
 **Retro-TV til iPad, browser og Android TV** – tænd, zap og læn dig tilbage.
 
-AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klassisk fjernsyn med kanalnumre, programguide, Tekst-TV-menu og ægte retro-billedfiltre. Ingen algoritme-feed, ingen Shorts – bare kanaler, der kører.
+Holte Station gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klassisk fjernsyn med kanalnumre, programguide, Tekst-TV-menu og ægte retro-billedfiltre. Ingen algoritme-feed, ingen Shorts – bare kanaler, der kører.
 
 ```text
 > LINK AKTIV · SIGNAL: STÆRKT · DATAPAKKER: SIKRE
 ```
 
-### ▶ [Åbn AntTube Web](https://fenerhotspur.github.io/anttube/)  ·  ⬇ [Hent Android-APK (zip)](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip)
+### ▶ [Åbn Holte Station Web](https://fenerhotspur.github.io/anttube/)  ·  ⬇ [Hent Android-APK v8.6.1](https://github.com/FenerHotspur/anttube/releases/tag/v8.6.1)
 
 ---
 
 ## Hvad kan den?
 
-- **Faste kanalnumre** – AntTube Mix på 1, Retro Arkiv fra 10, Dansk YouTube fra 30, Tema & Norden fra 50, Live TV fra 100, Radio fra 180 og IPTV fra 400.
+- **Faste kanalnumre** – Holte Station Mix på 1, Retro Arkiv fra 10, Dansk YouTube fra 30, Tema & Norden fra 50, Live TV fra 100, Radio fra 180 og IPTV fra 400.
 - **Dansk YouTube** – kuraterede kanaler med danske youtubere, komik og talkshows, sport, skønhed, ASMR, svensk og norsk.
 - **Tekst-TV-menu** – naviger med sidenumre (100 indeks, 200 kanaler, 300 værktøjer, 700 indstillinger) – eller skift til den klassiske menu.
 - **Retro-filtre** – CRT, VHS, sort/hvid, kabel-TV og Super 8; kan sættes globalt eller pr. kanal.
 - **IPTV** – tilføj dine egne M3U-lister og XMLTV-programguide (kun lovlige kilder).
 - **Afspil nu, billede-i-billede, historik og favoritter.**
-- **Godnat-timer og AntTube Wrapped** – din egen seerstatistik.
+- **Godnat-timer og Holte Station Wrapped** – din egen seerstatistik.
+
+## Nyt i v8.6.1
+- 📺 **Holte Station TV** – 16 faner (Udvalgte, Live, Favoritter, Senest set + 12 kategorier) med mærkerne LIVE / VOD / WEBSITE og GRATIS / BETALING.
+- ✓ 21 kanaler testet på et rigtigt Android TV: 16 virker (7 live, 9 VOD), 5 live-kanaler virker ikke og er mærket **SVIGTER** (DR1, DR2, DR Ramasjang, Kanal Hovedstaden, KKRtv Kolding). Se [release-noterne](https://github.com/FenerHotspur/anttube/releases/tag/v8.6.1).
+- Programguide kun hvor der findes en rigtig tidsplan. Nyt navn: Holte Station – dine data flyttes automatisk med.
+- Indstillinger forsvinder ikke længere under bunden i konsol-menuerne ved 1080p.
 
 ## Nyt i v8.5.2
 - 🛠 Rettelse: *Danske videosider* og *VHS Video Store* vises nu også i konsol-menuerne (fx ANT 2600 og Station 7), selv når menuen åbner i en undermenu.
@@ -82,11 +88,11 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 
 ## Nyt i v7.0
 - 🖥 To nye konsol-menuer: **Konsol Panel** (farvede felter) og **Konsol Rød** (rød HUD). TV-ramme (metal, træ, hvid) med ambilight på Android TV.
-- 🎬 AntTube-aften, 🏭 kanalfabrik (skriv "fabrik jazz, damptog" på telefonen), 📺 kanaltur, om lidt-bånd og statuslinje – alt under Værktøjer → Ekstra.
+- 🎬 Holte Station-aften, 🏭 kanalfabrik (skriv "fabrik jazz, damptog" på telefonen), 📺 kanaltur, om lidt-bånd og statuslinje – alt under Værktøjer → Ekstra.
 
 ## Nyt i v6.9
 - 🧰 Ny **Ekstra**-menu (Værktøjer): I aften, seertal, emblemer, verdenspas, arkiv-samling, hurtigmenu-indhold og tema-ur.
-- 🔊 Konsol-lyde, konsol-pauseskærm, radio med billede, kanalen "I går på AntTube", stem på Dagens overraskelse og en ny skjult ugekode.
+- 🔊 Konsol-lyde, konsol-pauseskærm, radio med billede, kanalen "I går på Holte Station", stem på Dagens overraskelse og en ny skjult ugekode.
 - 📱 Remote 2.3: radio og hurtigmenu fra telefonen, drej på kanten af pladen for lydstyrke.
 
 ## Nyt i v6.8
@@ -175,11 +181,11 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - 📺 **TV-kabinetter fra hvert årti** (Android TV): 50'ernes valnøddekonsol, 60'ernes hvide rumalder-kugle, 70'ernes teakkasse med sølvknapper, 80'ernes sort/sølv med antenne og video, 90'ernes grå CRT og 00'ernes sølv widescreen. *Menu → 📺 TV-kabinet* skifter mellem dem. På web finder du dem under 🎨 **Tema → TV-kabinetter fra hvert årti** (i liggende format). Når menuen er åben, går billedet automatisk til fuld skærm.
 
 ## Nyt i v5.1
-- ⏰ **Påmindelser** – vælg et program i de næste 3 timer. AntTube siger til 5 minutter før og skifter selv kanal, når det starter.
+- ⏰ **Påmindelser** – vælg et program i de næste 3 timer. Holte Station siger til 5 minutter før og skifter selv kanal, når det starter.
 - 📺 **4-skærm** – fire kanaler på én gang. Pilene vælger, hvor lyden kommer fra, CH+/CH− skifter kanal i ruden, og OK giver fuld skærm.
 - 🍿 **Fredagsbio** – ny filmkanal med biografintro. Fredag kl. 19.55 og 20.00 får du en invitation på skærmen.
-- 🏅 **Mærker** – 10 mærker at samle (Natteugle, Quiz-mester, Alle 24 låger …). Se dem i menuen og i *Dit AntTube-år*.
-- 📀 **Pauseskærm** – det hoppende AntTube-logo skifter farve ved hvert stød. Rammer det et hjørne, fejrer vi det!
+- 🏅 **Mærker** – 10 mærker at samle (Natteugle, Quiz-mester, Alle 24 låger …). Se dem i menuen og i *Dit Holte Station-år*.
+- 📀 **Pauseskærm** – det hoppende Holte Station-logo skifter farve ved hvert stød. Rammer det et hjørne, fejrer vi det!
 - 📻 **Radio-grafik** – VU-metre og equalizer på radiokanalerne.
 - 🔤 **Tekst-TV**: *Dagens danske ord* på side 120 og *Galgeleg* på side 303.
 
@@ -187,9 +193,9 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 - 🎁 **Julekalender** – en ny låge hver dag fra 1. til 24. december med gamle julefilm, tegnefilm og julereklamer.
 - 🎮 **Spil på Tekst-TV** (side 300) – *Danmark-quiz* med 10 spørgsmål (svar med 1-2-3-4) og *Slangen*, som du styrer med pilene. Rekorderne gemmes.
 - 📰 **Ugens TV** – Tekst-TV side 210–216 viser programmet kl. 20.00 for hele ugen. På web kan TV-bladet printes.
-- 🔀 **Kanal-surf** – AntTube zapper selv rundt; tryk på en knap, når du vil blive.
+- 🔀 **Kanal-surf** – Holte Station zapper selv rundt; tryk på en knap, når du vil blive.
 - 🎂 **Dit fødselsår** – Tidsmaskinen sender fra det år, du blev født.
-- ✨ **Dit AntTube-år** – din seertype, dit yndlingsår og en QR-kode, så du kan dele dit år.
+- ✨ **Dit Holte Station-år** – din seertype, dit yndlingsår og en QR-kode, så du kan dele dit år.
 - 🎙 **Stemme fra telefonen** (AntTube Remote v1.9) – sig "kanal 5", "1987", "Godmorgen Danmark", "næste" eller "quiz".
 - 🎨 **Tema** ligger nu direkte i menuen.
 
@@ -227,15 +233,15 @@ AntTube gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til ét klas
 
 | Udgave | Til | Hent |
 |---|---|---|
-| **AntTube Web** | iPad, iPhone, computer – i browseren | [fenerhotspur.github.io/anttube](https://fenerhotspur.github.io/anttube/) |
-| **Danish AntTube v5.6** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
+| **Holte Station Web** | iPad, iPhone, computer – i browseren | [fenerhotspur.github.io/anttube](https://fenerhotspur.github.io/anttube/) |
+| **Holte Station v5.6** | Android TV / Google TV / TV-boks | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 | **AntTube Remote v1.9** | Android-telefon som fjernbetjening | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 | **AntTube Mobil v1.1** | Android-telefon og -tablet | i [zip-filen](https://fenerhotspur.github.io/anttube/download/AntTube-Android.zip) |
 
 ## Brug på iPad
 
 1. Åbn linket i Safari.
-2. Tryk **Del → Føj til hjemmeskærm** – så åbner AntTube i fuld skærm som en app.
+2. Tryk **Del → Føj til hjemmeskærm** – så åbner Holte Station i fuld skærm som en app.
 3. Tryk **▶ TRYK FOR AT TÆNDE**.
 4. Swipe **◄ ►** for at skifte kanal, swipe **ned** for menuen, tryk på skærmen for knapperne.
 
@@ -251,7 +257,7 @@ Pak zip-filen ud og følg `INSTALLATION.txt`. Kort fortalt: tillad "Ukendte kild
 - Nogle live-streams sendes kun over `http` og kan derfor ikke afspilles i browseren.
 - Plex-login og IPTV-lister gemmes kun lokalt på din enhed – intet sendes hertil.
 - GitHub-udgaverne er uden Erotik-sektionen.
-- AntTube bruger kun offentlige, lovlige kilder: YouTube-indlejring, åbne live-streams og dine egne lister.
+- Holte Station bruger kun offentlige, lovlige kilder: YouTube-indlejring, åbne live-streams og dine egne lister.
 
 ## Filer
 
