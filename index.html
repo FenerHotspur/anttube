@@ -1708,7 +1708,7 @@ function pairShow(){$('pairCode').textContent=st.rcKey;const b=$('pairbox');b.cl
 function pairHide(){clearInterval(RCS.pt);$('pairbox').classList.remove('on')}
 const RC_KEYS=['godnat','fx','power','mute','last','chUp','chDown','up','down','left','right','ok','back','menu','info','guide','text','full'];
 window.RC=function(q){try{RCS.rx=(RCS.rx||0)+1;const P=new URLSearchParams(q);if(P.get('k')!==st.rcKey){RCS.bad=P.get('k')||'x';pairShow();rcPush();return}if($('pairbox').classList.contains('on')){pairHide();showOsdMsg('📱 TELEFON FORBUNDET')}RCS.bad=0;const c=P.get('c');
- if(c=='pong'){window.__pong&&__pong(+P.get('p'),+P.get('d'))}else if(c=='buzz'){window.__fq&&__fq.buzz(P.get('n'))}else if(c=='qa'){window.__fq&&__fq.ans(P.get('n'),+P.get('a'))}else if(c=='key'){const a=P.get('a');if(RC_KEYS.includes(a)){if(a=='back'&&window.KE_back){if(window.KE_back()=='exit'&&st.on&&menuOpen())closeMenu()}else if(window.KE_act)window.KE_act(a)}}
+ if(c=='pong'){window.__pong&&__pong(+P.get('p'),+P.get('d'))}else if(c=='buzz'){window.__fq&&__fq.buzz(P.get('n'))}else if(c=='qa'){window.__fq&&__fq.ans(P.get('n'),+P.get('a'))}else if(c=='key'){const a=P.get('a');if(RC_KEYS.includes(a)){if(a=='back'&&window.KE_back){if(window.KE_back()=='exit'&&st.on&&menuOpen())closeMenu()}else if(window.KE_act)window.KE_act(a=='pause'?'pzToggle':a)}}
  else if(c=='num'){const n=parseInt(P.get('n'),10);const j=CHANNELS.findIndex(x=>x.no===n);if(j>=0){if(!st.on)ACT.power();closeModal();closeMenu();setCh(j)}else showOsdMsg('P'+n+' FINDES IKKE')}
  else if(c=='add'){rcAdd(P.get('n'),P.get('u')).then(ch=>{if(!ch)return;if(!st.on)ACT.power();if(modal&&modal.t!='rc')closeModal();closeMenu();setTimeout(()=>{setCh(CHANNELS.indexOf(ch));showOsdMsg('📱 '+(RCS.msg||'NY KANAL'))},st.on?50:1500)})}
  else if(c=='play'){const ch=CHANNELS.find(x=>x.mine&&x.mid==P.get('id'));if(ch){if(!st.on)ACT.power();closeModal();closeMenu();setCh(CHANNELS.indexOf(ch))}}
@@ -2750,7 +2750,7 @@ try{I18.unshift(['📺 TV-kabinet','📺 TV cabinet','📺 Mueble de TV'])}catch
 
 setTimeout(()=>{tmLoad(st.tmYear).then(()=>{prepCh(TMCH);if(st.on&&CHANNELS[st.ch]===TMCH)tune()})},IS_WEB?2500:90000);
 
-if(isTV){document.documentElement.classList.add('tv');setTimeout(sizeScreen,0);setTimeout(sizeScreen,800);$('offMsg').innerHTML='The TV is off.<br>Press OK on the remote.';setTimeout(()=>{if(!st.on)power()},700)}
+if(isTV){document.documentElement.classList.add('tv');setTimeout(sizeScreen,0);setTimeout(sizeScreen,800);$('offMsg').innerHTML='The TV is off.<br>Press OK on the remote.';$('offMsg').style.visibility='hidden';setTimeout(()=>{if(!st.on)power()},30);setTimeout(()=>{try{$('offMsg').style.visibility=''}catch(e){}},3000)}
 
 /* ===== Holte Station Web: berøring ===== */
 (()=>{if(!window.__WEB)return;const $$=id=>document.getElementById(id);try{setTimeout(sizeScreen,0);setTimeout(sizeScreen,800);addEventListener('resize',()=>setTimeout(sizeScreen,100));addEventListener('orientationchange',()=>setTimeout(sizeScreen,300))}catch(e){}
@@ -2927,9 +2927,9 @@ function pauseOn(){const ch=CHANNELS[st.ch];if(!st.on||!cur||!cur.it||cur.it.k!=
  let t=0;it.forEach(x=>{x.s=t;t+=x.d});PAUSECH.items=it;PAUSECH.len=t;
  resSave&&resSave();st.ch=CHANNELS.indexOf(PAUSECH);clear();play(0,0,true);showOsdMsg('⏸ PAUSE')}
 function pauseOff(){if(!PZ)return;const P=PZ;PZ=null;const j=CHANNELS.indexOf(P.ch);if(j<0)return;st.ch=j;clear();play(P.i,P.off,true);showOsdMsg('▶ FORTSÆTTER')}
-KEYS.MediaPlayPause='pause';KEYS.MediaPause='pause';KEYS.MediaPlay='pause';KEYS[' ']='pause';KEYS.r='rec';KEYS.R='rec';KEYS.MediaRecord='rec';
-ACT.pause=()=>{if(PZ)pauseOff();else pauseOn()};ACT.rec=recNow;
-try{RC_KEYS.push('pause','rec')}catch(e){}
+KEYS.MediaPlayPause='pzToggle';KEYS.MediaPause='pzToggle';KEYS.MediaPlay='pzToggle';KEYS[' ']='pzToggle';KEYS.r='rec';KEYS.R='rec';KEYS.MediaRecord='rec';
+/* v8.8: egen handling – 'pause' er Androids livscyklus */ACT.pzToggle=()=>{if(PZ)pauseOff();else pauseOn()};ACT.rec=recNow;
+try{RC_KEYS.push('pause','pzToggle','rec')}catch(e){}
 {const _ok=ACT.ok;ACT.ok=function(){if(PZ&&!modal&&!(menuOpen&&menuOpen())){pauseOff();return}return _ok.apply(this,arguments)}}
 {const _sc=setCh;setCh=function(n){if(PZ&&CHANNELS[n]!==PAUSECH)PZ=null;return _sc.apply(this,arguments)}}
 
@@ -3016,7 +3016,7 @@ setInterval(()=>{try{const d=new Date(),k=d.toDateString();if(st.on&&st.wx1955!=
 
 /* --- menu, fjernbetjening og stemme --- */
 const _ml57=menuList;menuList=function(){const L=_ml57.apply(this,arguments);try{const i=L.findIndex(x=>x&&x.l=='📼 VHS-hylden');if(i>=0&&mMode!='set'){
- L.splice(i+1,0,{l:'⏺ Optag (REC)',r:'R',a:()=>{closeMenu();recNow()}},{l:'⏸ Pause med reklamer',r:'▶❚❚',a:()=>{closeMenu();ACT.pause()}},
+ L.splice(i+1,0,{l:'⏺ Optag (REC)',r:'R',a:()=>{closeMenu();recNow()}},{l:'⏸ Pause med reklamer',r:'▶❚❚',a:()=>{closeMenu();ACT.pzToggle()}},
   {l:'🔥 Hygge',r:st.hyg21===false?'▸':'AUTO 21',a:()=>{closeMenu();if(!st.on)power();const j=CHANNELS.indexOf(HYCH);setTimeout(()=>setCh(j),st.on?0:1500)}},
   {l:'🚂 Nat-TV & Slow TV',r:'▸',a:()=>{closeMenu();if(!st.on)power();const j=CHANNELS.indexOf(NATCH);setTimeout(()=>setCh(j),st.on?0:1500)}},
   {l:'🔔 Familiequiz',r:'304 ▸',a:()=>{closeMenu();if(!FQ.P.length)fqNew();ttxOpen(304)}},{l:'📅 Det skete i dag',r:'130 ▸',a:()=>{closeMenu();ttxOpen(130)}},
@@ -3024,7 +3024,7 @@ const _ml57=menuList;menuList=function(){const L=_ml57.apply(this,arguments);try
   {l:'🌦 Vejret kl. 19.55',r:st.wx1955===false?'FRA':'TIL',a:()=>{st.wx1955=st.wx1955===false;save();renderMenu()}},
   {l:'🔥 Hygge efter kl. 21',r:st.hyg21===false?'FRA':'TIL',a:()=>{st.hyg21=st.hyg21===false;save();renderMenu()}})}}catch(e){}return L};
 {const _sd=sayDo;sayDo=function(q){const x=String(q||'').toLowerCase();if(/hygge|pejs/.test(x)){if(!st.on)power();setTimeout(()=>setCh(CHANNELS.indexOf(HYCH)),st.on?0:1500);return}if(/slow|tog|nat-tv/.test(x)){if(!st.on)power();setTimeout(()=>setCh(CHANNELS.indexOf(NATCH)),st.on?0:1500);return}
- if(/pause/.test(x)){ACT.pause();return}if(/optag|rec/.test(x)){recNow();return}if(/familiequiz|buzz/.test(x)){fqNew();fqOpen();return}if(/i dag|historie/.test(x)){ttxOpen(/historie/.test(x)&&!/i dag/.test(x)?150:130);return}return _sd.apply(this,arguments)}}
+ if(/pause/.test(x)){ACT.pzToggle();return}if(/optag|rec/.test(x)){recNow();return}if(/familiequiz|buzz/.test(x)){fqNew();fqOpen();return}if(/i dag|historie/.test(x)){ttxOpen(/historie/.test(x)&&!/i dag/.test(x)?150:130);return}return _sd.apply(this,arguments)}}
 window.__fq={buzz:fqBuzz,ans:fqAns};
 try{I18.unshift(['⏺ Optag (REC)','⏺ Record (REC)','⏺ Grabar (REC)'],['⏸ Pause med reklamer','⏸ Pause with old ads','⏸ Pausa con anuncios'],['🚂 Nat-TV & Slow TV','🚂 Night TV & Slow TV','🚂 TV nocturna y Slow TV'],['🔔 Familiequiz','🔔 Family quiz','🔔 Quiz familiar'],['📅 Det skete i dag','📅 On this day','📅 Tal día como hoy'],['📺 Dansk TV-historie','📺 Danish TV history','📺 Historia de la TV danesa'],['🌦 Vejret kl. 19.55','🌦 Weather at 19:55','🌦 El tiempo a las 19:55'],['🔥 Hygge efter kl. 21','🔥 Hygge after 9 pm','🔥 Hygge después de las 21'],['Det skete i dag','On this day','Tal día como hoy'],['Hygge & Historie','Hygge & History','Hygge e historia']);I18S.length=0;I18S.push(...I18.slice().sort((a,b)=>b[0].length-a[0].length))}catch(e){}
 GRPS.push('Hygge & Historie');{const _g=grpOf;grpOf=function(c){if(c&&c.g57)return'Hygge & Historie';return _g.apply(this,arguments)}}
@@ -3371,8 +3371,8 @@ renumber();
 
 /* ===== v6.4: Konsol-menu (to ruder, grøn/rav dataterminal) ===== */
 try{
-const konOn=()=>/^kon([2-9]|1[0-2])?$/.test(st.menuStyle||'');const k3x=()=>/^kon([3-9]|1[0-2])$/.test(st.menuStyle||'');window.__k3x=k3x;
-const konHtml=()=>{try{const H=document.documentElement;const k=konOn()?({kon:'k1',kon2:'k2',kon3:'k3',kon4:'k4',kon5:'k5',kon6:'k6',kon7:'k7',kon8:'k8',kon9:'k9',kon10:'k10',kon11:'k11',kon12:'k12'})[st.menuStyle]:'';for(const x of ['k1','k2','k3','k4','k5','k6','k7','k8','k9','k10','k11','k12'])H.classList.toggle('kon-'+x,x==k)}catch(e){}};window.__konHtml=konHtml;konHtml();
+const konOn=()=>/^kon([2-9]|1[0-4])?$/.test(st.menuStyle||'');const k3x=()=>/^kon([3-9]|1[0-2])$/.test(st.menuStyle||'');window.__k3x=k3x;
+const konHtml=()=>{try{const H=document.documentElement;const k=konOn()?({kon:'k1',kon2:'k2',kon3:'k3',kon4:'k4',kon5:'k5',kon6:'k6',kon7:'k7',kon8:'k8',kon9:'k9',kon10:'k10',kon11:'k11',kon12:'k12',kon13:'k13',kon14:'k14'})[st.menuStyle]:'';for(const x of ['k1','k2','k3','k4','k5','k6','k7','k8','k9','k10','k11','k12'])H.classList.toggle('kon-'+x,x==k)}catch(e){}};window.__konHtml=konHtml;konHtml();
 window.__konOn=konOn;
 {const s=document.createElement('style');s.textContent=`
 #kon{display:none}
@@ -3539,8 +3539,8 @@ function konSub(m){if(window.__k68){const r=__k68(m);if(r)return r}if(window.__k
  if(m=='kcom')return[{l:'📱 Telefon-fjernbetjening',a:()=>rcOpen()},{l:'📻 Radiovæg · hele verden',r:'▸',a:()=>{mMode='krad';mSel=0;renderMenu()}},{l:'Nyheder & vejr',r:'101 ▸',a:()=>{closeMenu();ttxOpen(101)}},{l:'Tekst-TV forside',r:'100 ▸',a:()=>{closeMenu();ttxOpen(100)}},{l:'🗺 Danmarkskort',r:'160 ▸',a:()=>{closeMenu();ttxOpen(160)}},{l:'🎟 Biografbilletter',r:'170 ▸',a:()=>{closeMenu();ttxOpen(170)}},{l:'TV-guide',a:()=>{closeMenu();ACT.guide()}},{l:'Hvad kører nu',a:()=>{closeMenu();ACT.info()}}];
  if(m=='kpow')return[{l:'🌙 Godnat',r:GN.on?'AKTIV':'START',a:()=>{closeMenu();GN.on?gnStop(true):gnStart()}},{l:'📀 Pauseskærm',a:()=>{closeMenu();setTimeout(ssStart,300)}},{l:'Menu-stil',r:'SKIFT',a:()=>{konCycle()}},{l:'Sluk TV',a:()=>{closeMenu();power()}}];
  return null}
-function konCycle(){const o=['classic','tt','kon','kon2','kon3','kon4','kon5','kon6','kon7','kon8','kon9','kon10','kon11','kon12'];const i=o.indexOf(st.menuStyle==null?'tt':st.menuStyle);st.menuStyle=o[(i+1)%o.length];save();konHtml();$('menu').classList.remove('kon');mMode='main';mSel=0;setTimeout(renderMenu,0)}
-window.__konCycle=konCycle;window.__konName=()=>({classic:'KLASSISK',kon:'KONSOL GRØN',kon2:'KONSOL RAV',kon3:'KONSOL ATOM',kon4:'KONSOL NEON',kon5:'KONSOL KODE',kon6:'KONSOL PANEL',kon7:'KONSOL RØD',kon8:'KONSOL PARK',kon9:'KONSOL GRID',kon10:'KONSOL STATION',kon11:'KONSOL FRAGT',kon12:'KONSOL TID'})[st.menuStyle]||'TEKST-TV';
+function konCycle(){const o=['classic','tt','kon','kon2','kon3','kon4','kon5','kon6','kon7','kon8','kon9','kon10','kon11','kon12','kon13','kon14'];const i=o.indexOf(st.menuStyle==null?'tt':st.menuStyle);st.menuStyle=o[(i+1)%o.length];save();konHtml();$('menu').classList.remove('kon');mMode='main';mSel=0;setTimeout(renderMenu,0)}
+window.__konCycle=konCycle;window.__konName=()=>({classic:'KLASSISK',kon:'KONSOL GRØN',kon2:'KONSOL RAV',kon3:'KONSOL ATOM',kon4:'KONSOL NEON',kon5:'KONSOL KODE',kon6:'KONSOL PANEL',kon7:'KONSOL RØD',kon8:'KONSOL PARK',kon9:'KONSOL GRID',kon10:'KONSOL STATION',kon11:'KONSOL FRAGT',kon12:'KONSOL TID',kon13:'HS/M 902',kon14:'HS/M SKITSE'})[st.menuStyle]||'TEKST-TV';
 {const _tl=tmList;tmList=function(){if(konOn()){if(mMode=='main')return konMain();const r=konSub(mMode);if(r)return r}else if(KTITLE[mMode]){mMode='main'}return _tl.apply(this,arguments)}}
 
 const SCP=(()=>{let d='M0 50';for(let x=0;x<=200;x+=1){const t=x/100*Math.PI*2;const y=50-(Math.sin(t*2)*26+Math.sin(t*5)*10)*(.55+.45*Math.sin(t));d+=' L'+x+' '+y.toFixed(1)}return d})();
@@ -3556,7 +3556,7 @@ function konLog(){const e=$('konG');if(!e)return;const c=CHANNELS[st.ch];let now
  let weak=false;try{const n=navigator.connection;weak=navigator.onLine===false||(n&&n.downlink&&n.downlink<2)}catch(_){}
  const hx=()=>Array.from({length:7},()=>('0000'+Math.floor(Math.random()*65536).toString(16)).slice(-4).toUpperCase()+('00'+Math.floor(Math.random()*999)).slice(-3)).join('  ');
  e.innerHTML='<s>'+hx()+'</s>'+esc('LINK GENOPRETTET...\nSIGNAL: '+(weak?'SVAGT - INTERFERENS':'STÆRKT')+'\nDATAPAKKER: SIKRE'+'\n')+'<u>'+esc('kanal = P'+(c?c.no:'--')+' '+(c?c.name:'')+'\nnu: '+String(now).slice(0,46))+'</u>'}
-const KHEAD={kon3:['HOLTE STATION INDUSTRIES (TM) DATALINK','&quot;STUE-TV SIKKERHEDS- OG INFORMATIONSSYSTEM&quot;<br>SYS_OP: STUE-111 // PORT-404','&gt; FORBINDELSE AKTIV / ONLINE'],kon4:['HOLTE STATION // MULTIBÅNDS-MODTAGER','OPERATØR GR-4 // TERMINAL_82 // SYS_v6.8','<b>■ ONLINE</b><span>SENSORLINK:<br>AKTIV / SIGNAL LÅST</span>'],kon6:['ANT 2600 // HEURISTISK ANTENNE-COMPUTER','','<i class="lamp"></i>'],kon7:['HOLTE STATION // RØD HUD &amp; TERMINAL','M-26 SIGNAL- &amp; DATAMODUL // SYS_v7.0','<b>■ ONLINE</b><span>MÅLSØGNING...<br>(SØGER SIGNAL...)</span>'],kon8:['HOLTE STATION NATURPARK','PARKENS SYSTEMKONTROL // SEKTOR 4','SYSTEMFORBINDELSE AKTIV'],kon9:['HOLTE STATION','BRUGERPROGRAM // GRID-01','DATA OVERFØRES...'],kon10:['STATION 7 // KONTROL OG SIGTE','HOLTE STATION ORBITALSTATION','SCANNER...'],kon11:['HOLTE STATION FRAGTSKIB // TERMINAL','HS/M: 902 MULTIBÅNDS-MODTAGER','LINK AKTIV'],kon12:['TIDSKONSOL // HOLTE STATION','','' ],kon5:['HOLTE STATION','Antenne Signal &amp; Dataterminal // VER_v6.8','■ ONLINE / LINK ACTIVE<br>■ SIGNAL: STÆRK<br><small>SØGER EFTER SPOR...</small>']};
+const KHEAD={kon3:['HOLTE STATION INDUSTRIES (TM) DATALINK','&quot;STUE-TV SIKKERHEDS- OG INFORMATIONSSYSTEM&quot;<br>SYS_OP: STUE-111 // PORT-404','&gt; FORBINDELSE AKTIV / ONLINE'],kon4:['HOLTE STATION // MULTIBÅNDS-MODTAGER','OPERATØR GR-4 // TERMINAL_82 // SYS_v6.8','<b>■ ONLINE</b><span>SENSORLINK:<br>AKTIV / SIGNAL LÅST</span>'],kon6:['ANT 2600 // HEURISTISK ANTENNE-COMPUTER','','<i class="lamp"></i>'],kon7:['HOLTE STATION // RØD HUD &amp; TERMINAL','M-26 SIGNAL- &amp; DATAMODUL // SYS_v7.0','<b>■ ONLINE</b><span>MÅLSØGNING...<br>(SØGER SIGNAL...)</span>'],kon8:['HOLTE STATION NATURPARK','PARKENS SYSTEMKONTROL // SEKTOR 4','SYSTEMFORBINDELSE AKTIV'],kon9:['HOLTE STATION','BRUGERPROGRAM // GRID-01','DATA OVERFØRES...'],kon10:['STATION 7 // KONTROL OG SIGTE','HOLTE STATION ORBITALSTATION','SCANNER...'],kon11:['HOLTE STATION FRAGTSKIB // TERMINAL','HS/M: 902 MULTIBÅNDS-MODTAGER','LINK AKTIV'],kon12:['TIDSKONSOL // HOLTE STATION','','' ],kon13:['HOLTE STATION HS/M: 902','STRUKTURERET BRUGERFLADE // MENU','SYSTEM OK | SIGNAL: STÆRKT'],kon14:['HOLTE STATION HS/M: 902','RESEARCH AND DEVELOPMENT // SKITSE','SYSTEM OK | SIGNAL: STÆRKT'],kon5:['HOLTE STATION','Antenne Signal &amp; Dataterminal // VER_v6.8','■ ONLINE / LINK ACTIVE<br>■ SIGNAL: STÆRK<br><small>SØGER EFTER SPOR...</small>']};
 function konHead(k){const s=st.menuStyle;if(k.dataset.h==s)return;k.dataset.h=s;const H=KHEAD[s];if(!H)return;k.querySelector('.kb3').innerHTML=H[0];k.querySelector('.ks3').innerHTML=H[1];k.querySelector('.ko3').innerHTML=H[2]}
 const RAIN={t:0,c:null};
 function konRain(){const k=$('kon');if(!k)return;let c=RAIN.c;if(!c){c=RAIN.c=document.createElement('canvas');c.id='konRain';k.insertBefore(c,k.firstChild)}
@@ -3565,7 +3565,7 @@ function konRain(){const k=$('kon');if(!k)return;let c=RAIN.c;if(!c){c=RAIN.c=do
  RAIN.t=setInterval(()=>{if(!menuOpen()||st.menuStyle!=='kon5'){clearInterval(RAIN.t);RAIN.t=0;return}x.fillStyle='rgba(1,10,4,.16)';x.fillRect(0,0,W,Hh);x.font=fs+'px monospace';for(let i=0;i<cols;i++){x.fillStyle=Math.random()<.08?'#d8ffd0':'#2fdc4a';x.fillText(CH[Math.random()*CH.length|0],i*fs,y[i]*fs);if(y[i]*fs>Hh&&Math.random()>.94)y[i]=0;y[i]++}},90)}
 function konSize(){const k=$('kon');if(!k)return;const r=$('menu').getBoundingClientRect();if(!r.height)return;k.style.setProperty('--u',(Math.min(r.height,r.width*.5625)/100).toFixed(3)+'px');k.classList.toggle('nar',r.width<r.height*1.05)}
 window.addEventListener('resize',()=>{try{konSize()}catch(e){}});
-function konRender(){const k=konEl();k.className=({kon2:'k2',kon3:'k3',kon4:'k3 k4',kon5:'k3 k5',kon6:'k3 k6',kon7:'k3 k4 k7',kon8:'k3 k8',kon9:'k3 k9',kon10:'k3 k10',kon11:'k3 k11',kon12:'k3 k12'})[st.menuStyle]||'k1';konHead(k);konHtml();konSize();konRain();
+function konRender(){const k=konEl();k.className=({kon2:'k2',kon3:'k3',kon4:'k3 k4',kon5:'k3 k5',kon6:'k3 k6',kon7:'k3 k4 k7',kon8:'k3 k8',kon9:'k3 k9',kon10:'k3 k10',kon11:'k3 k11',kon12:'k3 k12',kon13:'k3 k13',kon14:'k3 k14'})[st.menuStyle]||'k1';konHead(k);konHtml();konSize();konRain();
  mItems=menuList();if(!mItems.length)mItems=[{l:'(tom)',a:nop}];mSel=(mSel+mItems.length)%mItems.length;
  const main=mMode=='main';let L,par=-1;if(main)L=mItems;else{const m=mMode;mMode='main';try{L=menuList()}catch(e){L=konMain()}finally{mMode=m}par=KPAR(m)}
  $('konL').innerHTML=L.map((x,i)=>'<li '+(main?'data-i="'+i+'" ':'')+'class="'+(main&&i==mSel?'sel':(!main&&i==par?'par':''))+'">'+esc(x.l)+'<em>'+(KICO[x.l]||'◇')+'</em></li>').join('');$('konLT').textContent=k3x()?'Systemvalg':'TERMINAL';
@@ -3731,7 +3731,7 @@ try{I18.unshift(['🔁 Kanal-skifter (2 kanaler)','🔁 Channel flipper (2 chann
 /* ===== v6.9: tema-ur, konsol-lyd, konsol-pauseskærm, emblemer, verdenspas, seertal, I aften, I går-kanal, radio-billede, arkiv-valg, ugens kode ===== */
 try{
 const K=()=>!!(window.__konOn&&__konOn());
-const STY=['kon','kon2','kon3','kon4','kon5','kon6','kon7','kon8','kon9','kon10','kon11','kon12'],SN={kon:'GRØN',kon2:'RAV',kon3:'ATOM',kon4:'NEON',kon5:'KODE',kon6:'PANEL',kon7:'RØD',kon8:'PARK',kon9:'GRID',kon10:'STATION',kon11:'FRAGT',kon12:'TID'};
+const STY=['kon','kon2','kon3','kon4','kon5','kon6','kon7','kon8','kon9','kon10','kon11','kon12','kon13','kon14'],SN={kon:'GRØN',kon2:'RAV',kon3:'ATOM',kon4:'NEON',kon5:'KODE',kon6:'PANEL',kon7:'RØD',kon8:'PARK',kon9:'GRID',kon10:'STATION',kon11:'FRAGT',kon12:'TID',kon13:'HS/M 902',kon14:'SKITSE'};
 const nop=()=>{};const go=m=>()=>{mMode=m;mSel=0;renderMenu()};
 const dkey=()=>{const d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
 const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
@@ -3848,7 +3848,7 @@ const nop=()=>{};const go=m=>()=>{mMode=m;mSel=0;renderMenu()};
 const scr=()=>$('menu').parentElement;
 /* --- ramme + ambilight --- */
 const FR=[['off','FRA'],['m','METAL'],['r','TRÆ'],['w','HVID']];
-const AMC={kon:['#3dff7a','#ffcf96','#0f5a2a'],kon2:['#ffb347','#ffdba6','#7a4a10'],kon3:['#7dff7a','#ffd23f','#0d3317'],kon4:['#ff2d6e','#00a8ff','#3a6dff'],kon5:['#2fdc4a','#b9ffb2','#0a5a1a'],kon6:['#2f7bff','#c8203a','#ffb23f'],kon7:['#ff2a1a','#8a0d06','#ff6a3a'],kon8:['#7dff7a','#3a5a3e','#dbe7c9'],kon9:['#00c8ff','#ff9a2e','#1a3aff'],kon10:['#8be36a','#e8f0a0','#1a4a1c'],kon11:['#f1e9a6','#8a8a30','#d8c060'],kon12:['#ff9a2e','#ff3b2e','#3dff6a']};
+const AMC={kon:['#3dff7a','#ffcf96','#0f5a2a'],kon2:['#ffb347','#ffdba6','#7a4a10'],kon3:['#7dff7a','#ffd23f','#0d3317'],kon4:['#ff2d6e','#00a8ff','#3a6dff'],kon5:['#2fdc4a','#b9ffb2','#0a5a1a'],kon6:['#2f7bff','#c8203a','#ffb23f'],kon7:['#ff2a1a','#8a0d06','#ff6a3a'],kon8:['#7dff7a','#3a5a3e','#dbe7c9'],kon9:['#00c8ff','#ff9a2e','#1a3aff'],kon10:['#8be36a','#e8f0a0','#1a4a1c'],kon11:['#f1e9a6','#8a8a30','#d8c060'],kon12:['#ff9a2e','#ff3b2e','#3dff6a'],kon13:['#8fe39a','#d9ffd8','#2e6b3c'],kon14:['#222','#555','#999']};
 function frApply(){const H=document.documentElement;const f=IS_WEB?'off':(st.tvf||'off');H.classList.toggle('tvf',f!='off');H.classList.toggle('tvf-r',f=='r');H.classList.toggle('tvf-w',f=='w');let a=$('amb');if(!a){a=document.createElement('div');a.id='amb';a.innerHTML='<i></i>';document.body.insertBefore(a,document.body.firstChild)}
  const c=CHANNELS[st.ch];const P=AMC[st.menuStyle]||[(c&&c.color)||'#2f7bff','#ff6a3a','#ffd23f'];const i=a.firstChild;i.style.setProperty('--c1',(c&&c.color)||P[0]);i.style.setProperty('--c2',P[1]);i.style.setProperty('--c3',P[2]);i.style.opacity=st.on&&st.amb!==false?'.85':'0'}
 setInterval(()=>{try{frApply()}catch(e){}},3000);setTimeout(()=>{try{frApply()}catch(e){}},500);
@@ -4977,6 +4977,85 @@ document.head.appendChild(cs);if(IS_WEB){const w=document.createElement('style')
   window.__webFix={wake,get wl(){return wl},get pill(){return !!pill}};
  }
 }
+
+/* === v84: to nye konsol-menustile efter SefBloods tegninger – HS/M 902 (grøn grid) og SKITSE (blyant) === */
+{const css=`
+#kon.k13{--a:#9ff0a8;--b:#8fe39a;--y:#cfffd2;--bg0:#0b2416;--bg1:#123522;color:#a6f0b0;font-family:"DejaVu Sans Mono",Consolas,monospace;
+ background:linear-gradient(rgba(143,227,154,.07) 1px,transparent 1px) 0 0/calc(var(--u)*6) calc(var(--u)*6),linear-gradient(90deg,rgba(143,227,154,.07) 1px,transparent 1px) 0 0/calc(var(--u)*6) calc(var(--u)*6),radial-gradient(ellipse at 50% 40%,#16402a,#0a2014 75%)!important}
+#kon.k13 .kb3,#kon.k13 .ko3{color:#b9f5c0;text-shadow:0 0 .35em rgba(143,227,154,.45);-webkit-text-stroke:0;letter-spacing:.06em}
+#kon.k13 .ks3{color:#7fcf8a;letter-spacing:.08em}
+#kon.k13 .kL,#kon.k13 .kR{border:calc(var(--u)*.28) solid #5fae6c;border-radius:calc(var(--u)*1.4);background:rgba(10,36,22,.72);box-shadow:0 0 calc(var(--u)*1.6) rgba(143,227,154,.18),inset 0 0 calc(var(--u)*2) rgba(143,227,154,.06)}
+#kon.k13 .kL li{border:calc(var(--u)*.2) solid #3f7d4c;border-radius:calc(var(--u)*.7);margin:0 0 calc(var(--u)*.6);background:rgba(18,53,34,.8);color:#bdf5c4}
+#kon.k13 .kL li::before{content:"▶ ";color:#8fe39a}
+#kon.k13 .kL li.sel,#kon.k13 .kL li.on{background:linear-gradient(90deg,#2e6b3c,#1d4a2a)!important;color:#eaffea!important;border-color:#9ff0a8;box-shadow:0 0 calc(var(--u)*1.2) rgba(159,240,168,.35)}
+#kon.k13 .kL li.sel::before,#kon.k13 .kL li.on::before{content:"▼ "}
+#kon.k13 .kL h3,#kon.k13 .kR h3{color:#9ff0a8;letter-spacing:.06em}
+#kon.k13 .kR li{color:#a6f0b0}#kon.k13 .kR li.sel{background:#2e6b3c;color:#fff}
+#kon.k14{--a:#1c1c1c;--b:#1c1c1c;--y:#d9d9d9;--bg0:#f6f5f1;--bg1:#ecebe6;color:#1c1c1c;font-family:"DejaVu Sans Mono",Consolas,monospace;
+ background:repeating-linear-gradient(0deg,transparent 0 calc(var(--u)*6 - 1px),rgba(0,0,0,.05) calc(var(--u)*6 - 1px) calc(var(--u)*6)),#f6f5f1!important}
+#kon.k14 .kb3,#kon.k14 .ko3,#kon.k14 .ks3{color:#111;text-shadow:none;-webkit-text-stroke:0;letter-spacing:.05em}
+#kon.k14 .kb3{border-bottom:2px solid #222;box-shadow:0 3px 0 -1px rgba(0,0,0,.35)}
+#kon.k14 .kL,#kon.k14 .kR{border:2px solid #222;border-radius:calc(var(--u)*1.2);background:#fbfaf7;box-shadow:3px 3px 0 rgba(0,0,0,.18),-1px -1px 0 rgba(0,0,0,.25)}
+#kon.k14 .kL li{border:1.5px solid #333;margin:0 0 calc(var(--u)*.6);background:#fff;color:#111;box-shadow:2px 2px 0 rgba(0,0,0,.15)}
+#kon.k14 .kL li::before{content:"▶ "}
+#kon.k14 .kL li.sel,#kon.k14 .kL li.on{background:repeating-linear-gradient(45deg,#e6e6e6 0 4px,#fff 4px 8px)!important;color:#000!important;border-width:2.5px}
+#kon.k14 .kL li.sel::before,#kon.k14 .kL li.on::before{content:"▼ "}
+#kon.k14 .kL h3,#kon.k14 .kR h3{color:#111;text-decoration:underline}
+#kon.k14 .kR li{color:#222}#kon.k14 .kR li.sel{background:#222;color:#fff}
+
+#kon.k13 li.sel,#kon.k13 li.on{background:#2e6b3c!important;color:#f2fff2!important}
+#kon.k13 .kL li,#kon.k14 .kL li{justify-content:flex-start!important;text-align:left!important}
+#kon.k14 *{color:#151515!important;text-shadow:none!important;border-color:#222!important}
+#kon.k14 li.sel,#kon.k14 li.on{background:repeating-linear-gradient(45deg,#d4d4d4 0 4px,#fff 4px 8px)!important;color:#000!important}
+#kon.k14 svg,#kon.k14 canvas,#kon.k14 img{filter:grayscale(1) brightness(.25) contrast(1.4)!important}
+#kon.k14::before,#kon.k14::after{opacity:.12!important}
+`;const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)}
+
+/* === v85: Holte Dør (telefon-fjernbetjening) kan skifte menu-stil === */
+{try{RC_KEYS.push('mstyle')}catch(e){}
+ const _ka=window.KE_act;window.KE_act=function(a){if(a!=='mstyle')return _ka.apply(this,arguments);
+  try{if(!st.on)return;konCycle();if(!menuOpen())openMenu();const n=(window.__konName&&__konName())||st.menuStyle;
+   try{toast('🎨 Menu-stil: '+n)}catch(e){try{osd('🎨 '+n)}catch(x){}}}catch(e){}}}
+
+
+/* ===== v8.8.0: stabilitet – livscyklus, stille genopretning efter nedbrud ===== */
+try{
+(function(){
+ const HB='hsHB';
+ const rd=()=>{try{return JSON.parse(localStorage.getItem(HB)||'null')}catch(e){return null}};
+ const wr=(clean)=>{try{localStorage.setItem(HB,JSON.stringify({t:Date.now(),on:!!st.on,clean:clean?1:0}))}catch(e){}};
+ /* 1. Var sidste kørsel et nedbrud? (WebView-rendereren døde -> Android genskabte appen) */
+ const last=rd();const rec=!window.__WEB&&!!(last&&!last.clean&&last.on&&Date.now()-last.t<60000);
+ window.__hsRecovered=rec;
+ if(rec){
+  try{const a=JSON.parse(localStorage.getItem('hsCrash')||'[]');a.push(Date.now());while(a.length>20)a.shift();localStorage.setItem('hsCrash',JSON.stringify(a))}catch(e){}
+  try{logErr('v8.8: appen blev genstartet efter et nedbrud – fortsætter stille')}catch(e){}
+  /* ingen BIOS-opstart og ingen "TV er slukket"-skærm: tilbage til kanalen med det samme */
+  const hadK=Object.prototype.hasOwnProperty.call(st,'kboot'),oldK=st.kboot;st.kboot=false;
+  try{$('offMsg').style.display='none'}catch(e){}
+  setTimeout(()=>{try{if(!st.on)power0()}catch(e){}},120);
+  setTimeout(()=>{if(hadK)st.kboot=oldK;else delete st.kboot},1500);
+ }
+ /* 2. Livsnerve: skrives hvert 10. sek. mens appen kører */
+ wr(0);setInterval(()=>wr(0),10000);
+ /* 3. Androids livscyklus (onPause/onResume) får sin egen vej – må aldrig nå "Pause med reklamer" eller et åbent vindue */
+ const lifePause=()=>{try{if(PZ){PZ=null}}catch(e){}
+  try{ACT.pause()}catch(e){}
+  try{window.jsHide&&jsHide()}catch(e){}
+  try{bgmStop()}catch(e){}
+  try{resSave()}catch(e){}
+  try{save()}catch(e){}
+  wr(1)};
+ const lifeResume=()=>{wr(0);try{if(modal)return}catch(e){}try{ACT.resume()}catch(e){}};
+ const install=()=>{const o=window.KE_act;if(typeof o!='function'||o.__life)return;
+  const f=function(a){if(a=='pause'){lifePause();return}if(a=='resume'){lifeResume();return}return o.apply(this,arguments)};f.__life=1;window.KE_act=f};
+ setTimeout(install,400);setTimeout(install,2500);
+ /* 4. Afslut med Tilbage = rent farvel (ikke et nedbrud) */
+ /* v8.9: Tilbage lukker kun appen ved andet tryk inden for 3 sek. */
+ let exitArm=0;
+ setTimeout(()=>{const kb=window.KE_back;if(typeof kb!='function'||kb.__life)return;const f=function(){const r=kb.apply(this,arguments);if(r=='exit'){if(Date.now()-exitArm>3000){exitArm=Date.now();try{showOsdMsg(L75('TRYK TILBAGE IGEN FOR AT LUKKE','PRESS BACK AGAIN TO EXIT','PULSA ATRÁS OTRA VEZ PARA SALIR'))}catch(e){}return 'ok'}wr(1)}else exitArm=0;return r};f.__life=1;window.KE_back=f},450);
+})();
+}catch(e){try{logErr('v8.8: '+e.message)}catch(_){}}
 
 }
 </script>
