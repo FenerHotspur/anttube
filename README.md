@@ -10,7 +10,7 @@ Holte Station gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til é
 > LINK AKTIV · SIGNAL: STÆRKT · DATAPAKKER: SIKRE
 ```
 
-### ▶ [Åbn Holte Station Web](https://fenerhotspur.github.io/anttube/)  ·  ⬇ [Hent Android-APK v8.6.1](https://github.com/FenerHotspur/anttube/releases/tag/v8.6.1)
+### ▶ [Åbn Holte Station Web](https://fenerhotspur.github.io/anttube/)  ·  ⬇ [Hent Android-APK v8.9.1](https://fenerhotspur.github.io/anttube/download/HolteStation-v8.9.1-gh.apk) (stabilitet: ingen genstart, PAUSE-tast, dobbelt TILBAGE)  ·  [v8.6.1](https://github.com/FenerHotspur/anttube/releases/tag/v8.6.1)
 
 ---
 
