@@ -742,7 +742,7 @@ html.th-midnat:after{z-index:3}
 <div id="wNav"><button data-n="back">‹ TILBAGE</button><button data-n="close" class="x">✕</button></div>
 
 <div id="gn"><b>🌙 GODNAT · tryk en tast for at stoppe</b></div><div id="wr"></div>
-<div id="pairbox"><h3>📱 TELEFON VIL FORBINDE</h3><div>Skriv denne kode i AntTube Remote:</div><div class="pc" id="pairCode"></div><p>Lukker af sig selv om <span id="pairS">60</span> sek.</p></div>
+<div id="pairbox"><h3>📱 TELEFON VIL FORBINDE</h3><div>Skriv denne kode i Holte Dør:</div><div class="pc" id="pairCode"></div><p>Lukker af sig selv om <span id="pairS">60</span> sek.</p></div>
 <div class="room" id="room">
  <header><h1>Holte Station</h1><p>Danish retro TV, your own channels and a real daily schedule on Holte Station 1.</p></header>
  <main class="set">
@@ -2299,7 +2299,7 @@ function i18(t){const L=st.lang;if(!t||!/[A-Za-zÆØÅæøå]/.test(t))return t;
  for(const x of I18X){if(x[1]===null){o=o.replace(x[0],(m,d,r)=>I18D[L][d]+' '+r)}else o=o.replace(x[0],k==1?x[1]:x[2])}
  return o}
 const I18O=new WeakMap(),I18V=new WeakMap();let I18busy=false;
-function i18node(n){if(n.nodeType!==3)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||(p.closest&&p.closest('#ticker .tk,.third .t,#mlist li .r[data-raw]')))return;
+function i18node(n){if(n.nodeType!==3)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||(p.closest&&p.closest('[data-noi18],#ticker .tk,.third .t,#mlist li .r[data-raw]')))return;
  const cur=n.data;if(I18V.get(n)===cur)return;const src=cur;const out=i18(src);if(out!==src){I18O.set(n,src);I18V.set(n,out);n.data=out}}
 function i18walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())i18node(n)}
 function i18restore(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const o=I18O.get(n);if(o!=null&&I18V.get(n)===n.data){n.data=o;I18V.delete(n)}}}
@@ -2991,7 +2991,7 @@ const _tx57=ttxExtra;ttxExtra=function(P,ln,raw,pad,W){
   let n=0;for(const e of DAG.ev){const L=wrap(e.t,33);ln(' '+e.y,'y');L.slice(0,2).forEach(x=>ln('   '+x,'w'));if(++n>=6)break}ln('');ln(' Se klip fra dagen: kanalen "Det skete i dag"','c');return 1}
  if(P==150){ln(' DANSK TV-HISTORIE','g');ln('');TVH.forEach(h=>raw('<span class="c">'+esc(pad(' '+h[1]+' '+'.'.repeat(Math.max(2,30-h[1].length)),34))+'</span><span class="y">'+h[0]+'</span>'));ln('');ln(' Tast siden · OK på en side skifter','c');ln(' TV-kabinet og tidsmaskine til årtiet','c');return 1}
  const h=TVH.find(x=>x[0]==P);if(h){ln(' DANSK TV-HISTORIE · '+h[1].toUpperCase(),'g');ln('');h[4].forEach(x=>ln(' '+x,'w'));ln('');ln(' OK = skru tiden tilbage til '+h[1],'y');ln(' ◀ ▶ forrige / næste årti','c');return 1}
- if(P==304){ln(' FAMILIEQUIZ · BUZZ PÅ TELEFONEN','g');const ps=Object.entries(FQ.pl);ln(ps.length?' '+ps.map(([n,p])=>n+' '+p).join('  ').slice(0,37):' Åbn AntTube Remote · tryk 🔔 BUZZ','y');ln('');
+ if(P==304){ln(' FAMILIEQUIZ · BUZZ PÅ TELEFONEN','g');const ps=Object.entries(FQ.pl);ln(ps.length?' '+ps.map(([n,p])=>n+' '+p).join('  ').slice(0,37):' Åbn Holte Dør · tryk 🔔 BUZZ','y');ln('');
   const q=FQ.P[FQ.i];if(!FQ.P.length||!q){ln(FQ.P.length?' SLUT! Vinder: '+((ps.sort((a,b)=>b[1]-a[1])[0]||['-'])[0]):' Tryk OK for at starte','w');ln('');ln(' Uden telefon: tast 1-4 på fjernbetj.','c');return 1}
   ln(' Spørgsmål '+(FQ.i+1)+' af '+FQ.P.length,'c');wrap(q[0],37).forEach(x=>ln(' '+x,'w'));ln('');
   q[1].forEach((o,k)=>{const c=FQ.ans>=0?(k==q[2]?'g':'c'):'w';ln(' '+'ABCD'[k]+' / '+(k+1)+'  '+o,c)});ln('');
@@ -3035,7 +3035,7 @@ renumber();
 try{
 const MEM={m:null,mt:0,p:0,pt:0},FRESH=15*60e3;
 try{Object.assign(MEM,JSON.parse(localStorage.getItem('menuMem')||'{}'))}catch(e){}
-const memSave=()=>{try{localStorage.setItem('menuMem',JSON.stringify(MEM))}catch(e){}};
+const memSave=()=>{clearTimeout(memSave.t);memSave.t=setTimeout(()=>{try{localStorage.setItem('menuMem',JSON.stringify(MEM))}catch(e){}},400)};
 {const _rm=renderMenu;renderMenu=function(){const r=_rm.apply(this,arguments);try{if(mItems&&mItems[mSel]){MEM.m={mode:mMode,sel:mSel,l:mItems[mSel].l};MEM.mt=Date.now();memSave()}}catch(e){}return r}}
 {const _om=openMenu;openMenu=function(){const M=MEM.m,MT=MEM.mt;const r=_om.apply(this,arguments);try{if(M&&Date.now()-MT<FRESH&&menuOpen()){const prev=mMode;mMode=M.mode;let L=[];try{L=menuList()}catch(e){L=[]}if(L.length){const i=L.findIndex(x=>x&&x.l==M.l);mSel=i>=0?i:Math.min(M.sel,L.length-1);renderMenu()}else{mMode=prev;renderMenu()}}}catch(e){}return r}}
 {const _td=ttxDraw;ttxDraw=function(){const r=_td.apply(this,arguments);try{if(modal&&modal.t=='ttx'&&!modal.buf&&modal.page){MEM.p=modal.page;MEM.pt=Date.now();memSave()}}catch(e){}return r}}
@@ -3323,7 +3323,7 @@ function pongLoop(){if(!modal||modal.t!='pong')return;gRaf=requestAnimationFrame
   if(PG.bx>610&&PG.bx<622&&PG.by>PG.y[1]-6&&PG.by<PG.y[1]+66&&PG.vx>0){PG.vx=-PG.vx*1.06;PG.vy+=(PG.by-PG.y[1]-30)/9;try{beep(.05)}catch(e){}}
   if(PG.bx<-10||PG.bx>650){PG.s[PG.bx<0?1:0]++;if(Math.max(...PG.s)>=7)PG.over=1;PG.bx=320;PG.by=180;PG.vx=4*(PG.bx<0?1:-1)*(Math.random()<.5?1:-1);PG.vy=(Math.random()*4-2)}}
  gx.fillStyle='#000';gx.fillRect(0,0,640,360);gx.fillStyle='#fff';for(let y=4;y<360;y+=24)gx.fillRect(318,y,4,12);gx.fillRect(18,PG.y[0],10,60);gx.fillRect(612,PG.y[1],10,60);gx.fillRect(PG.bx-5,PG.by-5,10,10);gx.font='48px monospace';gx.textAlign='center';gx.fillText(PG.s[0],250,56);gx.fillText(PG.s[1],390,56);
- gx.font='16px monospace';gx.fillText(PG.over?'SPILLER '+(PG.s[0]>PG.s[1]?1:2)+' VANDT · OK = NYT SPIL':'Telefon: AntTube Remote → 🕹 Pong · TV: ▲▼ = spiller 1'+(n-PG.last[1]>8000?' · spiller 2 = TV':''),320,348)}
+ gx.font='16px monospace';gx.fillText(PG.over?'SPILLER '+(PG.s[0]>PG.s[1]?1:2)+' VANDT · OK = NYT SPIL':'Telefon: Holte Dør → 🕹 Pong · TV: ▲▼ = spiller 1'+(n-PG.last[1]>8000?' · spiller 2 = TV':''),320,348)}
 function pongKey(a){if(a=='up')pongMove(1,-1);else if(a=='down')pongMove(1,1);else if(a=='ok'&&PG.over)pongOpen();else if(a=='back'||a=='menu')closeModal()}
 {const _mk=modalKey;modalKey=function(a){if(modal&&modal.t=='ant')return antKey(a);if(modal&&modal.t=='pong')return pongKey(a);return _mk.apply(this,arguments)}}
 window.__pong=pongMove;
@@ -3562,13 +3562,13 @@ const RAIN={t:0,c:null};
 function konRain(){const k=$('kon');if(!k)return;let c=RAIN.c;if(!c){c=RAIN.c=document.createElement('canvas');c.id='konRain';k.insertBefore(c,k.firstChild)}
  const on=st.menuStyle==='kon5'&&menuOpen();c.style.display=st.menuStyle==='kon5'?'block':'none';if(!on){clearInterval(RAIN.t);RAIN.t=0;return}if(RAIN.t)return;
  const W=c.width=320,Hh=c.height=180,fs=9,cols=Math.floor(W/fs);const y=Array.from({length:cols},()=>Math.random()*Hh/fs|0);const x=c.getContext('2d');x.fillStyle='#010a04';x.fillRect(0,0,W,Hh);const CH='0123456789ABCDEFXYZ+-*=<>|:.#@$%&';
- RAIN.t=setInterval(()=>{if(!menuOpen()||st.menuStyle!=='kon5'){clearInterval(RAIN.t);RAIN.t=0;return}x.fillStyle='rgba(1,10,4,.16)';x.fillRect(0,0,W,Hh);x.font=fs+'px monospace';for(let i=0;i<cols;i++){x.fillStyle=Math.random()<.08?'#d8ffd0':'#2fdc4a';x.fillText(CH[Math.random()*CH.length|0],i*fs,y[i]*fs);if(y[i]*fs>Hh&&Math.random()>.94)y[i]=0;y[i]++}},90)}
+ RAIN.t=setInterval(()=>{if(!menuOpen()||st.menuStyle!=='kon5'){clearInterval(RAIN.t);RAIN.t=0;return}x.fillStyle='rgba(1,10,4,.16)';x.fillRect(0,0,W,Hh);x.font=fs+'px monospace';for(let i=0;i<cols;i++){x.fillStyle=Math.random()<.08?'#d8ffd0':'#2fdc4a';x.fillText(CH[Math.random()*CH.length|0],i*fs,y[i]*fs);if(y[i]*fs>Hh&&Math.random()>.94)y[i]=0;y[i]++}},150)}
 function konSize(){const k=$('kon');if(!k)return;const r=$('menu').getBoundingClientRect();if(!r.height)return;k.style.setProperty('--u',(Math.min(r.height,r.width*.5625)/100).toFixed(3)+'px');k.classList.toggle('nar',r.width<r.height*1.05)}
 window.addEventListener('resize',()=>{try{konSize()}catch(e){}});
 function konRender(){const k=konEl();k.className=({kon2:'k2',kon3:'k3',kon4:'k3 k4',kon5:'k3 k5',kon6:'k3 k6',kon7:'k3 k4 k7',kon8:'k3 k8',kon9:'k3 k9',kon10:'k3 k10',kon11:'k3 k11',kon12:'k3 k12',kon13:'k3 k13',kon14:'k3 k14'})[st.menuStyle]||'k1';konHead(k);konHtml();konSize();konRain();
  mItems=menuList();if(!mItems.length)mItems=[{l:'(tom)',a:nop}];mSel=(mSel+mItems.length)%mItems.length;
- const main=mMode=='main';let L,par=-1;if(main)L=mItems;else{const m=mMode;mMode='main';try{L=menuList()}catch(e){L=konMain()}finally{mMode=m}par=KPAR(m)}
- $('konL').innerHTML=L.map((x,i)=>'<li '+(main?'data-i="'+i+'" ':'')+'class="'+(main&&i==mSel?'sel':(!main&&i==par?'par':''))+'">'+esc(x.l)+'<em>'+(KICO[x.l]||'◇')+'</em></li>').join('');$('konLT').textContent=k3x()?'Systemvalg':'TERMINAL';
+ const main=mMode=='main';let L,par=-1;if(main)L=mItems;else{const m=mMode;mMode='main';try{L=menuList()}catch(e){L=konMain()}finally{mMode=m}par=window.__ksPar?__ksPar(m,KPAR(m)):KPAR(m)}
+ $('konL').innerHTML=L.map((x,i)=>'<li '+(main?'data-i="'+i+'" ':'')+'class="'+(main&&i==mSel?'sel':(!main&&i==par?'par':''))+(x.ks?' ks':x.kc?' kc':'')+'">'+esc(x.l)+'<em>'+(KICO[x.l]||'◇')+'</em></li>').join('');$('konLT').textContent=k3x()?'Systemvalg':'TERMINAL';
  const G={};try{for(const x of rcGuide())G[x[0]]=x[3]}catch(e){}
  let h='',title='';
  if(main){title=k3x()?'Kanalliste / Feed list':'Kanalliste (Channels)';const c0=CHANNELS[st.ch];const V=CHANNELS.filter(c=>vis(c)&&!c.list&&!c.tmp&&(!c.ero||eroOK));const i0=Math.max(0,V.indexOf(c0));const W=k3x()?6:8;const a=Math.max(0,Math.min(i0-3,V.length-W));
@@ -4782,9 +4782,10 @@ const DKLBL=()=>L75('🇩🇰 Danske videosider','🇩🇰 Danish video sites','
  k=it.findIndex(x=>x&&x.l=='Arkiv / Bånd');if(k<0){k=it.findIndex(x=>x&&x.l=='Indstillinger');if(k>=0)k--}if(k>=0&&it.some(x=>x&&x.l=='Systemdata'))it.splice(k+1,0,{l:DKLBL(),dk84:1,a:dkOpen})}catch(x){}return it}}
 try{const _tg=tmGo;tmGo=function(pg){if(+pg==335){dkOpen();return}return _tg.apply(this,arguments)}}catch(x){}
 /* v8.5.3 · konsol-menuer: venstre liste skal altid passe (Indstillinger må ikke forsvinde bag infoboksen) */
-{const kfit=()=>{try{const L=document.querySelector('#kon .kL');if(!L||!L.offsetParent)return;L.style.fontSize='';L.style.lineHeight='';let f=1;
- while(L.scrollHeight>L.clientHeight+1&&f>0.8){f=Math.round((f-0.04)*100)/100;L.style.fontSize=f+'em';L.style.lineHeight=(1.05+0.15*f).toFixed(2)}
- const s=L.querySelector('li.sel,li.on');if(s&&L.scrollHeight>L.clientHeight+1){const t=s.offsetTop-L.offsetTop;if(t+s.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=t+s.offsetHeight-L.clientHeight;else if(t<L.scrollTop)L.scrollTop=t}}catch(e){}};
+{let KK='',KO=false;const kfit=()=>{try{const L=document.querySelector('#kon .kL');if(!L||!menuOpen()||!/^kon/.test(st.menuStyle||''))return;
+ const key=[st.menuStyle,innerWidth,innerHeight,st.lang,L.querySelectorAll('li').length,(document.fonts&&document.fonts.status)||''].join('|');
+ if(key!==KK){L.style.fontSize='';L.style.lineHeight='';let f=1;while(L.scrollHeight>L.clientHeight+1&&f>0.8){f=Math.round((f-0.04)*100)/100;L.style.fontSize=f+'em';L.style.lineHeight=(1.05+0.15*f).toFixed(2)}KO=L.scrollHeight>L.clientHeight+1;KK=key}
+ if(!KO)return;const s=L.querySelector('li.sel,li.on');if(s){const t=s.offsetTop-L.offsetTop;if(t+s.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=t+s.offsetHeight-L.clientHeight;else if(t<L.scrollTop)L.scrollTop=t}}catch(e){}};
  const _rm=renderMenu;renderMenu=function(){const r=_rm.apply(this,arguments);kfit();return r};window.__kfit=kfit}
 window.dkOpen=dkOpen;window.__dkS=DK;window.__DKS=DKS;
 {const cs=document.createElement('style');cs.textContent=
@@ -5056,6 +5057,111 @@ try{
  setTimeout(()=>{const kb=window.KE_back;if(typeof kb!='function'||kb.__life)return;const f=function(){const r=kb.apply(this,arguments);if(r=='exit'){if(Date.now()-exitArm>3000){exitArm=Date.now();try{showOsdMsg(L75('TRYK TILBAGE IGEN FOR AT LUKKE','PRESS BACK AGAIN TO EXIT','PULSA ATRÁS OTRA VEZ PARA SALIR'))}catch(e){}return 'ok'}wr(1)}else exitArm=0;return r};f.__life=1;window.KE_back=f},450);
 })();
 }catch(e){try{logErr('v8.8: '+e.message)}catch(_){}}
+
+
+/* ===== v9.0.0: hurtig menu, søgning på TV'et, forbindelsestest, HS/M-sektioner ===== */
+try{
+/* --- oversættelse huskes (samme tekst oversættes ikke igen ved hvert tastetryk) --- */
+{const _i=i18;let M=new Map(),L='';i18=function(t){if(typeof t!='string'||t.length>160)return _i.apply(this,arguments);if(L!==st.lang){M=new Map();L=st.lang}let v=M.get(t);if(v===undefined){v=_i.apply(this,arguments);if(M.size>4000)M=new Map();M.set(t,v)}return v}}
+/* --- søgning på TV'et + forbindelsestest (egen brugerflade, fælles D-pad-motor: nærmeste felt i retningen) --- */
+{const TX=()=>({title:L75('Søg','Search','Buscar'),hint:L75('Kanaler, programmer og danske videosider','Channels, programmes and Danish video sites','Canales, programas y webs danesas'),ph:L75('Skriv en titel eller kanal','Type a title or channel','Escribe un título o canal'),del:L75('Slet','Delete','Borrar'),space:L75('Mellemrum','Space','Espacio'),clr:L75('Ryd','Clear','Limpiar'),recent:L75('Seneste søgninger','Recent searches','Búsquedas recientes'),forget:L75('Slet historik','Clear history','Borrar historial'),start:L75('Skriv de første bogstaver, så viser vi kanaler og programmer med det samme.','Type the first letters and channels and programmes appear right away.','Escribe las primeras letras y verás canales y programas.'),wait:L75('Gør programoversigten klar …','Preparing the programme index …','Preparando el índice …'),none:L75('Ingen resultater for “{q}”','No results for “{q}”','Sin resultados para “{q}”'),none2:L75('Prøv et kortere ord eller en anden stavemåde.','Try a shorter word or another spelling.','Prueba con una palabra más corta.'),hit:L75('resultat','result','resultado'),hits:L75('resultater','results','resultados'),top:L75('viser de {n} bedste','showing the best {n}','mostrando los {n} mejores'),live:'LIVE',chan:L75('KANAL','CHANNEL','CANAL'),prog:L75('PROGRAM','PROGRAMME','PROGRAMA'),site:'WEBSITE',h:L75('t','h','h'),m:'min',net:L75('Forbindelsestest','Connection test','Prueba de conexión'),nethint:L75('OK = test igen · Tilbage = luk','OK = test again · Back = close','OK = repetir · Atrás = cerrar'),link:L75('Netværk på enheden','Device network','Red del dispositivo'),on:L75('Tilsluttet','Connected','Conectado'),off:L75('Afbrudt','Disconnected','Desconectado'),fail:L75('Intet svar','No answer','Sin respuesta'),crash:L75('Uventede genstarter (7 dage)','Unexpected restarts (7 days)','Reinicios inesperados (7 días)'),errs:L75('Fejl i loggen','Errors in the log','Errores en el registro'),run:L75('Tester …','Testing …','Probando …'),sumok:L75('Forbindelsen er god.','The connection is good.','La conexión es buena.'),sumslow:L75('Forbindelsen virker, men er langsom. Videoer kan være længe om at starte.','The connection works but is slow. Videos may take a while to start.','La conexión funciona, pero es lenta.'),sumpart:L75('Nogle kilder svarer ikke. Kanaler fra de kilder virker måske ikke lige nu.','Some sources do not answer. Channels from them may not work right now.','Algunas fuentes no responden.'),sumbad:L75('Ingen af kilderne svarer. Tjek wifi eller router.','None of the sources answer. Check wifi or router.','Ninguna fuente responde. Revisa el wifi.'),lost:L75('Ingen internetforbindelse – kanalen fortsætter, når nettet er tilbage','No internet – the channel resumes when the connection returns','Sin internet – el canal seguirá cuando vuelva'),back:L75('Internettet er tilbage','The internet is back','Internet ha vuelto')});const T=new Proxy({},{get:(_,k)=>TX()[k]});
+ const SO={q:'',ix:null,ixT:0,res:[],n:0,fk:'',t:0,from:null,busy:0,net:null};
+ const fold=t=>String(t||'').toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const nm=t=>{try{return i18(String(t||''))}catch(e){return String(t||'')}};
+ const dur=d=>{d=Math.round(d||0);if(!d||d>86400)return '';const h=Math.floor(d/3600),m=Math.round(d%3600/60);return h?h+' '+T.h+' '+m+' '+T.m:Math.max(1,m)+' '+T.m};
+ function el(){let e=$('sg9');if(e)return e;e=document.createElement('div');e.id='sg9';e.setAttribute('data-noi18','1');(mob()?document.body:screen).appendChild(e);
+  e.addEventListener('click',ev=>{const f=ev.target.closest('[data-f]');if(f){SO.fk=f.dataset.f;mark();act(SO.fk)}});
+  e.addEventListener('input',ev=>{if(ev.target.id=='sgI'){SO.q=ev.target.value.slice(0,40);soon()}});return e}
+ const mob=()=>IS_WEB&&(innerWidth<900||('ontouchstart' in window));
+ /* indeks: kanaler + programtitler. Bygges i små bidder, så fjernbetjeningen aldrig venter */
+ function index(done){if(SO.ix&&Date.now()-SO.ixT<30*60000&&SO.ixL==st.lang&&SO.ixP==st.prof){done&&done();return}
+  if(SO.busy)return;SO.busy=1;const L=[],seen=new Set(),C=CHANNELS.map((c,i)=>[c,i]).filter(x=>vis(x[0])&&!x[0].ero);let p=0;
+  for(const [c,i] of C){const t=nm(c.name);L.push({ty:'c',t,c:i,s:'CH-'+String(c.no).padStart(2,'0'),f:fold(t+' '+c.name+' '+c.no),live:!!c.live})}
+  for(const x of (window.__DKS&&(__DKS.all||(Array.isArray(__DKS)?__DKS:0)))||(typeof DKD!='undefined'?DKD:[])){if(x&&x.n)L.push({ty:'w',t:x.n,w:x,s:String(x.u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),f:fold(x.n+' '+(x.u||''))})}
+  const step=()=>{const t0=performance.now();while(p<C.length&&performance.now()-t0<12){const [c,i]=C[p++];for(const it of (c.items||[])){if(!it||it.k!='v'||it.px||!it.t||it.ero)continue;const k=it.yt||it.t;if(seen.has(k))continue;seen.add(k);L.push({ty:'v',t:String(it.t),it,c:i,s:nm(c.name)+(dur(it.d)?' · '+dur(it.d):''),f:fold(it.t)})}}
+   if(p<C.length)setTimeout(step,0);else{SO.ix=L;SO.ixT=Date.now();SO.ixL=st.lang;SO.ixP=st.prof;SO.busy=0;done&&done()}};step()}
+ function find(){const w=fold(SO.q).split(' ').filter(Boolean);if(!w.length||!SO.ix){SO.res=[];SO.n=0;return}
+  const a=[];for(const x of SO.ix){let ok=1;for(const y of w)if(x.f.indexOf(y)<0){ok=0;break}if(!ok)continue;const q=w.join(' ');a.push([(x.ty=='c'?0:x.ty=='w'?2:3)-(x.f.startsWith(q)?1.5:(' '+x.f).indexOf(' '+q)>=0?.7:0),x])}
+  a.sort((x,y)=>x[0]-y[0]);SO.n=a.length;SO.res=a.slice(0,30).map(x=>x[1])}
+ function soon(){clearTimeout(SO.t);SO.t=setTimeout(()=>{if(!modal||modal.t!='sg9')return;index(()=>{if(modal&&modal.t=='sg9'){find();drawRes()}});find();drawRes()},SO.ix?90:10);const q=$('sgQ');if(q)q.innerHTML=esc(SO.q)+'<i></i>'}
+ const KB=[[...'ABCDEF'],[...'GHIJKL'],[...'MNOPQR'],[...'STUVWX'],[...'YZÆØÅ0'],[...'123456'],['7','8','9','␣','⌫','✕']],KH='kA';
+ const lbl={'⌫':T.del,'␣':T.space,'✕':T.clr};
+ function draw(){const e=el();e.className='on'+(mob()?' mob':'');e.style.fontSize=mob()?'':Math.max(9,screen.clientHeight*.0245)+'px';
+  const kb=mob()?'<input id="sgI" type="search" autocomplete="off" placeholder="'+esc(T.ph)+'" value="'+esc(SO.q)+'">':'<div class="kb">'+KB.map((r,i)=>'<div>'+r.map(k=>'<b data-f="k'+esc(k)+'" class="'+(lbl[k]?'w':'')+'">'+esc(lbl[k]||k)+'</b>').join('')+'</div>').join('')+'</div>';
+  e.innerHTML='<div class="hd"><div class="h">'+esc(T.title)+'</div><span>'+esc(T.hint)+'</span>'+(mob()?'<b data-f="x">✕</b>':'')+'</div><div class="bd"><div class="lf">'+(mob()?'':'<div class="q" id="sgQ">'+esc(SO.q)+'<i></i></div>')+kb+'</div><div class="rt" id="sgR"></div></div>';
+  drawRes();if(!SO.fk||!node(SO.fk))SO.fk=KH;mark()}
+ const node=k=>{for(const n of el().querySelectorAll('[data-f]'))if(n.dataset.f===k)return n;return null};
+ function drawRes(){const r=$('sgR');if(!r)return;let h='';const H=st.sg9||[];
+  if(!fold(SO.q)){h=H.length?'<div class="s">'+esc(T.recent)+'</div><div class="ch">'+H.map((x,i)=>'<b data-f="h'+i+'">'+esc(x)+'</b>').join('')+'<b data-f="hx" class="g">'+esc(T.forget)+'</b></div>':'<p class="em">'+esc(T.start)+'</p>'}
+  else if(!SO.ix)h='<p class="em">'+esc(T.wait)+'</p>';
+  else if(!SO.res.length)h='<p class="em"><strong>'+esc(T.none.replace('{q}',SO.q.trim()))+'</strong>'+esc(T.none2)+'</p>';
+  else h='<div class="s">'+SO.n+' '+esc(SO.n==1?T.hit:T.hits)+(SO.n>SO.res.length?' · '+esc(T.top.replace('{n}',SO.res.length)):'')+'</div><div class="ls">'+SO.res.map((x,i)=>'<div data-f="r'+i+'" class="it '+x.ty+'"><em>'+esc(x.ty=='c'?(x.live?T.live:T.chan):x.ty=='w'?T.site:T.prog)+'</em><span>'+esc(x.t)+'</span><small>'+esc(x.s)+'</small></div>').join('')+'</div>';
+  r.innerHTML=h;if(SO.fk&&!node(SO.fk))SO.fk=SO.fk[0]=='r'||SO.fk[0]=='h'?(node('r0')?'r0':KH):SO.fk;mark()}
+ function mark(){const e=el();const o=e.querySelector('.fo');const n=node(SO.fk);if(o&&o!==n)o.classList.remove('fo');if(n){n.classList.add('fo');const p=n.closest('.ls,.nt');if(p){const t=n.offsetTop-p.offsetTop;if(t<p.scrollTop)p.scrollTop=t;else if(t+n.offsetHeight>p.scrollTop+p.clientHeight)p.scrollTop=t+n.offsetHeight-p.clientHeight}}}
+ function move(d){const c=node(SO.fk);if(!c){SO.fk=KH;mark();return true}const a=c.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;let best=null,bs=1e9;
+  for(const n of el().querySelectorAll('[data-f]')){if(n===c)continue;const b=n.getBoundingClientRect(),bx=b.left+b.width/2,by=b.top+b.height/2;let m,x;
+   if(d=='left'){if(b.right>a.left+2)continue;m=a.left-b.right;x=Math.max(0,Math.max(a.top,b.top)-Math.min(a.bottom,b.bottom))*4+Math.abs(by-ay)*.3}else if(d=='right'){if(b.left<a.right-2)continue;m=b.left-a.right;x=Math.max(0,Math.max(a.top,b.top)-Math.min(a.bottom,b.bottom))*4+Math.abs(by-ay)*.3}
+   else if(d=='up'){if(b.bottom>a.top+2)continue;m=(a.top-b.bottom)*2;x=Math.max(0,Math.max(a.left,b.left)-Math.min(a.right,b.right))*4+Math.abs(bx-ax)*.3}else{if(b.top<a.bottom-2)continue;m=(b.top-a.bottom)*2;x=Math.max(0,Math.max(a.left,b.left)-Math.min(a.right,b.right))*4+Math.abs(bx-ax)*.3}
+   if(m+x<bs){bs=m+x;best=n}}
+  if(best){SO.fk=best.dataset.f;mark();return true}return false}
+ function type(k){if(k=='⌫')SO.q=SO.q.slice(0,-1);else if(k=='✕')SO.q='';else if(k=='␣')SO.q=(SO.q+' ').replace(/^ +/,'').replace(/  +/g,' ');else if(SO.q.length<32)SO.q+=k;soon()}
+ function remember(){const q=SO.q.trim();if(q.length<2)return;const H=(st.sg9||[]).filter(x=>fold(x)!=fold(q));H.unshift(q);st.sg9=H.slice(0,8);try{save()}catch(e){}}
+ function act(f){if(!f)return;if(f=='x'){close();return}if(f=='hx'){st.sg9=[];try{save()}catch(e){}SO.fk=KH;drawRes();return}
+  if(f[0]=='k'){type(f.slice(1));return}
+  if(f[0]=='h'){SO.q=(st.sg9||[])[+f.slice(1)]||'';const i=$('sgI');if(i)i.value=SO.q;SO.fk='r0';soon();return}
+  if(f[0]=='r'){const x=SO.res[+f.slice(1)];if(!x)return;remember();if(x.ty=='w'){SO.from=null;close();try{dkOpen();DK.q='';DK.cat&&0;const i=(DK.L||[]).findIndex(y=>y.id==x.w.id);if(i>=0){DK.z='list';DK.li=i;dkDraw()}}catch(e){}return}
+   SO.from=null;close();if(!st.on)ACT.power();if(x.ty=='c'){setCh(x.c);return}
+   const c0=CHANNELS[st.ch];if(c0&&!c0.tmp)TMP.back=c0;const it=Object.assign({},x.it,{ytl:1,s:0});TMPCH.items=[it,{k:'mix',d:1,s:it.d||3600}];TMPCH.len=(it.d||3600)+1;const k=CHANNELS.indexOf(TMPCH);if(st.ch===k)play(0,0,true);else setCh(k)}}
+ function open(){SO.from=menuOpen()?{m:mMode,s:mSel}:null;try{closeMenu()}catch(e){}if(modal)closeModal();SO.q='';SO.res=[];SO.fk='';modal={t:'sg9'};draw();index(()=>{if(modal&&modal.t=='sg9')soon()});if(mob())setTimeout(()=>{const i=$('sgI');if(i)i.focus()},50)}
+ function hide(){const e=$('sg9');if(e){e.className='';e.innerHTML=''}clearTimeout(SO.t);if(SO.net){SO.net.stop=1;SO.net=null}}
+ function close(){hide();if(modal&&(modal.t=='sg9'||modal.t=='nt9'))modal=null;const f=SO.from;SO.from=null;if(f&&st.on){openMenu();mMode=f.m;mSel=f.s;renderMenu()}}
+ function key(a){try{lastKey=Date.now()}catch(e){}if(a=='menu'){SO.from=null;close();return}
+  if(modal.t=='nt9'){if(a=='back'||a=='left')close();else if(a=='ok'||a=='right')netRun();return}
+  if(a=='up'||a=='down'||a=='left'||a=='right'){if(!move(a)&&a=='left'&&SO.fk[0]!='k'){SO.fk=KH;mark()}return}
+  if(a=='ok'){act(SO.fk);return}if(/^d\d$/.test(a)){type(a[1]);return}
+  if(a=='back'){if(SO.fk[0]!='k'&&!mob()){SO.fk=KH;mark()}else if(SO.q&&!mob()){SO.q='';soon()}else close()}}
+ /* forbindelsestest: måler kun – ændrer intet */
+ const NET=[['YouTube','https://i.ytimg.com/generate_204'],['Internet Archive','https://archive.org/robots.txt'],['DR','https://www.dr.dk/robots.txt'],['TV 2 Regioner','https://www.tv2fyn.dk/robots.txt'],['GitHub','https://fenerhotspur.github.io/anttube/manifest.webmanifest']];
+ function netDraw(){const e=el();const N=SO.net;if(!N)return;e.className='on nett'+(mob()?' mob':'');e.style.fontSize=mob()?'':Math.max(9,screen.clientHeight*.0245)+'px';const row=(a,b,c)=>'<div class="rw '+(c||'')+'"><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>';
+  const cr=(()=>{try{return JSON.parse(localStorage.getItem('hsCrash')||'[]').filter(x=>Date.now()-x<7*864e5).length}catch(e){return 0}})();const er=(()=>{try{return (typeof errL!='undefined'?errL:JSON.parse(localStorage.getItem('errlog')||'[]')).length}catch(e){return 0}})();
+  e.innerHTML='<div class="hd"><div class="h">'+esc(T.net)+'</div><span>'+esc(T.nethint)+'</span>'+(mob()?'<b data-f="x">✕</b>':'')+'</div><div class="nt">'+row(T.link,navigator.onLine===false?T.off:T.on,navigator.onLine===false?'bad':'ok')+NET.map((x,i)=>{const r=N.r[i];return row(x[0],r==null?'…':r<0?T.fail:r+' ms',r==null?'':r<0?'bad':r>1500?'slow':'ok')}).join('')+row(T.crash,String(cr),cr?'slow':'ok')+row(T.errs,String(er),'')+'</div><p class="em">'+esc(N.done?(N.r.every(x=>x<0)?T.sumbad:N.r.some(x=>x<0)?T.sumpart:N.r.some(x=>x>1500)?T.sumslow:T.sumok):T.run)+'</p>'}
+ async function netRun(){if(SO.net)SO.net.stop=1;const N=SO.net={r:NET.map(()=>null),done:0,stop:0};netDraw();for(let i=0;i<NET.length;i++){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000),t0=performance.now();try{await fetch(NET[i][1]+(NET[i][1].includes('?')?'&':'?')+'t='+Date.now(),{mode:'no-cors',cache:'no-store',signal:ac.signal});N.r[i]=Math.round(performance.now()-t0)}catch(e){N.r[i]=-1}clearTimeout(t);if(N.stop)return;netDraw()}N.done=1;netDraw()}
+ function netOpen(){SO.from=menuOpen()?{m:mMode,s:mSel}:null;try{closeMenu()}catch(e){}if(modal)closeModal();modal={t:'nt9'};netRun()}
+ const mine=()=>modal&&(modal.t=='sg9'||modal.t=='nt9');
+ {const _m=modalKey;modalKey=function(a){if(mine()){key(a);return true}return _m.apply(this,arguments)}}
+ {const _b=window.KE_back;window.KE_back=function(){if(mine()){key('back');return 'ok'}return _b.apply(this,arguments)}}
+ {const _c=closeModal;closeModal=function(){if(mine()){hide();SO.from=null;modal=null;return}return _c.apply(this,arguments)}}
+ {const _u=window.KE_unk;window.KE_unk=function(c){if(+c==84){if(st.on&&!(modal&&modal.t=='sg9'))open();return}return _u&&_u.apply(this,arguments)}}
+ window.addEventListener('keydown',ev=>{if(!modal||modal.t!='sg9'||ev.ctrlKey||ev.metaKey||ev.altKey||(ev.target&&ev.target.id=='sgI'&&ev.key!='Escape'))return;const k=ev.key;if(k=='Backspace'&&SO.q){type('⌫')}else if(k==' '){type('␣')}else if(k.length==1&&/[\p{L}\p{N}]/u.test(k)){type(k.toLocaleUpperCase('da'))}else return;ev.preventDefault();ev.stopImmediatePropagation()},true);
+ ACT.soeg=()=>{if(st.on)open()};ACT.nettest=()=>{if(st.on)netOpen()};try{RC_KEYS.push('soeg','nettest')}catch(e){}
+ {const s=document.createElement('style');s.textContent="#sg9{position:absolute;inset:0;z-index:58;display:none;flex-direction:column;box-sizing:border-box;padding:4.5% 5%;background:#10161c;color:#eef2f5;font-family:\"Helvetica Neue\",Roboto,Arial,sans-serif;font-weight:400;line-height:1.3;text-align:left;letter-spacing:0;text-shadow:none;text-transform:none}#sg9.on{display:flex}\n#sg9 .hd{display:flex;align-items:baseline;gap:1em;margin-bottom:1.3em}#sg9 .h{margin:0;font-size:1.9em;font-weight:600;line-height:1.1}#sg9 .hd span{color:#9aa8b4;flex:1}\n#sg9 .bd{display:flex;gap:3.2em;flex:1;min-height:0}#sg9 .lf{flex:0 0 34%}#sg9 .rt{flex:1;min-width:0;display:flex;flex-direction:column}\n#sg9 .q{font-size:1.45em;min-height:1.5em;line-height:1.5;border-bottom:.08em solid #56646f;margin-bottom:.8em;white-space:pre;overflow:hidden}#sg9 .q i{display:inline-block;width:.09em;height:1em;background:#e5484d;vertical-align:-.12em;margin-left:.06em}\n#sg9 .kb div{display:flex;gap:.35em;margin-bottom:.35em}#sg9 .kb b{flex:1;height:2.15em;display:flex;align-items:center;justify-content:center;border-radius:.35em;background:#1d262e;font-weight:500}#sg9 .kb b.w{flex:2;font-size:.86em;height:2.5em}\n#sg9 [data-f]{cursor:pointer}#sg9 .fo{background:#f4f7f9!important;color:#10161c!important;box-shadow:0 .25em 1em rgba(0,0,0,.45)}#sg9 .kb .fo{transform:scale(1.08)}\n#sg9 .s{margin:0 0 .7em;font-size:1em;font-weight:500;color:#9aa8b4}#sg9 .ls{overflow:hidden;flex:1;min-height:0;position:relative}\n#sg9 .it{display:grid;grid-template-columns:6.2em 1fr auto;gap:0 1em;align-items:center;padding:.62em .9em;border-radius:.4em;border-bottom:1px solid #1f2931}#sg9 .it em{font-style:normal;font-size:.74em;font-weight:600;color:#8fb8d6}#sg9 .it.c em{color:#f0a5a7}#sg9 .it span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sg9 .it small{font-size:.86em;color:#9aa8b4;white-space:nowrap}#sg9 .fo em,#sg9 .fo small{color:#3c4a55!important}\n#sg9 .ch{display:flex;flex-wrap:wrap;gap:.6em}#sg9 .ch b{padding:.5em 1em;border-radius:.4em;background:#1d262e;font-weight:500}#sg9 .ch .g{background:none;color:#9aa8b4}#sg9 .em{margin:0;color:#b4c0ca;max-width:32em}#sg9 .em strong{display:block;color:#eef2f5;font-size:1.25em;font-weight:600;margin-bottom:.3em}\n#sg9 .nt{max-width:46em;margin-bottom:1.2em}#sg9 .rw{display:flex;justify-content:space-between;padding:.7em .2em;border-bottom:1px solid #26323b}#sg9 .rw b{font-weight:600}#sg9 .ok b{color:#8fd3a5}#sg9 .slow b{color:#f3cd7a}#sg9 .bad b{color:#ff9c9e}\n#sg9.mob{position:fixed;font-size:16px;padding:max(16px,env(safe-area-inset-top)) 16px 16px;z-index:99990}#sg9.mob .bd{flex-direction:column;gap:14px}#sg9.mob .lf{flex:none}#sg9.mob input{width:100%;box-sizing:border-box;font:400 18px/1.3 inherit;padding:12px 14px;border-radius:8px;border:1px solid #56646f;background:#1d262e;color:#eef2f5}#sg9.mob .hd{flex-wrap:wrap;margin-bottom:12px}#sg9.mob .hd span{order:3;flex-basis:100%;font-size:14px}#sg9.mob .hd b{margin-left:auto;padding:8px 14px;background:#1d262e;border-radius:8px}#sg9.mob .ls{overflow:auto;-webkit-overflow-scrolling:touch}#sg9.mob .it{grid-template-columns:1fr;padding:12px;min-height:44px}#sg9.mob .it span{white-space:normal}\n#net9{position:absolute;left:50%;top:5%;transform:translate(-50%,-.6em);z-index:59;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;padding:.7em 1.3em;border-radius:.5em;background:#10161c;color:#eef2f5;border:1px solid #e5484d;font:500 clamp(13px,1.35vw,26px)/1.3 \"Helvetica Neue\",Roboto,Arial,sans-serif;text-shadow:none;max-width:84%;text-align:center}#net9.on{opacity:1;transform:translate(-50%,0)}#net9.ok{border-color:#8fd3a5}";document.head.appendChild(s)}
+ /* mistet internet: rolig besked, og kanalen stilles ind igen når nettet er tilbage */
+ {let offT=0,bar=null;const show=(t,ok)=>{if(!bar){bar=document.createElement('div');bar.id='net9';bar.setAttribute('data-noi18','1');(mob()?document.body:screen).appendChild(bar);if(mob()){bar.style.position='fixed';bar.style.zIndex=99991}}bar.textContent=t;bar.className='on'+(ok?' ok':'')};
+  addEventListener('offline',()=>{offT=Date.now();if(st.on)show(T.lost)});
+  addEventListener('online',()=>{if(!bar||!offT)return;const d=Date.now()-offT;offT=0;show(T.back,1);setTimeout(()=>{if(!offT)bar.className=''},3000);const c=CHANNELS[st.ch];if(d>4000&&st.on&&!modal&&c&&!c.tmp&&!c.list&&!(cur&&cur.it&&cur.it.px))setTimeout(()=>{try{tune()}catch(e){}},1200)})}
+ window.sgOpen=open;window.netOpen9=netOpen;window.__sg=SO;window.__sgFold=fold;window.__sgAct=act;
+ const LB={s:'🔍 Søg',n:'📶 Forbindelsestest'};
+ {const _ml=menuList;menuList=function(){const L=_ml.apply(this,arguments);try{if(!Array.isArray(L)||L.some(x=>x&&x.sg9)||st.prof=='born')return L;
+   if(mMode=='main'&&L.length){const it={l:LB.s,r:tmOn()&&st.menuStyle.indexOf('kon')!=0?'':'▸',sg9:1,a:open};let i=L.findIndex(x=>x&&/^(TV[- ]guide|Se nu|Şimdi|What's on now|Holte Station TV|📺 Holte)/.test(String(x.l)));if(L.some(x=>x&&x.hsk))i=L.findIndex(x=>x&&x.hsk)-1;L.splice(i<0?Math.min(1,L.length):i+1,0,it)}
+   else if((mMode=='ksys'||mMode=='tools'||mMode=='hs3')&&!L.some(x=>x&&x.nt9))L.push({l:LB.n,r:'▸',nt9:1,a:netOpen})}catch(e){}return L}}
+}
+/* --- HS/M 902 + SKITSE: venstre side som på tegningen – 4 sektioner, der folder ud --- */
+{const N=['','[1] LIVE & BROADCAST','[2] ARCHIVE & VIDEO','[3] SYSTEM & TERMINAL','[4] COMMUNICATIONS'];const KS={open:1,last:0};window.__KS=KS;
+ const on=()=>st.menuStyle==='kon13'||st.menuStyle==='kon14';
+ const sec=x=>x.sg9||x.hs86||/^(IPTV|Se nu|Program)/.test(x.l)?1:/^(Arkiv|📼|🇩🇰|VHS)/.test(x.l)?2:/^Kommunikation/.test(x.l)?4:(window.hsSec&&hsSec(x.l))||3;
+ {const _ml=menuList;menuList=function(){const L=_ml.apply(this,arguments);if(!on()||mMode!='main'||!Array.isArray(L)||!L.length||L[0].ks)return L;const R=[];
+   for(let k=1;k<=4;k++){const o=KS.open==k;R.push({l:(o?'▼ ':'▶ ')+N[k],ks:k,a:()=>{KS.open=KS.open==k?0:k;const M=menuList();mSel=Math.max(0,M.findIndex(x=>x.ks==k));renderMenu()}});
+    if(o){const C=L.filter(x=>sec(x)==k);if(k==4)C.push({l:'📡 Signalkort',a:()=>{mMode='kmap';mSel=0;renderMenu()}});for(const x of C)R.push(Object.assign({},x,{kc:1,a:()=>{KS.last=mSel;KS.sub=1;return x.a.apply(x,arguments)}}))}}return R}}
+ window.__ksPar=(m,d)=>on()?KS.last:d;
+ {const _b=window.KE_back;window.KE_back=function(){const pm=mMode;if(on()&&menuOpen()&&!modal&&pm=='main'){const x=mItems[mSel];if(x&&x.kc){mSel=mItems.findIndex(y=>y.ks==KS.open);renderMenu();return 'ok'}}
+   const r=_b.apply(this,arguments);try{if(on()&&menuOpen()&&!modal&&pm!='main'){if(pm=='kmap')mMode='main';if(mMode=='main'){mSel=KS.last;renderMenu()}}}catch(e){}return r}}
+ {const _r=ACT.right;ACT.right=function(){if(on()&&menuOpen()&&!modal&&mMode=='main'){const x=mItems[mSel];if(x&&x.ks&&KS.open==x.ks){mSel++;renderMenu();return}}return _r.apply(this,arguments)}}
+ {const s=document.createElement('style');s.textContent='#kon.k13 .kh,#kon.k14 .kh{grid-template-columns:1fr auto!important;padding:0 0 calc(var(--u)*1.2)!important}#kon.k13 .ky,#kon.k14 .ky,#kon.k13 .ks3,#kon.k14 .ks3,#kon.k13 .kst,#kon.k14 .kst{display:none!important}#kon.k13 .kb3,#kon.k14 .kb3{font-size:1.2em!important;border:0!important;box-shadow:none!important;align-self:center!important}#kon.k13 .ko3,#kon.k14 .ko3{position:static!important;font-size:.95em!important;align-self:center!important;white-space:nowrap}#kon.k13 .km,#kon.k14 .km{padding-top:calc(var(--u)*2)!important}#kon.k13 .kL h3,#kon.k14 .kL h3{display:none}#kon.k13 .kL li,#kon.k14 .kL li{font-size:1.02em!important;padding-left:.6em!important;line-height:1.3!important;white-space:nowrap}#kon.k13 .kL li.kc,#kon.k14 .kL li.kc{display:block!important;overflow:hidden;text-overflow:ellipsis}#kon.k13 .kR h3,#kon.k14 .kR h3{font-size:1.1em!important;-webkit-text-stroke:0}#kon.k13 .kf,#kon.k14 .kf{height:calc(var(--u)*17.5)!important}#kon.k13 .klog,#kon.k14 .klog{padding-bottom:0!important}#kon.k13 .kx,#kon.k14 .kx{margin-top:calc(var(--u)*1)!important;padding-top:calc(var(--u)*.8);border-top:calc(var(--u)*.25) solid currentColor}#kon.k13 .kL li::before,#kon.k14 .kL li::before{content:none!important}#kon.k13 .kL li em,#kon.k14 .kL li em{display:none}#kon.k13 .kL li.kc,#kon.k14 .kL li.kc{border-color:transparent!important;background:none!important;box-shadow:none!important;padding-left:1.6em!important;margin-bottom:.1em!important}#kon.k13 .kL li.kc::before,#kon.k14 .kL li.kc::before{content:"• "!important}#kon.k13 .kL li.kc.sel,#kon.k13 .kL li.kc.par{background:#2e6b3c!important;color:#f2fff2!important}#kon.k14 .kL li.kc.sel,#kon.k14 .kL li.kc.par{background:repeating-linear-gradient(45deg,#d4d4d4 0 4px,#fff 4px 8px)!important}';document.head.appendChild(s)}
+}
+/* --- nyhedsbjælken hviler, mens konsol-menuen dækker billedet --- */
+{const k=()=>document.documentElement.classList.toggle('kmenu9',menuOpen()&&/^kon/.test(st.menuStyle||''));const _r=renderMenu;renderMenu=function(){const r=_r.apply(this,arguments);k();return r};const _c=closeMenu;closeMenu=function(){const r=_c.apply(this,arguments);k();return r};
+ const s=document.createElement('style');s.textContent='.kmenu9 #tkText{animation-play-state:paused}';document.head.appendChild(s)}
+}catch(e){try{logErr('v9: '+e.message)}catch(_){}}
 
 }
 </script>

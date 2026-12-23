@@ -10,7 +10,7 @@ Holte Station gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til é
 > LINK AKTIV · SIGNAL: STÆRKT · DATAPAKKER: SIKRE
 ```
 
-### ▶ [Åbn Holte Station Web](https://fenerhotspur.github.io/anttube/)  ·  ⬇ [Hent Android-APK v8.9.1](https://fenerhotspur.github.io/anttube/download/HolteStation-v8.9.1-gh.apk) (stabilitet: ingen genstart, PAUSE-tast, dobbelt TILBAGE)  ·  [v8.6.1](https://github.com/FenerHotspur/anttube/releases/tag/v8.6.1)
+### ▶ [Åbn Holte Station Web](https://fenerhotspur.github.io/anttube/)  ·  ⬇ [Hent Android-APK v9.0.0](https://fenerhotspur.github.io/anttube/download/HolteStation-v9.0.0-gh.apk)  ·  📱 [Holte Dør (telefon-fjernbetjening)](https://fenerhotspur.github.io/anttube/download/HolteDor-v2.4.apk)  ·  [Alle versioner](https://github.com/FenerHotspur/anttube/releases)
 
 ---
 
@@ -23,6 +23,16 @@ Holte Station gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til é
 - **IPTV** – tilføj dine egne M3U-lister og XMLTV-programguide (kun lovlige kilder).
 - **Afspil nu, billede-i-billede, historik og favoritter.**
 - **Godnat-timer og Holte Station Wrapped** – din egen seerstatistik.
+
+## Nyt i v9.0.0
+- ⚡ **Hurtigere menu** – især i konsol-stilene (HS/M 902: 56 → 8 ms pr. tastetryk i browsertest med bremset processor).
+- 🔍 **Søg på TV'et** i kanaler, programmer og danske videosider, med ÆØÅ-skærmtastatur og seneste søgninger.
+- 📶 **Forbindelsestest** og en rolig besked, når internettet forsvinder. Kanalen stilles ind igen, når det er tilbage.
+- 🟩 **HS/M 902** og **Skitse** har fire sektioner, der folder ud.
+- 📱 Telefon-fjernbetjeningen hedder nu **Holte Dør** og kan skifte menu-stil.
+
+## Nyt i v8.9.1
+- 🛠 Stabilitet: ingen uventet genstart, PAUSE-tasten virker, og TILBAGE to gange lukker appen.
 
 ## Nyt i v8.6.1
 - 📺 **Holte Station TV** – 16 faner (Udvalgte, Live, Favoritter, Senest set + 12 kategorier) med mærkerne LIVE / VOD / WEBSITE og GRATIS / BETALING.
