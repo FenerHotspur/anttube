@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>window.__hsMig=1;(function(){try{if(localStorage.getItem('hsMig')==='1')return;
+<head><script>/* hsSplit: KarıncaTube delte tidligere indstillinger på samme adresse; et tyrkisk sprogvalg derfra hører ikke til her */
+try{(function(){var L=localStorage;if(L.getItem('hsSplit'))return;var v=L.getItem('karliEkran');if(v){var j=JSON.parse(v);if(j.lang=='tr'){delete j.lang;L.setItem('karliEkran',JSON.stringify(j))}}L.setItem('hsSplit','1')})()}catch(e){}</script><script>window.__hsMig=1;(function(){try{if(localStorage.getItem('hsMig')==='1')return;
 var SK={staticTvPlex:1,staticTvPlexLib:1,plexres:1,plk:1,staticTvCid:1,errlog:1,evlog:1};
 var R=function(t){return t.replace(/Danish AntTube/g,'Holte Station').replace(/(^|[^A-Za-z])AntTube(?![A-Za-z]| Remote| Mobil)/g,'$1Holte Station').replace(/(^|[^A-Za-z])ANTTUBE(?![A-Za-z])/g,'$1HOLTE STATION')};
 var W=function(v){if(typeof v==='string')return v.indexOf('AntTube')>=0||v.indexOf('ANTTUBE')>=0?R(v):v;if(Array.isArray(v))return v.map(W);if(v&&typeof v==='object'){var o={};for(var k in v)o[W(k)]=W(v[k]);return o}return v};
