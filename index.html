@@ -5060,7 +5060,7 @@ try{
 }catch(e){try{logErr('v8.8: '+e.message)}catch(_){}}
 
 
-/* ===== v9.0.0: hurtig menu, søgning på TV'et, forbindelsestest, HS/M-sektioner ===== */
+/* ===== v9.0.1: hurtig menu, søgning på TV'et, forbindelsestest, HS/M-sektioner ===== */
 try{
 /* --- oversættelse huskes (samme tekst oversættes ikke igen ved hvert tastetryk) --- */
 {const _i=i18;let M=new Map(),L='';i18=function(t){if(typeof t!='string'||t.length>160)return _i.apply(this,arguments);if(L!==st.lang){M=new Map();L=st.lang}let v=M.get(t);if(v===undefined){v=_i.apply(this,arguments);if(M.size>4000)M=new Map();M.set(t,v)}return v}}
@@ -5139,6 +5139,10 @@ try{
  /* mistet internet: rolig besked, og kanalen stilles ind igen når nettet er tilbage */
  {let offT=0,bar=null;const show=(t,ok)=>{if(!bar){bar=document.createElement('div');bar.id='net9';bar.setAttribute('data-noi18','1');(mob()?document.body:screen).appendChild(bar);if(mob()){bar.style.position='fixed';bar.style.zIndex=99991}}bar.textContent=t;bar.className='on'+(ok?' ok':'')};
   addEventListener('offline',()=>{offT=Date.now();if(st.on)show(T.lost)});
+  /* boot901: the offline event never comes when the app is opened without internet */
+  {const ping=()=>Promise.any([0,1].map(i=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),7000);return fetch(NET[i][1]+'?t='+Date.now(),{mode:'no-cors',cache:'no-store',signal:ac.signal}).finally(()=>clearTimeout(t))})).then(()=>true,()=>false);
+   const wait=()=>setTimeout(async()=>{if(!offT)return;if(document.hidden||!(await ping()))return wait();if(offT)dispatchEvent(new Event('online'))},10000);
+   setTimeout(async()=>{if(offT||(navigator.onLine!==false&&await ping()))return;if(offT)return;offT=Date.now();if(st.on)show(T.lost);wait()},4000)}
   addEventListener('online',()=>{if(!bar||!offT)return;const d=Date.now()-offT;offT=0;show(T.back,1);setTimeout(()=>{if(!offT)bar.className=''},3000);const c=CHANNELS[st.ch];if(d>4000&&st.on&&!modal&&c&&!c.tmp&&!c.list&&!(cur&&cur.it&&cur.it.px))setTimeout(()=>{try{tune()}catch(e){}},1200)})}
  window.sgOpen=open;window.netOpen9=netOpen;window.__sg=SO;window.__sgFold=fold;window.__sgAct=act;
  const LB={s:'🔍 Søg',n:'📶 Forbindelsestest'};
