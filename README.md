@@ -12,6 +12,48 @@ Holte Station gør YouTube, dansk live-TV, radio og dine egne IPTV-lister til é
 
 ### ▶ [Åbn Holte Station Web](https://fenerhotspur.github.io/anttube/)  ·  ⬇ [Hent Android-APK v9.0.1](https://fenerhotspur.github.io/anttube/download/HolteStation-v9.0.1-gh.apk)  ·  📱 [Holte Dør (telefon-fjernbetjening)](https://fenerhotspur.github.io/anttube/download/HolteDor-v2.4.apk)  ·  [Alle versioner](https://github.com/FenerHotspur/anttube/releases)
 
+## 📲 Sådan installerer du · How to install · Nasıl kurulur
+
+**🇩🇰 Dansk**
+
+**Første gang (ca. 10 min.)**
+
+1. På tv'et: installer **Downloader by AFTVnews** fra Google Play.
+2. Google TV / Chromecast: *Indstillinger › System › Om*, tryk OK **7 gange** på *Android TV OS-build* (udviklertilstand).
+3. *Indstillinger › Apps › Sikkerhed og begrænsninger › Ukendte kilder* → slå **Downloader** til.
+4. Åbn Downloader, og skriv: `fenerhotspur.github.io/fyr/da/tv`
+5. Vælg **Holte Station** → **Installer** → **Åbn**.
+
+Telefon, iPhone, computer og fejlbeskeder: **[Hele vejledningen trin for trin →](https://fenerhotspur.github.io/fyr/da/install/)**
+
+<details><summary><b>🇬🇧 English</b> — How to install</summary>
+
+**First time (about 10 min.)**
+
+1. On the TV: install **Downloader by AFTVnews** from Google Play.
+2. Google TV / Chromecast: *Settings › System › About*, press OK **7 times** on *Android TV OS build* (developer mode).
+3. *Settings › Apps › Security & restrictions › Unknown sources* → switch **Downloader** on.
+4. Open Downloader and type: `fenerhotspur.github.io/fyr/tv`
+5. Choose **Holte Station** → **Install** → **Open**.
+
+Phone, iPhone, computer and error messages: **[Full step-by-step guide →](https://fenerhotspur.github.io/fyr/install/)**
+
+</details>
+
+<details><summary><b>🇹🇷 Türkçe</b> — Nasıl kurulur</summary>
+
+**İlk sefer (yaklaşık 10 dk.)**
+
+1. Televizyonda: Google Play'den **Downloader by AFTVnews** uygulamasını kur.
+2. Google TV / Chromecast: *Ayarlar › Sistem › Hakkında*, *Android TV OS derlemesi* üzerinde **7 kez** OK'e bas (geliştirici modu).
+3. *Ayarlar › Uygulamalar › Güvenlik ve kısıtlamalar › Bilinmeyen kaynaklar* → **Downloader**'ı aç.
+4. Downloader'ı aç ve şunu yaz: `fenerhotspur.github.io/fyr/tr/tv`
+5. **Holte Station** → **Yükle** → **Aç**.
+
+Telefon, iPhone, bilgisayar ve hata mesajları: **[Adım adım tam rehber →](https://fenerhotspur.github.io/fyr/tr/install/)**
+
+</details>
+
 ---
 
 ## Hvad kan den?
